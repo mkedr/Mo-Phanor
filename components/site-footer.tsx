@@ -1,11 +1,20 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Phone } from 'lucide-react'
+import { CalendarDays, Mail, Phone } from 'lucide-react'
  
 const linkClass = 'hover:text-primary transition-colors'
  
+const BOOKING_URL = 'https://scheduler.zoom.us/mophanor/30-mins-with-mo'
+ 
+// TODO(Mo): set your business email, e.g. 'mo@example.com'. The email line stays hidden until this is set.
+const CONTACT_EMAIL: string | null = null
+ 
+// TODO(Mo): add the Loan Factory logo to /public/images and set the path, e.g. '/images/loan-factory-logo.png'.
+// The logo stays hidden until this is set.
+const LOAN_FACTORY_LOGO: string | null = null
+ 
 const externalServices = [
-  { label: 'Book a Consultation', href: 'https://scheduler.zoom.us/mophanor/30-mins-with-mo' },
+  { label: 'Book a Consultation', href: BOOKING_URL },
   {
     label: 'Apply for Mortgage',
     href: 'https://www.loanfactory.com/mophanor',
@@ -43,16 +52,31 @@ export function SiteFooter() {
     <footer className="bg-white border-t border-[#D1D5DB] py-12">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-8 lg:gap-10 mb-8">
             {/* Brand */}
             <div>
-              <h3 className="font-heading font-bold text-xl text-foreground mb-1">MO PHANOR</h3>
-              <p className="text-muted-foreground text-xs mb-2">NMLS# 2420740</p>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-1">
+              <h3 className="font-heading font-bold text-2xl tracking-tight text-foreground">MO PHANOR</h3>
+              <p className="text-primary font-medium text-sm mt-1">
                 Mortgage Decision Coach<sup className="text-[10px]">™</sup>
               </p>
-              <p className="text-muted-foreground text-sm mb-3">Loan Factory, Company NMLS# 320841</p>
-              <p className="text-[10px] text-muted-foreground/70 italic">
+              <div className="mt-4 space-y-1 text-sm text-muted-foreground">
+                <p>
+                  <span className="font-medium text-foreground">Loan Officer</span> · NMLS# 2420740
+                </p>
+                <p>
+                  <span className="font-medium text-foreground">Loan Factory</span> · NMLS# 320841
+                </p>
+              </div>
+              {LOAN_FACTORY_LOGO && (
+                <Image
+                  src={LOAN_FACTORY_LOGO}
+                  alt="Loan Factory"
+                  width={140}
+                  height={40}
+                  className="mt-4 h-10 w-auto object-contain"
+                />
+              )}
+              <p className="mt-4 text-xs text-muted-foreground/80 italic">
                 Mortgage Decision Coach™ is a brand of Mo Phanor.
               </p>
             </div>
@@ -96,21 +120,31 @@ export function SiteFooter() {
             <div>
               <h4 className="font-heading font-semibold text-foreground mb-4">Contact</h4>
               <div className="space-y-4 text-sm text-muted-foreground">
-                <div className="flex items-start gap-2">
-                  <Phone className="h-4 w-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
-                  <div>
-                    <a href="tel:+14046922444" className={`${linkClass} block`}>
-                      Direct: 404-692-2444
+                <div className="space-y-2">
+                  <a href="tel:+14046922444" className={`${linkClass} flex items-center gap-2`}>
+                    <Phone className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                    Direct: 404-692-2444
+                  </a>
+                  {CONTACT_EMAIL && (
+                    <a href={`mailto:${CONTACT_EMAIL}`} className={`${linkClass} flex items-center gap-2 break-all`}>
+                      <Mail className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                      {CONTACT_EMAIL}
                     </a>
-                    {/* Holds the removed office line's space so the social icons stay in place */}
-                    <span className="block mt-1 invisible" aria-hidden="true">
-                      &nbsp;
-                    </span>
-                  </div>
+                  )}
                 </div>
  
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-opacity"
+                >
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  Book a call
+                </a>
+ 
                 {/* Social Media Icons */}
-                <div className="flex items-center gap-4 pt-2">
+                <div className="flex items-center gap-4">
                   <a
                     href="https://www.linkedin.com/in/mophanor"
                     target="_blank"
