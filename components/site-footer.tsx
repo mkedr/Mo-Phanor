@@ -5,7 +5,7 @@ import { Phone } from 'lucide-react'
 const linkClass = 'hover:text-primary transition-colors'
  
 const externalServices = [
-  { label: 'Book a Consultation', href: 'https://calendly.com/talktomo-mophanor/30min' },
+  { label: 'Book a Consultation', href: 'https://scheduler.zoom.us/mophanor/30-mins-with-mo' },
   {
     label: 'Apply for Mortgage',
     href: 'https://www.loanfactory.com/mophanor',
@@ -102,6 +102,10 @@ export function SiteFooter() {
                     <a href="tel:+14046922444" className={`${linkClass} block`}>
                       Direct: 404-692-2444
                     </a>
+                    {/* Holds the removed office line's space so the social icons stay in place */}
+                    <span className="block mt-1 invisible" aria-hidden="true">
+                      &nbsp;
+                    </span>
                   </div>
                 </div>
  
