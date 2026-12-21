@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Phone } from 'lucide-react'
-
+ 
 const linkClass = 'hover:text-primary transition-colors'
-
+ 
 const externalServices = [
   { label: 'Book a Consultation', href: 'https://calendly.com/talktomo-mophanor/30min' },
   {
@@ -15,30 +15,30 @@ const externalServices = [
     href: 'https://heloc.loanfactory.com/account/heloc/register?referrer=198e6c01-d4bf-48db-9114-ca1bdabe1898',
   },
 ]
-
+ 
 const internalServices = [
   { label: 'Who I Help', href: '/who-i-help' },
   { label: 'Articles', href: '/articles' },
 ]
-
+ 
 const resources = [
   { label: 'Newsletter', href: '/newsletter' },
   { label: 'Free Guide', href: '/#free-guide' },
   { label: 'FAQ', href: '/faq' },
 ]
-
+ 
 const legalLinks = [
   { label: 'Website Terms', href: '/terms' },
   { label: 'Cookie Policy', href: '/cookie-policy' },
   { label: 'Privacy Policy', href: '/privacy' },
 ]
-
+ 
 const NMLS_INDIVIDUAL = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2420740'
 const NMLS_COMPANY = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/320841'
-
+ 
 export function SiteFooter() {
   const year = new Date().getFullYear()
-
+ 
   return (
     <footer className="bg-white border-t border-[#D1D5DB] py-12">
       <div className="container mx-auto px-4">
@@ -56,7 +56,7 @@ export function SiteFooter() {
                 Mortgage Decision Coach™ is a brand of Mo Phanor.
               </p>
             </div>
-
+ 
             {/* Services */}
             <div>
               <h4 className="font-heading font-semibold text-foreground mb-4">Services</h4>
@@ -77,7 +77,7 @@ export function SiteFooter() {
                 ))}
               </ul>
             </div>
-
+ 
             {/* Resources */}
             <div>
               <h4 className="font-heading font-semibold text-foreground mb-4">Resources</h4>
@@ -91,7 +91,7 @@ export function SiteFooter() {
                 ))}
               </ul>
             </div>
-
+ 
             {/* Contact */}
             <div>
               <h4 className="font-heading font-semibold text-foreground mb-4">Contact</h4>
@@ -102,12 +102,9 @@ export function SiteFooter() {
                     <a href="tel:+14046922444" className={`${linkClass} block`}>
                       Direct: 404-692-2444
                     </a>
-                    <a href="tel:+19737125876" className={`${linkClass} block mt-1`}>
-                      Office: 973-712-5876
-                    </a>
                   </div>
                 </div>
-
+ 
                 {/* Social Media Icons */}
                 <div className="flex items-center gap-4 pt-2">
                   <a
@@ -147,7 +144,7 @@ export function SiteFooter() {
               </div>
             </div>
           </div>
-
+ 
           {/* Licensing Section */}
           <div className="border-t border-border pt-8">
             <div className="text-center mb-6">
@@ -164,7 +161,7 @@ export function SiteFooter() {
               </p>
               <p className="text-xs text-muted-foreground">Licensed in: Georgia (GA)</p>
             </div>
-
+ 
             {/* Equal Housing Logo */}
             <div className="flex justify-center mb-6">
               <Image
@@ -175,7 +172,7 @@ export function SiteFooter() {
                 className="object-contain"
               />
             </div>
-
+ 
             <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground mb-4">
               {legalLinks.map((item, i) => (
                 <span key={item.label} className="flex items-center gap-4">
@@ -186,7 +183,7 @@ export function SiteFooter() {
                 </span>
               ))}
             </div>
-
+ 
             <p className="text-xs text-muted-foreground text-center mb-2">
               © {year} Mo Phanor • All rights reserved
             </p>
@@ -207,3 +204,4 @@ export function SiteFooter() {
     </footer>
   )
 }
+ 
