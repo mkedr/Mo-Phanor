@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { BOOK_PATH, BOOK_READY, MORTGAGE_URL } from '@/lib/site'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -11,6 +12,7 @@ const navLinks = [
   { label: 'Articles', href: '/articles' },
   { label: 'Newsletter', href: '/newsletter' },
   { label: 'FAQ', href: '/faq' },
+  ...(BOOK_READY ? [{ label: 'Buy the Book', href: BOOK_PATH }] : []),
 ]
 
 export function SiteNav() {
@@ -48,7 +50,7 @@ export function SiteNav() {
             </a>
             <Button asChild size="sm" className="hidden sm:flex bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold text-xs px-3 sm:px-4">
               <a
-                href="https://myloancenter.com/application/new/start/loan-information?code=eLEND&email=moise.phanor@elend.com"
+                href={MORTGAGE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -96,7 +98,7 @@ export function SiteNav() {
               </a>
               <Button asChild className="w-full bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold">
                 <a
-                  href="https://myloancenter.com/application/new/start/loan-information?code=eLEND&email=moise.phanor@elend.com"
+                  href={MORTGAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -1,10 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CalendarDays, Mail, Phone } from 'lucide-react'
+import { BOOK_PATH, BOOK_READY, BOOKING_URL, HELOC_URL, MORTGAGE_URL, SOCIAL } from '@/lib/site'
 
 const linkClass = 'hover:text-primary transition-colors'
-
-const BOOKING_URL = 'https://calendly.com/talktomo-mophanor/30min'
 
 // TODO(Mo): set your business email, e.g. 'mo@example.com'. The email line stays hidden until this is set.
 const CONTACT_EMAIL: string | null = null
@@ -14,15 +13,8 @@ const CONTACT_EMAIL: string | null = null
 const LOAN_FACTORY_LOGO: string | null = null
 
 const externalServices = [
-  { label: 'Book a Consultation', href: BOOKING_URL },
-  {
-    label: 'Apply for Mortgage',
-    href: 'https://www.loanfactory.com/mophanor',
-  },
-  {
-    label: 'Apply for HELOC',
-    href: 'https://heloc.loanfactory.com/account/heloc/register?referrer=198e6c01-d4bf-48db-9114-ca1bdabe1898',
-  },
+  { label: 'Apply for Mortgage', href: MORTGAGE_URL },
+  { label: 'Apply for HELOC', href: HELOC_URL },
 ]
 
 const internalServices = [
@@ -34,6 +26,7 @@ const resources = [
   { label: 'Newsletter', href: '/newsletter' },
   { label: 'Free Guide', href: '/#free-guide' },
   { label: 'FAQ', href: '/faq' },
+  ...(BOOK_READY ? [{ label: 'Buy the Book', href: BOOK_PATH }] : []),
 ]
 
 const legalLinks = [
@@ -61,11 +54,18 @@ export function SiteFooter() {
               </p>
               <div className="mt-4 space-y-1 text-sm text-muted-foreground">
                 <p>
-                  <span className="font-medium text-foreground">Loan Officer</span> · NMLS# 2420740
+                  <span className="font-medium text-foreground">Loan Officer</span> ·{' '}
+                  <a href={NMLS_INDIVIDUAL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    NMLS# 2420740
+                  </a>
                 </p>
                 <p>
-                  <span className="font-medium text-foreground">Loan Factory</span> · NMLS# 320841
+                  <span className="font-medium text-foreground">Loan Factory</span> ·{' '}
+                  <a href={NMLS_COMPANY} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    NMLS# 320841
+                  </a>
                 </p>
+                <p>Licensed in: Georgia (GA)</p>
               </div>
               {LOAN_FACTORY_LOGO && (
                 <Image
@@ -79,6 +79,13 @@ export function SiteFooter() {
               <p className="mt-4 text-xs text-muted-foreground/80 italic">
                 Mortgage Decision Coach™ is a brand of Mo Phanor.
               </p>
+              <Image
+                src="/images/equal-housing-official.jpg"
+                alt="Equal Housing Opportunity"
+                width={80}
+                height={80}
+                className="mt-4 object-contain"
+              />
             </div>
 
             {/* Services */}
@@ -146,7 +153,7 @@ export function SiteFooter() {
                 {/* Social Media Icons */}
                 <div className="flex items-center gap-4">
                   <a
-                    href="https://www.linkedin.com/in/mophanor"
+                    href={SOCIAL.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-[#0A66C2] transition-colors duration-200 hover:scale-110 transform"
@@ -157,7 +164,7 @@ export function SiteFooter() {
                     </svg>
                   </a>
                   <a
-                    href="https://www.facebook.com/profile.php?id=61578502449388"
+                    href={SOCIAL.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-[#1877F2] transition-colors duration-200 hover:scale-110 transform"
@@ -168,7 +175,7 @@ export function SiteFooter() {
                     </svg>
                   </a>
                   <a
-                    href="https://open.spotify.com/show/0XegqpnBr9J5P2y8742yJQ"
+                    href={SOCIAL.spotify}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-[#1DB954] transition-colors duration-200 hover:scale-110 transform"
@@ -178,39 +185,35 @@ export function SiteFooter() {
                       <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
                     </svg>
                   </a>
+                  <a
+                    href={SOCIAL.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-[#000000] transition-colors duration-200 hover:scale-110 transform"
+                    aria-label="TikTok"
+                  >
+                    <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                    </svg>
+                  </a>
+                  <a
+                    href={SOCIAL.substack}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-[#FF6719] transition-colors duration-200 hover:scale-110 transform"
+                    aria-label="Substack"
+                  >
+                    <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+                    </svg>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Licensing Section */}
-          <div className="border-t border-border pt-8">
-            <div className="text-center mb-6">
-              <h4 className="font-heading font-semibold text-foreground mb-3">NMLS Licensing</h4>
-              <p className="text-xs text-muted-foreground mb-1">
-                <a href={NMLS_INDIVIDUAL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  Mo Phanor NMLS# 2420740
-                </a>
-              </p>
-              <p className="text-xs text-muted-foreground mb-1">
-                <a href={NMLS_COMPANY} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  Loan Factory, NMLS# 320841
-                </a>
-              </p>
-              <p className="text-xs text-muted-foreground">Licensed in: Georgia (GA)</p>
-            </div>
-
-            {/* Equal Housing Logo */}
-            <div className="flex justify-center mb-6">
-              <Image
-                src="/images/equal-housing-official.jpg"
-                alt="Equal Housing Opportunity"
-                width={120}
-                height={120}
-                className="object-contain"
-              />
-            </div>
-
+          {/* Legal */}
+          <div className="border-t border-border pt-6">
             <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground mb-4">
               {legalLinks.map((item, i) => (
                 <span key={item.label} className="flex items-center gap-4">

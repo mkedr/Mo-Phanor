@@ -1,3 +1,5 @@
+import { SITE_URL, SOCIAL } from '@/lib/site'
+
 export function PersonSchema() {
   const schema = {
     '@context': 'https://schema.org',
@@ -5,12 +7,8 @@ export function PersonSchema() {
     name: 'Mo Phanor',
     jobTitle: 'Mortgage Decision Coach',
     description: 'MBA-Accredited Mortgage Professional helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
-    url: 'https://mophanor.com',
-    sameAs: [
-      'https://www.linkedin.com/in/mophanor',
-      'https://www.facebook.com/profile.php?id=61578502449388',
-      'https://open.spotify.com/show/0XegqpnBr9J5P2y8742yJQ'
-    ],
+    url: SITE_URL,
+    sameAs: Object.values(SOCIAL),
     knowsAbout: [
       'Mortgage Lending',
       'Behavioral Economics',
@@ -39,7 +37,7 @@ export function LocalBusinessSchema() {
     '@type': 'FinancialService',
     name: 'Mo Phanor - Mortgage Decision Coach',
     description: 'Expert mortgage coaching using behavioral economics to help first-time homebuyers make confident decisions.',
-    url: 'https://mophanor.com',
+    url: SITE_URL,
     telephone: '+1-404-692-2444',
     priceRange: '$$',
     areaServed: {
@@ -51,10 +49,7 @@ export function LocalBusinessSchema() {
       'First-Time Homebuyer Coaching',
       'Mortgage Decision Coaching'
     ],
-    sameAs: [
-      'https://www.linkedin.com/in/mophanor',
-      'https://www.facebook.com/profile.php?id=61578502449388'
-    ]
+    sameAs: Object.values(SOCIAL)
   }
 
   return (
@@ -70,7 +65,7 @@ export function WebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Mo Phanor - Mortgage Decision Coach',
-    url: 'https://mophanor.com',
+    url: SITE_URL,
     description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
     publisher: {
       '@type': 'Person',
