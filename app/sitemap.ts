@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next'
+import { BOOK_PATH, BOOK_READY, SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://mophanor.com'
+  const baseUrl = SITE_URL
   
   return [
     {
@@ -40,5 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    ...(BOOK_READY
+      ? [{ url: `${baseUrl}${BOOK_PATH}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 }]
+      : []),
   ]
 }
