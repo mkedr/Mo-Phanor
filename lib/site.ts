@@ -14,18 +14,26 @@ export const SOCIAL = {
   substack: 'https://substack.com/@mophanor',
 }
 
-// TODO(Mo): fill in the book details. Put the cover in /public/images.
+// Licensing and privacy pages published by Loan Factory, Inc.
+export const LOAN_FACTORY = {
+  licensing: 'https://www.loanfactory.com/state-licenses',
+  privacy: 'https://www.loanfactory.com/privacy',
+  disclosures: 'https://www.loanfactory.com/disclosure',
+}
+
 // The "Buy the Book" links in the menu and footer appear once title, cover and buyUrl are all set.
 export const BOOK: {
   title: string | null
+  subtitle: string | null
   headline: string | null
   cover: string | null
   buyUrl: string | null
 } = {
-  title: null,
-  headline: null,
-  cover: null, // e.g. '/images/book-cover.png'
-  buyUrl: null, // e.g. the Amazon listing
+  title: 'The Biased Buyer',
+  subtitle: 'How Your Brain Hijacks the Homebuying Process and What to Do About It',
+  headline: 'Know what you want before someone tells you what you can afford.',
+  cover: '/images/the-biased-buyer-cover.jpg',
+  buyUrl: 'https://www.amazon.com/dp/B0HC97HZVT?spcref=PRINT_LISTING',
 }
 
 export const BOOK_READY = Boolean(BOOK.title && BOOK.cover && BOOK.buyUrl)
