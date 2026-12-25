@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CalendarDays, Mail, Phone } from 'lucide-react'
-import { BOOK_PATH, BOOK_READY, BOOKING_URL, HELOC_URL, MORTGAGE_URL, SOCIAL } from '@/lib/site'
+import { BOOK_PATH, BOOK_READY, BOOKING_URL, HELOC_URL, LOAN_FACTORY, MORTGAGE_URL, SOCIAL } from '@/lib/site'
 
 const linkClass = 'hover:text-primary transition-colors'
 
@@ -224,6 +224,22 @@ export function SiteFooter() {
                 </span>
               ))}
             </div>
+
+            <p className="text-xs text-muted-foreground text-center mb-4">
+              Licensing, disclosure and privacy information is published by Loan Factory, Inc. See{' '}
+              <a href={LOAN_FACTORY.licensing} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+                State Licensing
+              </a>
+              ,{' '}
+              <a href={LOAN_FACTORY.privacy} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+                Privacy Notice
+              </a>{' '}
+              and{' '}
+              <a href={LOAN_FACTORY.disclosures} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+                Mortgage Disclosures
+              </a>
+              .
+            </p>
 
             <p className="text-xs text-muted-foreground text-center mb-2">
               © {year} Mo Phanor • All rights reserved
