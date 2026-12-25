@@ -7,14 +7,14 @@ import { BOOK, BOOK_PATH, BOOK_READY } from '@/lib/site'
 const description = BOOK.headline ?? 'Order the book by Mo Phanor, Mortgage Decision Coach.'
 
 export const metadata: Metadata = {
-  title: 'Buy the Book',
+  title: BOOK.title ?? 'Buy the Book',
   description,
   alternates: { canonical: BOOK_PATH },
   openGraph: {
-    title: 'Buy the Book | Mo Phanor',
+    title: `${BOOK.title ?? 'Buy the Book'} | Mo Phanor`,
     description,
     url: BOOK_PATH,
-    images: ['/og-image.png'],
+    images: [BOOK.cover ?? '/og-image.png'],
   },
   // Keep the page out of search results until the book details are in place.
   ...(!BOOK_READY && { robots: { index: false, follow: true } }),
@@ -32,8 +32,8 @@ export default function BuyTheBookPage() {
                 <Image
                   src={BOOK.cover}
                   alt={`Cover of ${BOOK.title ?? 'the book'} by Mo Phanor`}
-                  width={640}
-                  height={960}
+                  width={800}
+                  height={1204}
                   priority
                   className="w-60 md:w-80 h-auto -rotate-6 shadow-2xl"
                 />
@@ -45,9 +45,25 @@ export default function BuyTheBookPage() {
               )}
             </div>
             <div className="text-center md:text-left">
-              <h1 className="font-heading text-3xl md:text-5xl font-bold text-foreground text-balance mb-8">
+              {BOOK.title && (
+                <p className="mb-5 text-foreground">
+                  <span className="block font-heading text-xl font-bold">{BOOK.title}</span>
+                  {BOOK.subtitle}
+                </p>
+              )}
+              <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-balance mb-6">
                 {BOOK.headline ?? BOOK.title ?? 'Buy the Book'}
               </h1>
+              <div className="space-y-4 text-lg leading-relaxed text-foreground mb-10">
+                <p>
+                  Most people learn how mortgages work while they&apos;re being sold one. By then, the first number they
+                  heard, the house they fell for and the fear of losing it are already shaping the decision.
+                </p>
+                <p>
+                  <em>The Biased Buyer</em> shows you how to spot those biases, understand the terms and ask the right
+                  questions before you sit down with a lender, so the decision stays yours.
+                </p>
+              </div>
               {BOOK.buyUrl ? (
                 <a
                   href={BOOK.buyUrl}
