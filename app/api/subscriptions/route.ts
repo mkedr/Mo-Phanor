@@ -1,26 +1,19 @@
-import { list } from '@vercel/blob'
 import { NextResponse } from 'next/server'
+import { denyUnlessAdmin } from '@/lib/admin-auth'
+import { readSubmissions } from '@/lib/form-storage'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  const denied = await denyUnlessAdmin()
+  if (denied) return denied
+
   try {
-    const { blobs } = await list({ prefix: 'subscriptions/' })
-    const subscriptionsBlob = blobs.find(b => b.pathname === 'subscriptions/newsletter-subscribers.json')
-    
-    if (!subscriptionsBlob) {
-      return NextResponse.json([])
-    }
-
-    const response = await fetch(subscriptionsBlob.url)
-    const subscriptions = await response.json()
-    
-    // Sort by most recent first
-    subscriptions.sort((a: { submittedAt: string }, b: { submittedAt: string }) => 
-      new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
-    )
-
-    return NextResponse.json(subscriptions)
+    const subscriptions = await readSubmissions<{ id: string; submittedAt: string }>('subscriptions')
+    subscriptions.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime())
+    return NextResponse.json(subscriptions, { headers: { 'Cache-Control': 'no-store' } })
   } catch (error) {
-    console.error('[v0] Error fetching subscriptions:', error)
+    console.error('Error fetching subscriptions:', error)
     return NextResponse.json({ error: 'Failed to fetch subscriptions' }, { status: 500 })
   }
 }
