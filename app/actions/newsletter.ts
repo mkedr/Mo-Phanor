@@ -1,6 +1,6 @@
 'use server'
 
-import { put, list } from '@vercel/blob'
+import { saveSubmission } from '@/lib/form-storage'
 
 interface Subscription {
   id: string
@@ -11,35 +11,6 @@ interface Subscription {
   state: string
   interests: string[]
   submittedAt: string
-}
-
-async function saveSubscriptionToBlob(subscription: Subscription) {
-  // Fetch existing subscriptions
-  let subscriptions: Subscription[] = []
-  
-  try {
-    const { blobs } = await list({ prefix: 'subscriptions/' })
-    const existingBlob = blobs.find(b => b.pathname === 'subscriptions/newsletter-subscribers.json')
-    
-    if (existingBlob) {
-      const response = await fetch(existingBlob.url)
-      subscriptions = await response.json()
-    }
-  } catch {
-    // No existing file, start fresh
-  }
-  
-  // Add new subscription
-  subscriptions.push(subscription)
-  
-  // Save updated list
-  await put('subscriptions/newsletter-subscribers.json', JSON.stringify(subscriptions, null, 2), {
-    access: 'public',
-    contentType: 'application/json',
-    allowOverwrite: true,
-  })
-  
-  return subscriptions.length
 }
 
 export async function submitNewsletter(formData: FormData) {
@@ -116,7 +87,7 @@ Submitted at: ${new Date().toLocaleString()}
 
   // Always save to Blob storage as backup/primary data store
   try {
-    await saveSubscriptionToBlob(subscription)
+    await saveSubmission('subscriptions', subscription)
     savedToStorage = true
   } catch {
     // Storage failed

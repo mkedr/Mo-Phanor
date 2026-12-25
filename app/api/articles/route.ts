@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { put, list } from '@vercel/blob'
+import { denyUnlessAdmin } from '@/lib/admin-auth'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -92,6 +93,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const denied = await denyUnlessAdmin()
+  if (denied) return denied
+
   try {
     const body = await req.json()
     if (!body.title) return NextResponse.json({ error: 'Title required' }, { status: 400 })
@@ -128,6 +132,9 @@ export async function POST(req: Request) {
 }
 
 export async function PUT(req: Request) {
+  const denied = await denyUnlessAdmin()
+  if (denied) return denied
+
   try {
     const { id, ...updates } = await req.json()
     if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 })
@@ -146,6 +153,9 @@ export async function PUT(req: Request) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await denyUnlessAdmin()
+  if (denied) return denied
+
   try {
     let id = req.nextUrl.searchParams.get('id')
 
@@ -174,6 +184,9 @@ export async function DELETE(req: NextRequest) {
 }
 
 export async function PATCH() {
+  const denied = await denyUnlessAdmin()
+  if (denied) return denied
+
   try {
     await save(defaults)
     return NextResponse.json({ success: true, articles: defaults.articles })

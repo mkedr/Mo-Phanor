@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { BOOKING_URL } from '@/lib/site'
 import { Calendar, Download, BookOpen } from 'lucide-react'
 import {
   Accordion,
@@ -284,7 +285,7 @@ export default function FAQPage() {
                     We'll discuss your situation and see if decision coaching is right for you.
                   </p>
                   <Button asChild className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white mt-auto">
-                    <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer">
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                       Book Your Call
                     </a>
                   </Button>
