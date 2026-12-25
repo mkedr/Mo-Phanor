@@ -20,6 +20,9 @@ export default function SubscriptionsAdminPage() {
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [needsLogin, setNeedsLogin] = useState(false)
+  const [password, setPassword] = useState('')
+  const [loginError, setLoginError] = useState('')
 
   useEffect(() => {
     fetchSubscriptions()
@@ -31,6 +34,10 @@ export default function SubscriptionsAdminPage() {
       if (response.ok) {
         const data = await response.json()
         setSubscriptions(data)
+        setError('')
+        setNeedsLogin(false)
+      } else if (response.status === 401) {
+        setNeedsLogin(true)
       } else {
         setError('Failed to load subscriptions')
       }
@@ -38,6 +45,27 @@ export default function SubscriptionsAdminPage() {
       setError('No subscriptions found yet')
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault()
+    setLoginError('')
+    try {
+      const response = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
+      if (!response.ok) {
+        setLoginError(response.status === 401 ? 'Invalid password' : 'Could not sign in')
+        return
+      }
+      setPassword('')
+      setLoading(true)
+      await fetchSubscriptions()
+    } catch {
+      setLoginError('Could not sign in')
     }
   }
 
@@ -64,6 +92,38 @@ export default function SubscriptionsAdminPage() {
     a.download = `newsletter-subscriptions-${new Date().toISOString().split('T')[0]}.csv`
     a.click()
     URL.revokeObjectURL(url)
+  }
+
+  if (needsLogin) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <form onSubmit={handleLogin} className="w-full max-w-sm bg-white rounded-lg border border-border p-8 space-y-4">
+          <h1 className="font-heading text-2xl font-bold text-foreground">Admin sign in</h1>
+          <div>
+            <label htmlFor="admin-password" className="block text-sm font-medium text-foreground mb-1">
+              Password
+            </label>
+            <input
+              id="admin-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-md border border-border px-3 py-2"
+            />
+          </div>
+          {loginError && (
+            <p role="alert" className="text-sm text-red-600">
+              {loginError}
+            </p>
+          )}
+          <Button type="submit" className="w-full">
+            Sign in
+          </Button>
+        </form>
+      </div>
+    )
   }
 
   return (
