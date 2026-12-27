@@ -281,12 +281,12 @@ export default function ArticlesPage() {
                   Ready to Apply These Insights to Your Situation?
                 </h3>
                 <p className="text-muted-foreground mb-6">
-                  If you&apos;ve read this far, you&apos;ve probably already gotten three different answers from three different people — and none of them felt quite right. A 15-minute intro call isn&apos;t a sales pitch. It&apos;s a focused conversation to figure out which decisions actually matter most in your specific situation.
+                  If you&apos;ve read this far, you&apos;ve probably already gotten three different answers from three different people — and none of them felt quite right. A 30-minute intro call isn&apos;t a sales pitch. It&apos;s a focused conversation to figure out which decisions actually matter most in your specific situation.
                 </p>
                 <p className="text-muted-foreground italic mb-6">No jargon. No pressure. Just clarity.</p>
                 <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-white font-semibold">
                   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                    Book a 15-Minute Intro Call
+                    Book a 30-Minute Intro Call
                   </a>
                 </Button>
               </section>

@@ -12,6 +12,7 @@ interface Subscription {
   email: string
   phone: string
   state: string
+  smsConsent?: boolean
   interests: string[]
   submittedAt: string
 }
@@ -70,11 +71,12 @@ export default function SubscriptionsAdminPage() {
   }
 
   function exportToCSV() {
-    const headers = ['Name', 'Email', 'Phone', 'State', 'Interests', 'Date']
+    const headers = ['Name', 'Email', 'Phone', 'Texts OK', 'State', 'Interests', 'Date']
     const rows = subscriptions.map(sub => [
       `${sub.firstName} ${sub.lastName}`,
       sub.email,
       sub.phone || '',
+      sub.smsConsent ? 'Yes' : 'No',
       sub.state || '',
       sub.interests.join('; '),
       new Date(sub.submittedAt).toLocaleDateString()
@@ -194,6 +196,7 @@ export default function SubscriptionsAdminPage() {
                             <a href={`tel:${sub.phone}`} className="hover:text-foreground">
                               {sub.phone}
                             </a>
+                            {sub.smsConsent ? '(texts OK)' : '(no texts)'}
                           </span>
                         )}
                         {sub.state && (

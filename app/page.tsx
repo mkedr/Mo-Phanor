@@ -8,6 +8,7 @@ import Image from "next/image"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
+import { SmsConsent } from "@/components/sms-consent"
 import { BOOKING_URL } from "@/lib/site"
 import { submitGuideDownload } from "@/app/actions/guide-download"
 
@@ -92,14 +93,23 @@ export default function MortgageCoachingPage() {
             fetchPriority="high"
             sizes="100vw"
           />
+          {/* The heading and button are part of the picture, so add a real heading and a tappable link over the button */}
+          <h1 className="sr-only">Your first mortgage deserves a decision coach.</h1>
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a Free Consultation"
+            className="absolute left-[8%] top-[63%] h-[8%] w-[42%] rounded-md"
+          />
         </div>
         {/* Desktop Hero Image */}
         <Image
-          src="/images/hero-mo-entryway-composite.png"
+          src="/images/hero-mo-entryway-composite.webp"
           alt="Mo Phanor in elegant home entryway"
           fill
           className="object-cover object-[85%_center] hidden md:block"
-          priority
+          loading="lazy"
         />
         {/* Mobile: No card overlay - content is baked into image */}
         {/* Desktop: Show card overlay */}
@@ -202,8 +212,8 @@ export default function MortgageCoachingPage() {
                     <div className="w-16 h-16 bg-[#2A9D8F] rounded-full flex items-center justify-center mx-auto mb-4">
                       <CheckCircle2 className="w-8 h-8 text-white" />
                     </div>
-                    <h4 className="font-heading text-xl font-bold text-black mb-2">You're in! Check your inbox for the Buyer's Bias Guide.</h4>
-                    <p className="text-gray-600 mb-4">Your download should start automatically.</p>
+                    <h4 className="font-heading text-xl font-bold text-black mb-2">You're in! Your Buyer's Bias Guide is ready.</h4>
+                    <p className="text-gray-600 mb-4">Your download should start automatically. If it doesn't, use the button below.</p>
                     <Button
                       asChild
                       className="bg-[#2A9D8F] hover:bg-[#238b7e] text-white mb-4 cursor-pointer"
@@ -218,7 +228,7 @@ export default function MortgageCoachingPage() {
                         Download Now
                       </a>
                     </Button>
-                    <p className="text-sm text-gray-500">Didn't get the email? Check your spam folder or contact Mo directly.</p>
+                    <p className="text-sm text-gray-500">Trouble downloading? Call or text Mo at 404-692-2444.</p>
                   </div>
                 ) : (
                   <form 
@@ -254,10 +264,10 @@ export default function MortgageCoachingPage() {
                         hasError = true
                       }
                       
-                      // Validate Phone Number
+                      // The phone number is only needed when the visitor asks for text messages
                       const phone = formData.get('phone')?.toString().trim() || ''
-                      if (!phone) {
-                        newErrors.phone = 'Phone Number is required'
+                      if (!phone && formData.get('smsConsent')) {
+                        newErrors.phone = 'Add your phone number to get text messages, or untick the box below'
                         hasError = true
                       }
                       
@@ -389,7 +399,7 @@ export default function MortgageCoachingPage() {
                         className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none text-black placeholder:text-[#2A9D8F] placeholder:font-medium transition-colors ${
                           guideFieldErrors.phone ? 'border-red-500 bg-red-50' : 'border-gray-300'
                         }`}
-                        placeholder="PHONE NUMBER *"
+                        placeholder="PHONE NUMBER (OPTIONAL)"
                       />
                       {guideFieldErrors.phone && (
                         <p id="guidePhone-error" className="text-red-600 text-sm mt-1" role="alert">
@@ -466,6 +476,8 @@ export default function MortgageCoachingPage() {
                       </div>
                     </div>
                     
+                    <SmsConsent id="guideSmsConsent" />
+
                     <Button 
                       type="submit" 
                       size="lg" 
@@ -484,7 +496,7 @@ export default function MortgageCoachingPage() {
                   </form>
                 )}
                 <p className="text-sm text-gray-500 mt-4">
-                  By submitting this form, you acknowledge that you have read, understood, and agree to be bound by the <a href="/terms" className="text-[#2A9D8F] font-medium hover:underline">SMS Policy and Terms</a>.
+                  By submitting this form, you agree to the <a href="/terms" className="text-[#2A9D8F] font-medium hover:underline">SMS Policy and Terms</a> and <a href="/privacy" className="text-[#2A9D8F] font-medium hover:underline">Privacy Policy</a>.
                 </p>
               </div>
             </div>

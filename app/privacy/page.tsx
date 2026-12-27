@@ -49,7 +49,8 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2">
               <li>Your first and last name</li>
               <li>Your email address</li>
-              <li>Your phone number and state</li>
+              <li>Your state, and your phone number if you choose to give it</li>
+              <li>Whether you agree to receive text messages</li>
               <li>The topics you want to hear about</li>
             </ul>
             <p>
@@ -61,7 +62,11 @@ export default function PrivacyPage() {
           <Section title="Information collected automatically">
             <p>
               Like most websites, our hosting provider may log basic technical details when you visit, such as your IP
-              address, browser type and the pages requested. These logs help keep the site running and secure.
+              address, browser type and the pages requested. These logs help keep the site running and secure. See our{' '}
+              <a href="/cookie-policy" className={link}>
+                Cookie Policy
+              </a>
+              .
             </p>
           </Section>
 
@@ -97,7 +102,7 @@ export default function PrivacyPage() {
 
           <Section title="Text messages">
             <p>
-              Reply STOP to any text to opt out, or HELP for assistance. See our{' '}
+              We only send text messages if you tick the text message box on a form. Reply STOP to any text to opt out, or HELP for assistance. See our{' '}
               <a href="/terms" className={link}>
                 SMS Policy and Terms
               </a>{' '}

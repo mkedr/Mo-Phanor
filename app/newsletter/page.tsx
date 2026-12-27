@@ -7,6 +7,7 @@ import { submitNewsletter } from '@/app/actions/newsletter'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { SmsConsent } from '@/components/sms-consent'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 
 interface FieldErrors {
@@ -100,10 +101,10 @@ export default function NewsletterPage() {
       hasError = true
     }
     
-    // Validate Phone Number
+    // The phone number is only needed when the visitor asks for text messages
     const phone = formData.get('phone')?.toString().trim() || ''
-    if (!phone) {
-      newErrors.phone = 'Phone Number is required'
+    if (!phone && formData.get('smsConsent')) {
+      newErrors.phone = 'Add your phone number to get text messages, or untick the box below'
       hasError = true
     }
     
@@ -272,7 +273,7 @@ export default function NewsletterPage() {
                           className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.phone ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
-                          placeholder="PHONE NUMBER *"
+                          placeholder="PHONE NUMBER (OPTIONAL)"
                         />
                         {fieldErrors.phone && (
                           <p id="newsletterPhone-error" className="text-red-600 text-sm mt-1" role="alert">
@@ -365,6 +366,8 @@ export default function NewsletterPage() {
                         )}
                       </div>
 
+                      <SmsConsent id="newsletterSmsConsent" className="pt-2" />
+
                       <div className="pt-4">
                         <Button 
                           type="submit" 
@@ -383,9 +386,13 @@ export default function NewsletterPage() {
                       </div>
 
                       <p className="text-xs text-muted-foreground leading-relaxed pt-2">
-                        By submitting this form, you acknowledge that you have read, understood, and agree to be bound by the{' '}
+                        By submitting this form, you agree to the{' '}
                         <a href="/terms" className="text-foreground font-semibold hover:underline">
                           SMS Policy and Terms
+                        </a>{' '}
+                        and{' '}
+                        <a href="/privacy" className="text-foreground font-semibold hover:underline">
+                          Privacy Policy
                         </a>
                         .
                       </p>
@@ -403,7 +410,7 @@ export default function NewsletterPage() {
                       You'll receive: {selectedInterests.join(', ')}
                     </p>
                     <p className="text-sm text-muted-foreground mb-8">
-                      Didn't get a confirmation? Check your spam folder.
+                      Questions? Call or text Mo at 404-692-2444.
                     </p>
                     <Button asChild className="bg-[#2A9D8F] hover:bg-[#238b7e] text-white">
                       <a href="/">Return to Home</a>
@@ -424,7 +431,7 @@ export default function NewsletterPage() {
               {/* Photo */}
               <div className="flex-shrink-0">
                 <Image
-                  src="/images/8j9a3549-001.jpg"
+                  src="/images/mo-phanor-headshot.webp"
                   alt="Mo Phanor - Mortgage Decision Coach"
                   width={280}
                   height={350}

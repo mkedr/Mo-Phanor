@@ -19,7 +19,7 @@ export default function TermsPage() {
               SMS Policy and Terms
             </h1>
             <p className="text-muted-foreground">
-              Last updated: March 2026
+              Last updated: December 2026
             </p>
           </div>
 
@@ -30,7 +30,7 @@ export default function TermsPage() {
                 SMS/Text Messaging Terms
               </h2>
               <p className="text-black/80 leading-relaxed mb-4">
-                By providing your phone number and opting in to receive SMS messages from Mo Phanor / Mortgage Decision Coach, you consent to receive text messages related to our services, including but not limited to:
+                Text messages are optional. If you provide your phone number and tick the text message box on one of our forms, you agree to receive SMS messages from Mo Phanor / Mortgage Decision Coach related to our services, including but not limited to:
               </p>
               <ul className="list-disc pl-6 text-black/80 space-y-2 mb-4">
                 <li>Appointment reminders and confirmations</li>
@@ -127,7 +127,7 @@ export default function TermsPage() {
               <ul className="list-disc pl-6 text-black/80 space-y-2 mb-4">
                 <li>You are at least 18 years of age</li>
                 <li>You are the account holder for the phone number provided or have authorization to use it</li>
-                <li>You understand that Mo Phanor provides mortgage decision coaching services, not lending services</li>
+                <li>You understand that decision coaching is not a loan application, a loan approval or a commitment to lend</li>
                 <li>You acknowledge that any information provided is for educational purposes and does not constitute financial advice</li>
                 <li>You will provide accurate and complete information when submitting forms</li>
               </ul>
@@ -138,7 +138,7 @@ export default function TermsPage() {
                 Disclaimer
               </h2>
               <p className="text-black/80 leading-relaxed mb-4">
-                Mo Phanor is a licensed mortgage loan originator (NMLS# 2420740) providing decision coaching services. The information provided through our services is for educational purposes only and should not be considered as financial, legal, or tax advice. Always consult with appropriate professionals before making financial decisions.
+                Mo Phanor is a mortgage loan originator licensed in Georgia (NMLS# 2420740) who works with Loan Factory, Inc. (NMLS# 320841) and also provides decision coaching. The information provided through our services is for educational purposes only and should not be considered as financial, legal, or tax advice. Always consult with appropriate professionals before making financial decisions.
               </p>
             </section>
 
@@ -163,7 +163,6 @@ export default function TermsPage() {
                 <p className="text-black/80">Loan Factory, Inc. NMLS# 320841</p>
                 <p className="text-black/80 mt-4">
                   <strong>Direct:</strong> 404-692-2444<br />
-                  <strong>Office:</strong> 973-712-5876<br />
                   <strong>Email:</strong> talktomo@mophanor.com
                 </p>
               </div>

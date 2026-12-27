@@ -154,7 +154,7 @@ export default function FAQPage() {
           question: "Do I have to know what I want before we talk?",
           answer: (
             <div className="space-y-4">
-              <p>Absolutely not. Most first-time buyers are overwhelmed and don't know where to start. That's exactly what the first conversation (15-minute intro) is for: What's making you anxious? What are you optimizing for? No pressure, no obligation -- just clarity on next steps.</p>
+              <p>Absolutely not. Most first-time buyers are overwhelmed and don't know where to start. That's exactly what the first conversation (30-minute intro) is for: What's making you anxious? What are you optimizing for? No pressure, no obligation -- just clarity on next steps.</p>
             </div>
           )
         },
@@ -279,7 +279,7 @@ export default function FAQPage() {
                     <Calendar className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-heading text-lg font-bold text-black mb-3">
-                    Book a Free 15-Minute Intro
+                    Book a Free 30-Minute Intro
                   </h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-6 flex-1">
                     We'll discuss your situation and see if decision coaching is right for you.

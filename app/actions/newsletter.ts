@@ -9,6 +9,7 @@ interface Subscription {
   email: string
   phone: string
   state: string
+  smsConsent: boolean
   interests: string[]
   submittedAt: string
 }
@@ -19,6 +20,8 @@ export async function submitNewsletter(formData: FormData) {
   const email = formData.get('email') as string
   const phone = formData.get('phone') as string
   const state = formData.get('state') as string
+  // Consent only counts when there is a phone number to text.
+  const smsConsent = formData.get('smsConsent') === 'yes' && Boolean(phone?.trim())
   const interests = formData.getAll('interests') as string[]
 
   // Validate required fields
@@ -39,6 +42,7 @@ export async function submitNewsletter(formData: FormData) {
     email,
     phone: phone || '',
     state: state || '',
+    smsConsent,
     interests,
     submittedAt: new Date().toISOString(),
   }
@@ -51,6 +55,7 @@ Name: ${firstName} ${lastName}
 Email: ${email}
 Phone: ${phone || 'Not provided'}
 State: ${state || 'Not provided'}
+Agreed to text messages: ${smsConsent ? 'Yes' : 'No'}
 Interests: ${interests.join(', ') || 'None selected'}
 
 Submitted at: ${new Date().toLocaleString()}

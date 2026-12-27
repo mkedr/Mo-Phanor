@@ -41,8 +41,8 @@ export function LocalBusinessSchema() {
     telephone: '+1-404-692-2444',
     priceRange: '$$',
     areaServed: {
-      '@type': 'Country',
-      name: 'United States'
+      '@type': 'State',
+      name: 'Georgia'
     },
     serviceType: [
       'Mortgage Consultation',

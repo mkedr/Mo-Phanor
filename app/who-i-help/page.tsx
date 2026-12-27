@@ -182,7 +182,7 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { step: "1", title: "Define Your Goals", desc: "Free 15-minute intro call to understand your timeline, budget comfort, and what success looks like for you." },
+                { step: "1", title: "Define Your Goals", desc: "Free 30-minute intro call to understand your timeline, budget comfort, and what success looks like for you." },
                 { step: "2", title: "Build Your Scenarios", desc: "I create 2–3 real mortgage options with actual numbers—not ballpark estimates." },
                 { step: "3", title: "Debias Your Decision", desc: "We apply bias checks and guardrails to protect you from the most common (and expensive) mental traps." },
                 { step: "4", title: "Choose With Confidence", desc: "You get a clear recommendation with full rationale. The decision is always yours—I just make sure it's an informed one." },
@@ -323,7 +323,7 @@ export default function WhoIHelpPage() {
               <div className="inline-block px-3 py-1 bg-[#2A9D8F]/10 text-[#2A9D8F] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
                 Free Call
               </div>
-              <h3 className="font-heading text-xl font-bold text-black mb-3">Book a 15-Minute Intro Call</h3>
+              <h3 className="font-heading text-xl font-bold text-black mb-3">Book a 30-Minute Intro Call</h3>
               <p className="text-black/70 text-sm leading-relaxed mb-6 flex-grow">
                 No pressure. Just a quick conversation to see if decision coaching is right for you.
               </p>
