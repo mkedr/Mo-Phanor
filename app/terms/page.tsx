@@ -138,7 +138,7 @@ export default function TermsPage() {
                 Disclaimer
               </h2>
               <p className="text-black/80 leading-relaxed mb-4">
-                Mo Phanor is a mortgage loan originator licensed in Georgia (NMLS# 2420740) who works with Loan Factory, Inc. (NMLS# 320841) and also provides decision coaching. The information provided through our services is for educational purposes only and should not be considered as financial, legal, or tax advice. Always consult with appropriate professionals before making financial decisions.
+                Mo Phanor is a mortgage loan originator licensed in Georgia (NMLS# 2420740) who also provides decision coaching. The information provided through our services is for educational purposes only and should not be considered as financial, legal, or tax advice. Always consult with appropriate professionals before making financial decisions.
               </p>
             </section>
 
@@ -160,7 +160,6 @@ export default function TermsPage() {
               </p>
               <div className="bg-[#F5F5F0] rounded-xl p-6 border border-[#E8E4DC]">
                 <p className="text-black font-semibold mb-2">Mo Phanor - Mortgage Decision Coach</p>
-                <p className="text-black/80">Loan Factory, Inc. NMLS# 320841</p>
                 <p className="text-black/80 mt-4">
                   <strong>Direct:</strong> 404-692-2444<br />
                   <strong>Email:</strong> talktomo@mophanor.com
