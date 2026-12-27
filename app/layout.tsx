@@ -2,15 +2,17 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Inter, Lato } from 'next/font/google'
 import { PersonSchema, LocalBusinessSchema, WebsiteSchema } from '@/components/json-ld'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const _inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const _lato = Lato({ weight: ['400', '700'], subsets: ["latin"], variable: '--font-lato' });
 
-const siteUrl = 'https://mophanor.com'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: './' },
   title: {
     default: 'Mo Phanor - Mortgage Decision Coach',
     template: '%s | Mo Phanor'

@@ -8,6 +8,7 @@ import Image from "next/image"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
+import { BOOKING_URL } from "@/lib/site"
 import { submitGuideDownload } from "@/app/actions/guide-download"
 
 interface FieldErrors {
@@ -118,7 +119,7 @@ export default function MortgageCoachingPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6 text-base">
-                <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
               </Button>
             </div>
           </div>
@@ -765,7 +766,7 @@ export default function MortgageCoachingPage() {
                 Not sure which matters most? That's exactly what the Decision Checkup is for.
               </p>
               <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6">
-                <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
               </Button>
             </div>
           </div>

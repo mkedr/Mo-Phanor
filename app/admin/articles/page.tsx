@@ -89,11 +89,11 @@ export default function AdminArticlesPage() {
 
   // Check if already authenticated on mount
   useEffect(() => {
-    const authStatus = sessionStorage.getItem('admin_authenticated')
-    if (authStatus === 'true') {
-      setIsAuthenticated(true)
-    }
-    setAuthLoading(false)
+    fetch('/api/admin/auth')
+      .then((res) => res.json())
+      .then((data) => setIsAuthenticated(Boolean(data.authenticated)))
+      .catch(() => setIsAuthenticated(false))
+      .finally(() => setAuthLoading(false))
   }, [])
 
   useEffect(() => {
@@ -115,7 +115,6 @@ export default function AdminArticlesPage() {
       })
 
       if (res.ok) {
-        sessionStorage.setItem('admin_authenticated', 'true')
         setIsAuthenticated(true)
       } else {
         setAuthError('Invalid password')
@@ -128,7 +127,7 @@ export default function AdminArticlesPage() {
   }
 
   const handleLogout = () => {
-    sessionStorage.removeItem('admin_authenticated')
+    fetch('/api/admin/auth', { method: 'DELETE' })
     setIsAuthenticated(false)
     setPassword('')
   }

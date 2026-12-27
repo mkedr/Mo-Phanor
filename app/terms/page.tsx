@@ -160,7 +160,7 @@ export default function TermsPage() {
               </p>
               <div className="bg-[#F5F5F0] rounded-xl p-6 border border-[#E8E4DC]">
                 <p className="text-black font-semibold mb-2">Mo Phanor - Mortgage Decision Coach</p>
-                <p className="text-black/80">Company NMLS# 2826</p>
+                <p className="text-black/80">Loan Factory, Inc. NMLS# 320841</p>
                 <p className="text-black/80 mt-4">
                   <strong>Direct:</strong> 404-692-2444<br />
                   <strong>Office:</strong> 973-712-5876<br />

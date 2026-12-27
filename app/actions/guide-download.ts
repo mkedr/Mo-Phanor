@@ -1,6 +1,6 @@
 'use server'
 
-import { put, list } from '@vercel/blob'
+import { saveSubmission } from '@/lib/form-storage'
 
 interface GuideDownload {
   id: string
@@ -11,34 +11,6 @@ interface GuideDownload {
   state: string
   interests: string[]
   downloadedAt: string
-}
-
-async function saveDownloadToBlob(download: GuideDownload) {
-  let downloads: GuideDownload[] = []
-  
-  try {
-    const { blobs } = await list({ prefix: 'downloads/' })
-    const existingBlob = blobs.find(b => b.pathname === 'downloads/guide-downloads.json')
-    
-    if (existingBlob) {
-      const response = await fetch(existingBlob.url)
-      downloads = await response.json()
-    }
-  } catch (e) {
-    // No existing file, start fresh
-  }
-  
-  // Add new download
-  downloads.push(download)
-  
-  // Save updated list
-  await put('downloads/guide-downloads.json', JSON.stringify(downloads, null, 2), {
-    access: 'public',
-    contentType: 'application/json',
-    allowOverwrite: true,
-  })
-  
-  return downloads.length
 }
 
 export async function submitGuideDownload(formData: FormData) {
@@ -116,7 +88,7 @@ Downloaded at: ${new Date().toLocaleString()}
 
   // Save to Blob storage
   try {
-    await saveDownloadToBlob(download)
+    await saveSubmission('downloads', download)
     savedToStorage = true
   } catch (error) {
     console.error('Blob storage error:', error)

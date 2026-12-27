@@ -6,6 +6,7 @@ import { Check, X, AlertCircle } from 'lucide-react'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { BOOKING_URL } from '@/lib/site'
 
 export default function WhoIHelpPage() {
   const heroAnimation = useScrollAnimation()
@@ -51,7 +52,7 @@ export default function WhoIHelpPage() {
             If you're overwhelmed by options, confused by trade-offs, and worried about making a costly mistake—you're exactly who I help.
           </p>
           <Button size="lg" asChild className="bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold px-10 py-6">
-            <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
           </Button>
         </div>
       </section>
@@ -272,7 +273,7 @@ export default function WhoIHelpPage() {
                 >
                   <h3 className="font-heading font-bold text-lg text-black mb-3">{item.title}</h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-4">{item.desc}</p>
-                  <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer" className="text-[#2A9D8F] font-semibold text-sm hover:underline">
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[#2A9D8F] font-semibold text-sm hover:underline">
                     Let&apos;s Chat &rarr;
                   </a>
                 </div>
@@ -327,7 +328,7 @@ export default function WhoIHelpPage() {
                 No pressure. Just a quick conversation to see if decision coaching is right for you.
               </p>
               <Button asChild className="w-full bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold">
-                    <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer">Book Free Call</a>
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Free Call</a>
               </Button>
             </div>
 

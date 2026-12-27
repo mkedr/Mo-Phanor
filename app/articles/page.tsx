@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { BOOKING_URL } from '@/lib/site'
 import { ArrowLeft } from 'lucide-react'
 
 interface Article {
@@ -284,7 +285,7 @@ export default function ArticlesPage() {
                 </p>
                 <p className="text-muted-foreground italic mb-6">No jargon. No pressure. Just clarity.</p>
                 <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-white font-semibold">
-                  <a href="https://calendly.com/talktomo-mophanor/30min" target="_blank" rel="noopener noreferrer">
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                     Book a 15-Minute Intro Call
                   </a>
                 </Button>
