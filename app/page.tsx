@@ -9,7 +9,7 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { SmsConsent } from "@/components/sms-consent"
-import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, REVIEWS } from "@/lib/site"
+import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL } from "@/lib/site"
 import { submitGuideDownload } from "@/app/actions/guide-download"
 
 interface FieldErrors {
@@ -428,9 +428,8 @@ export default function MortgageCoachingPage() {
                   in Georgia.
                 </p>
                 <p>
-                  What derails buyers most often isn&apos;t bad credit or high rates. It&apos;s too many options, too much
-                  jargon and too little help thinking it through. I give you a clear way to compare your choices, so you
-                  can stand behind the one you make.
+                  Buying a home can mean too many options, too much jargon and too little help thinking it through. I
+                  give you a clear way to compare your choices, so you can stand behind the one you make.
                 </p>
                 {BOOK_READY && (
                   <p>
@@ -626,33 +625,6 @@ export default function MortgageCoachingPage() {
           </div>
         </div>
       </section>
-
-      {/* Client reviews: add them in lib/site.ts */}
-      {REVIEWS.length > 0 && (
-        <section className="py-20 md:py-28 bg-[#F5F5F0]">
-          <div className="container mx-auto px-4">
-            <div className="max-w-6xl mx-auto">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-12 text-center">What Clients Say</h2>
-              <div className="flex flex-wrap justify-center gap-6">
-                {REVIEWS.map((review) => (
-                  <figure key={review.quote} className="bg-white border border-[#E8E4DC] rounded-xl p-8 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
-                    <blockquote className="text-black leading-relaxed mb-6">&ldquo;{review.quote}&rdquo;</blockquote>
-                    <figcaption className="text-sm">
-                      <span className="font-semibold text-black">{review.name}</span>
-                      {review.detail && <span className="block text-black/70">{review.detail}</span>}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              <div className="text-center mt-12">
-                <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6">
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* What Are You Optimizing For Section */}
       <section className="py-20 md:py-28 bg-white">

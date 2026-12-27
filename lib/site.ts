@@ -41,10 +41,6 @@ export const BOOK: {
 export const BOOK_READY = Boolean(BOOK.title && BOOK.cover && BOOK.buyUrl)
 export const BOOK_PATH = '/buy-the-book'
 
-// Real client reviews only, used with permission. The homepage section stays hidden while this is empty.
-// Example entry: { quote: '...', name: 'First name, last initial', detail: 'First-time buyer, Atlanta' }
-export const REVIEWS: { quote: string; name: string; detail?: string }[] = []
-
 // How Mo is paid, in Mo's own words, approved by Loan Factory.
 // The FAQ question "How do you get paid?" stays hidden until this is set.
 export const HOW_MO_IS_PAID: string | null = null

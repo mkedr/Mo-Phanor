@@ -449,7 +449,7 @@ export default function NewsletterPage() {
                     I&apos;m the Mortgage Decision Coach and MBA-Accredited Mortgage Professional (AMP) who uses behavioral economics to help first-time buyers make clear, confident mortgage decisions.
                   </p>
                   <p>
-                    After 12+ years in the mortgage industry, I&apos;ve seen the same thing derail buyers: not bad credit or high rates, but decision paralysis. Too many options, too much jargon, and too little guidance on how the brain actually processes big financial choices.
+                    I have 12+ years in the mortgage industry. Choosing a mortgage can lead to decision paralysis: too many options, too much jargon, and too little guidance on how the brain actually processes big financial choices.
                   </p>
                   <p>
                     That&apos;s why I don&apos;t just walk you through loan products. I bring a structured decision framework that identifies the cognitive biases quietly influencing your choices and replace overwhelm with clarity. The result is a mortgage decision you can stand behind, not just one you survived.
