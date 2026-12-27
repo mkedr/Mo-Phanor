@@ -9,16 +9,13 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { SmsConsent } from "@/components/sms-consent"
-import { BOOKING_URL } from "@/lib/site"
+import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, REVIEWS } from "@/lib/site"
 import { submitGuideDownload } from "@/app/actions/guide-download"
 
 interface FieldErrors {
   firstName?: string
-  lastName?: string
   email?: string
   phone?: string
-  state?: string
-  interests?: string
 }
 
 export default function MortgageCoachingPage() {
@@ -32,12 +29,10 @@ export default function MortgageCoachingPage() {
   const [guideFormError, setGuideFormError] = useState('')
   const [guideFormSuccess, setGuideFormSuccess] = useState(false)
   const [guideFormLoading, setGuideFormLoading] = useState(false)
-  const [selectedInterests, setSelectedInterests] = useState<string[]>([])
   const [emailTouched, setEmailTouched] = useState(false)
   const [emailValue, setEmailValue] = useState('')
   const [emailValid, setEmailValid] = useState(false)
   const emailRef = useRef<HTMLInputElement>(null)
-  const checkboxGroupRef = useRef<HTMLDivElement>(null)
   
   const validateEmail = (email: string) => {
     if (!email.trim()) {
@@ -67,43 +62,23 @@ export default function MortgageCoachingPage() {
     }
   }
   
-  const handleInterestChange = (value: string, checked: boolean) => {
-    const newInterests = checked 
-      ? [...selectedInterests, value]
-      : selectedInterests.filter(i => i !== value)
-    setSelectedInterests(newInterests)
-    if (newInterests.length > 0) {
-      setGuideFieldErrors(prev => ({ ...prev, interests: undefined }))
-    }
-  }
   return (
     <div className="min-h-screen bg-white">
       <SiteNav />
 
       {/* Hero Section */}
       <section className="relative md:min-h-[85vh] md:flex md:items-center overflow-hidden">
-        {/* Mobile Hero Image - 9:16 aspect ratio container */}
-        <div className="relative w-full aspect-[9/16] md:hidden">
+        {/* Phone: photo on top, card below. Desktop: photo behind the card. */}
+        <div className="relative w-full aspect-[540/580] mt-14 md:hidden">
           <Image
-            src="/images/hero-mobile.webp"
+            src="/images/hero-mo-phone.webp"
             alt="Mo Phanor in elegant home entryway"
             fill
             className="object-cover"
-            priority
-            fetchPriority="high"
+            loading="lazy"
             sizes="100vw"
           />
-          {/* The heading and button are part of the picture, so add a real heading and a tappable link over the button */}
-          <h1 className="sr-only">Your first mortgage deserves a decision coach.</h1>
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book a Free Consultation"
-            className="absolute left-[8%] top-[63%] h-[8%] w-[42%] rounded-md"
-          />
         </div>
-        {/* Desktop Hero Image */}
         <Image
           src="/images/hero-mo-entryway-composite.webp"
           alt="Mo Phanor in elegant home entryway"
@@ -111,11 +86,9 @@ export default function MortgageCoachingPage() {
           className="object-cover object-[85%_center] hidden md:block"
           loading="lazy"
         />
-        {/* Mobile: No card overlay - content is baked into image */}
-        {/* Desktop: Show card overlay */}
-        <div className="relative z-10 container mx-auto px-4 py-8 md:py-16 hidden md:block">
-          <div className="max-w-2xl bg-white/93 backdrop-blur-sm p-10 rounded-xl shadow-lg">
-            <div className="inline-block px-4 py-1.5 bg-[#2A9D8F] rounded-full text-xs font-semibold uppercase tracking-wide text-white mb-5">
+        <div className="relative z-10 container mx-auto px-4 -mt-24 pb-10 md:mt-0 md:py-16">
+          <div className="max-w-2xl bg-white/93 backdrop-blur-sm p-6 md:p-10 rounded-xl shadow-lg">
+            <div className="inline-block px-4 py-1.5 bg-[#0F766E] rounded-full text-xs font-semibold uppercase tracking-wide text-white mb-5">
               Free for First-Time Buyers
             </div>
             <h1 className="font-heading text-3xl lg:text-4xl font-bold mb-4 text-balance leading-tight text-black uppercase">
@@ -124,14 +97,18 @@ export default function MortgageCoachingPage() {
             <p className="text-black text-lg mb-3 leading-relaxed">
               I use behavioral economics and scenario planning to help first-time buyers compare 2–3 options, understand trade-offs, and avoid payment shock or drained savings.
             </p>
-            <p className="text-black/70 text-sm mb-7 italic">
+            <p className="text-black/70 text-sm mb-5 italic">
               No jargon. No pressure. Just clarity.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6 text-base">
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
-              </Button>
-            </div>
+            {BOOK_READY && (
+              <p className="text-black text-sm mb-6">
+                Mo Phanor, author of{' '}
+                <a href={BOOK_PATH} className="text-[#0F766E] font-semibold underline underline-offset-2">{BOOK.title}</a>
+              </p>
+            )}
+            <Button size="lg" asChild className="w-full sm:w-auto bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6 text-base">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
+            </Button>
           </div>
         </div>
       </section>
@@ -139,18 +116,18 @@ export default function MortgageCoachingPage() {
       {/* Free Guide Section */}
       <section id="free-guide" className="py-20 md:py-28 bg-[#0B2545] text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2A9D8F] to-[#D4AF37]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0F766E] to-[#D4AF37]" />
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12 items-start">
               {/* Left Column - Content */}
               <div>
-                <div className="inline-block px-4 py-2 bg-[#2A9D8F] rounded-full text-sm font-semibold uppercase tracking-wide mb-6">
+                <div className="inline-block px-4 py-2 bg-[#0F766E] rounded-full text-sm font-semibold uppercase tracking-wide mb-6">
                   Free for First-Time Buyers
                 </div>
                 <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-balance">
-                  The 7 Cognitive Biases That Cost You Thousands
+                  The 7 Cognitive Biases That Can Cost You Thousands
                 </h2>
                 <p className="text-lg text-white/90 mb-8 leading-relaxed">
                   These mental traps are normal—and expensive. This guide shows you how to recognize and avoid them before choosing a mortgage.
@@ -168,7 +145,7 @@ export default function MortgageCoachingPage() {
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-white/90"><span className="font-semibold text-white">Present Bias:</span> How focusing on monthly payment costs you $30K+ over time</p>
+                    <p className="text-white/90"><span className="font-semibold text-white">Present Bias:</span> How focusing only on the monthly payment can raise your total cost</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -180,7 +157,7 @@ export default function MortgageCoachingPage() {
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-white/90"><span className="font-semibold text-white">Loss Aversion:</span> Why you fear losing money more than gaining it—and how lenders exploit this</p>
+                    <p className="text-white/90"><span className="font-semibold text-white">Loss Aversion:</span> Why you fear losing money more than gaining it—and how that can steer your choice</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -209,14 +186,14 @@ export default function MortgageCoachingPage() {
                 
                 {guideFormSuccess ? (
                   <div className="text-center py-8" role="alert">
-                    <div className="w-16 h-16 bg-[#2A9D8F] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-[#0F766E] rounded-full flex items-center justify-center mx-auto mb-4">
                       <CheckCircle2 className="w-8 h-8 text-white" />
                     </div>
                     <h4 className="font-heading text-xl font-bold text-black mb-2">You're in! Your Buyer's Bias Guide is ready.</h4>
                     <p className="text-gray-600 mb-4">Your download should start automatically. If it doesn't, use the button below.</p>
                     <Button
                       asChild
-                      className="bg-[#2A9D8F] hover:bg-[#238b7e] text-white mb-4 cursor-pointer"
+                      className="bg-[#0F766E] hover:bg-[#115E59] text-white mb-4 cursor-pointer"
                     >
                       <a 
                         href="https://blobs.vusercontent.net/blob/CognitiveBiasGuide_Final-2-NnMS9yxYYBtWBdtEPIMDwWJkpmLB5F.pdf" 
@@ -249,13 +226,6 @@ export default function MortgageCoachingPage() {
                         hasError = true
                       }
                       
-                      // Validate Last Name
-                      const lastName = formData.get('lastName')?.toString().trim() || ''
-                      if (!lastName) {
-                        newErrors.lastName = 'Last Name is required'
-                        hasError = true
-                      }
-                      
                       // Validate email
                       const email = formData.get('email')?.toString() || ''
                       const emailError = validateEmail(email)
@@ -271,14 +241,10 @@ export default function MortgageCoachingPage() {
                         hasError = true
                       }
                       
-                      // Validate State
-                      const state = formData.get('state')?.toString().trim() || ''
-                      if (!state) {
-                        newErrors.state = 'State is required'
-                        hasError = true
-                      }
                       
                       if (hasError) {
+                        // Clear each error as the visitor types, so the button does not move when they tap it
+                        setEmailTouched(true)
                         setGuideFieldErrors(newErrors)
                         return
                       }
@@ -318,9 +284,10 @@ export default function MortgageCoachingPage() {
                         type="text"
                         id="guideFirstName"
                         name="firstName"
+                        onChange={() => setGuideFieldErrors(prev => ({ ...prev, firstName: undefined }))}
                         aria-describedby={guideFieldErrors.firstName ? "guideFirstName-error" : undefined}
                         aria-invalid={!!guideFieldErrors.firstName}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none text-black placeholder:text-[#2A9D8F] placeholder:font-medium transition-colors ${
+                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none text-black placeholder:text-[#0F766E] placeholder:font-medium transition-colors ${
                           guideFieldErrors.firstName ? 'border-red-500 bg-red-50' : 'border-gray-300'
                         }`}
                         placeholder="FIRST NAME *"
@@ -328,27 +295,6 @@ export default function MortgageCoachingPage() {
                       {guideFieldErrors.firstName && (
                         <p id="guideFirstName-error" className="text-red-600 text-sm mt-1" role="alert">
                           {guideFieldErrors.firstName}
-                        </p>
-                      )}
-                    </div>
-                    
-                    {/* Last Name Field */}
-                    <div>
-                      <label htmlFor="guideLastName" className="sr-only">Last Name</label>
-                      <input
-                        type="text"
-                        id="guideLastName"
-                        name="lastName"
-                        aria-describedby={guideFieldErrors.lastName ? "guideLastName-error" : undefined}
-                        aria-invalid={!!guideFieldErrors.lastName}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none text-black placeholder:text-[#2A9D8F] placeholder:font-medium transition-colors ${
-                          guideFieldErrors.lastName ? 'border-red-500 bg-red-50' : 'border-gray-300'
-                        }`}
-                        placeholder="LAST NAME *"
-                      />
-                      {guideFieldErrors.lastName && (
-                        <p id="guideLastName-error" className="text-red-600 text-sm mt-1" role="alert">
-                          {guideFieldErrors.lastName}
                         </p>
                       )}
                     </div>
@@ -367,7 +313,7 @@ export default function MortgageCoachingPage() {
                           onBlur={handleEmailBlur}
                           aria-describedby={guideFieldErrors.email ? "guideEmail-error" : undefined}
                           aria-invalid={!!guideFieldErrors.email}
-                          className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none text-black placeholder:text-[#2A9D8F] placeholder:font-medium transition-colors ${
+                          className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none text-black placeholder:text-[#0F766E] placeholder:font-medium transition-colors ${
                             guideFieldErrors.email 
                               ? 'border-red-500 bg-red-50' 
                               : emailValid 
@@ -394,9 +340,10 @@ export default function MortgageCoachingPage() {
                         type="tel"
                         id="guidePhone"
                         name="phone"
+                        onChange={() => setGuideFieldErrors(prev => ({ ...prev, phone: undefined }))}
                         aria-describedby={guideFieldErrors.phone ? "guidePhone-error" : undefined}
                         aria-invalid={!!guideFieldErrors.phone}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none text-black placeholder:text-[#2A9D8F] placeholder:font-medium transition-colors ${
+                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none text-black placeholder:text-[#0F766E] placeholder:font-medium transition-colors ${
                           guideFieldErrors.phone ? 'border-red-500 bg-red-50' : 'border-gray-300'
                         }`}
                         placeholder="PHONE NUMBER (OPTIONAL)"
@@ -408,74 +355,32 @@ export default function MortgageCoachingPage() {
                       )}
                     </div>
                     
-                    {/* State Field */}
                     <div>
-                      <label htmlFor="guideState" className="sr-only">State</label>
-                      <input
-                        type="text"
+                      <label htmlFor="guideState" className="block text-sm font-medium text-black mb-2">
+                        Are you buying in Georgia? <span className="text-black/70 font-normal">(optional)</span>
+                      </label>
+                      <select
                         id="guideState"
                         name="state"
-                        aria-describedby={guideFieldErrors.state ? "guideState-error" : undefined}
-                        aria-invalid={!!guideFieldErrors.state}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none text-black placeholder:text-[#2A9D8F] placeholder:font-medium transition-colors ${
-                          guideFieldErrors.state ? 'border-red-500 bg-red-50' : 'border-gray-300'
-                        }`}
-                        placeholder="STATE *"
-                      />
-                      {guideFieldErrors.state && (
-                        <p id="guideState-error" className="text-red-600 text-sm mt-1" role="alert">
-                          {guideFieldErrors.state}
-                        </p>
-                      )}
-                    </div>
-                    
-                    {/* Checkbox Group */}
-                    <div className="pt-2">
-                      <p className="text-sm font-medium text-black mb-3">What are you interested in hearing about? <span className="text-muted-foreground font-normal">(optional)</span></p>
-                      <div 
-                        ref={checkboxGroupRef}
-                        className="space-y-2" 
-                        role="group" 
-                        aria-labelledby="interests-label"
-                        
-                        tabIndex={-1}
+                        defaultValue=""
+                        className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-white text-black focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none"
                       >
-                        <label className="flex items-center gap-3 cursor-pointer">
-                          <input 
-                            type="checkbox" 
-                            name="interests" 
-                            value="newsletter" 
-                            checked={selectedInterests.includes('newsletter')}
-                            onChange={(e) => handleInterestChange('newsletter', e.target.checked)}
-                            className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]" 
-                          />
-                          <span className="text-[#2A9D8F]">Newsletter</span>
-                        </label>
-                        <label className="flex items-center gap-3 cursor-pointer">
-                          <input 
-                            type="checkbox" 
-                            name="interests" 
-                            value="webinar" 
-                            checked={selectedInterests.includes('webinar')}
-                            onChange={(e) => handleInterestChange('webinar', e.target.checked)}
-                            className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]" 
-                          />
-                          <span className="text-[#2A9D8F]">Webinar</span>
-                        </label>
-                        <label className="flex items-center gap-3 cursor-pointer">
-                          <input 
-                            type="checkbox" 
-                            name="interests" 
-                            value="events" 
-                            checked={selectedInterests.includes('events')}
-                            onChange={(e) => handleInterestChange('events', e.target.checked)}
-                            className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]" 
-                          />
-                          <span className="text-[#2A9D8F]">Upcoming Events</span>
-                        </label>
-                      </div>
+                        <option value="">Choose one</option>
+                        <option value="Georgia">Yes</option>
+                        <option value="Outside Georgia">No, another state</option>
+                      </select>
                     </div>
-                    
+
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="interests"
+                        value="newsletter"
+                        className="w-5 h-5 shrink-0 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
+                      />
+                      <span className="text-sm text-black">Send me the newsletter too</span>
+                    </label>
+
                     <SmsConsent id="guideSmsConsent" />
 
                     <Button 
@@ -496,8 +401,44 @@ export default function MortgageCoachingPage() {
                   </form>
                 )}
                 <p className="text-sm text-gray-500 mt-4">
-                  By submitting this form, you agree to the <a href="/terms" className="text-[#2A9D8F] font-medium hover:underline">SMS Policy and Terms</a> and <a href="/privacy" className="text-[#2A9D8F] font-medium hover:underline">Privacy Policy</a>.
+                  By submitting this form, you agree to the <a href="/terms" className="text-[#0F766E] font-medium hover:underline">SMS Policy and Terms</a> and <a href="/privacy" className="text-[#0F766E] font-medium hover:underline">Privacy Policy</a>.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Mo */}
+      <section className="py-20 md:py-28 bg-[#F5F5F0]">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+            <Image
+              src="/images/mo-phanor-headshot.webp"
+              alt="Mo Phanor, Mortgage Decision Coach"
+              width={280}
+              height={350}
+              className="rounded-lg shadow-lg shrink-0"
+            />
+            <div>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6">Meet Mo Phanor</h2>
+              <div className="space-y-4 text-black/80 text-lg leading-relaxed">
+                <p>
+                  I&apos;m an MBA-Accredited Mortgage Professional (AMP) with 12+ years in the mortgage industry, licensed
+                  in Georgia.
+                </p>
+                <p>
+                  What derails buyers most often isn&apos;t bad credit or high rates. It&apos;s too many options, too much
+                  jargon and too little help thinking it through. I give you a clear way to compare your choices, so you
+                  can stand behind the one you make.
+                </p>
+                {BOOK_READY && (
+                  <p>
+                    I wrote{' '}
+                    <a href={BOOK_PATH} className="text-[#0F766E] font-semibold underline underline-offset-2">{BOOK.title}</a>{' '}
+                    to help buyers spot the biases that shape the homebuying process.
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -629,8 +570,8 @@ export default function MortgageCoachingPage() {
                 </div>
                 <ul className="space-y-5">
                   {[
-                    "Pushes one \"best rate\" option",
-                    "Commission-driven recommendations",
+                    "Leads with one \"best rate\" option",
+                    "Starts with a product, not your goals",
                     "Focuses on closing the deal fast",
                     "Limited scenario comparison",
                     "You hope you chose right",
@@ -648,8 +589,8 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Decision Coaching Column */}
-              <div className="bg-[#2A9D8F] p-8 md:p-10 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/images/hero-mobile.webp')] bg-cover bg-center opacity-5" />
+              <div className="bg-[#0F766E] p-8 md:p-10 relative overflow-hidden">
+                <div className="absolute inset-0 bg-[url('/images/hero-mo-phone.webp')] bg-cover bg-center opacity-5" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-8">
                     <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
@@ -664,10 +605,10 @@ export default function MortgageCoachingPage() {
                   <ul className="space-y-5">
                     {[
                       "Presents 2–3 structured scenarios with real trade-offs",
-                      "Uses behavioral economics to remove bias",
+                      "Uses behavioral economics to spot and reduce bias",
                       "Focuses on YOUR financial goals and comfort",
                       "Framework-driven, not product-driven",
-                      "You KNOW you chose right",
+                      "You can explain why you chose it",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-4">
                         <div className="mt-1 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
@@ -686,6 +627,33 @@ export default function MortgageCoachingPage() {
         </div>
       </section>
 
+      {/* Client reviews: add them in lib/site.ts */}
+      {REVIEWS.length > 0 && (
+        <section className="py-20 md:py-28 bg-[#F5F5F0]">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-12 text-center">What Clients Say</h2>
+              <div className="flex flex-wrap justify-center gap-6">
+                {REVIEWS.map((review) => (
+                  <figure key={review.quote} className="bg-white border border-[#E8E4DC] rounded-xl p-8 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+                    <blockquote className="text-black leading-relaxed mb-6">&ldquo;{review.quote}&rdquo;</blockquote>
+                    <figcaption className="text-sm">
+                      <span className="font-semibold text-black">{review.name}</span>
+                      {review.detail && <span className="block text-black/70">{review.detail}</span>}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="text-center mt-12">
+                <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6">
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* What Are You Optimizing For Section */}
       <section className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4">
@@ -701,7 +669,7 @@ export default function MortgageCoachingPage() {
 
             <div className="grid md:grid-cols-2 gap-8" ref={mortgageProgramsAnimation.ref}>
               {/* Lowest Monthly Payment */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -719,7 +687,7 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Lowest Total Cost */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -737,7 +705,7 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Maximum Flexibility */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -755,7 +723,7 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Cash Preservation */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -775,10 +743,10 @@ export default function MortgageCoachingPage() {
 
             <div className="text-center mt-12">
               <p className="text-black/70 mb-6">
-                Not sure which matters most? That's exactly what the Decision Checkup is for.
+                Not sure which matters most? That's exactly what a free 30-minute call is for.
               </p>
               <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6">
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
               </Button>
             </div>
           </div>

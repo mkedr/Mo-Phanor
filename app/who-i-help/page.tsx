@@ -6,7 +6,14 @@ import { Check, X, AlertCircle } from 'lucide-react'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
-import { BOOKING_URL } from '@/lib/site'
+import { BOOK_CALL, BOOKING_URL } from '@/lib/site'
+
+const AFTER_DECISION = [
+  { title: 'Pre-approval', desc: 'You apply on Loan Factory\u2019s website and share documents such as pay stubs and bank statements. If you qualify, you get a pre-approval letter to show sellers.' },
+  { title: 'House hunting', desc: 'When you find a home you like, we rerun your scenarios with its real price, taxes and insurance before you make an offer.' },
+  { title: 'Under contract', desc: 'You choose your loan and decide when to lock your rate. The home is appraised, and the lender reviews your file and may ask for more documents.' },
+  { title: 'Closing', desc: 'You get your final numbers at least three business days before closing. We compare them with the option you chose, then you sign and get your keys.' },
+]
 
 export default function WhoIHelpPage() {
   const heroAnimation = useScrollAnimation()
@@ -51,8 +58,8 @@ export default function WhoIHelpPage() {
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed mb-8">
             If you're overwhelmed by options, confused by trade-offs, and worried about making a costly mistake—you're exactly who I help.
           </p>
-          <Button size="lg" asChild className="bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold px-10 py-6">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
+          <Button size="lg" asChild className="bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold px-10 py-6">
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
           </Button>
         </div>
       </section>
@@ -83,8 +90,8 @@ export default function WhoIHelpPage() {
                   style={{ transitionDelay: `${index * 100}ms` }}
                 >
                   <div className="flex items-start gap-4">
-                    <div className="p-2 bg-[#2A9D8F]/10 rounded-full flex-shrink-0">
-                      <Check className="h-5 w-5 text-[#2A9D8F]" />
+                    <div className="p-2 bg-[#0F766E]/10 rounded-full flex-shrink-0">
+                      <Check className="h-5 w-5 text-[#0F766E]" />
                     </div>
                     <div>
                       <h3 className="font-heading font-bold text-lg text-black mb-2">{item.title}</h3>
@@ -113,7 +120,7 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-2 gap-8" ref={decisionsAnimation.ref}>
               {/* Payment Comfort - Color A (blue-gray) */}
-              <div className={`group bg-[#EDF1F5] border border-[#D8DDE5] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#EDF1F5] border border-[#D8DDE5] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 decisionsAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}>
                 <div className="text-4xl mb-4">&#128176;</div>
@@ -127,7 +134,7 @@ export default function WhoIHelpPage() {
               </div>
 
               {/* Total Cost Over Time - Color B (cream) */}
-              <div className={`group bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 decisionsAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`} style={{ transitionDelay: '100ms' }}>
                 <div className="text-4xl mb-4">&#128202;</div>
@@ -141,7 +148,7 @@ export default function WhoIHelpPage() {
               </div>
 
               {/* Cash Flexibility - Color B (cream) */}
-              <div className={`group bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 decisionsAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`} style={{ transitionDelay: '200ms' }}>
                 <div className="text-4xl mb-4">&#128181;</div>
@@ -155,7 +162,7 @@ export default function WhoIHelpPage() {
               </div>
 
               {/* Future Optionality - Color A (blue-gray) */}
-              <div className={`group bg-[#EDF1F5] border border-[#D8DDE5] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-[#EDF1F5] border border-[#D8DDE5] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 decisionsAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`} style={{ transitionDelay: '300ms' }}>
                 <div className="text-4xl mb-4">&#128260;</div>
@@ -182,8 +189,8 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { step: "1", title: "Define Your Goals", desc: "Free 30-minute intro call to understand your timeline, budget comfort, and what success looks like for you." },
-                { step: "2", title: "Build Your Scenarios", desc: "I create 2–3 real mortgage options with actual numbers—not ballpark estimates." },
+                { step: "1", title: "Define Your Goals", desc: "A free 30-minute call to understand your timeline, budget comfort, and what success looks like for you." },
+                { step: "2", title: "Build Your Scenarios", desc: "I build 2–3 mortgage options with itemized numbers and clear assumptions, so you can compare them side by side." },
                 { step: "3", title: "Debias Your Decision", desc: "We apply bias checks and guardrails to protect you from the most common (and expensive) mental traps." },
                 { step: "4", title: "Choose With Confidence", desc: "You get a clear recommendation with full rationale. The decision is always yours—I just make sure it's an informed one." },
               ].map((item, index) => (
@@ -203,6 +210,18 @@ export default function WhoIHelpPage() {
                   <p className="text-black/70 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-16 bg-white border border-border rounded-xl p-6 md:p-10">
+              <h3 className="font-heading text-2xl md:text-3xl font-bold text-black mb-8">What Happens After You Decide</h3>
+              <ol className="grid md:grid-cols-2 gap-x-10 gap-y-8">
+                {AFTER_DECISION.map((item) => (
+                  <li key={item.title}>
+                    <h4 className="font-heading font-bold text-lg text-black mb-2">{item.title}</h4>
+                    <p className="text-black/70 leading-relaxed">{item.desc}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
@@ -306,12 +325,12 @@ export default function WhoIHelpPage() {
           }`}>
             {/* Path 1 - Free Resource */}
             <div className="bg-white rounded-xl p-8 text-center flex flex-col">
-              <div className="inline-block px-3 py-1 bg-[#2A9D8F]/10 text-[#2A9D8F] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
+              <div className="inline-block px-3 py-1 bg-[#0F766E]/10 text-[#0F766E] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
                 Free Resource
               </div>
               <h3 className="font-heading text-xl font-bold text-black mb-3">Download the Buyer's Bias Guide</h3>
               <p className="text-black/70 text-sm leading-relaxed mb-6 flex-grow">
-                7 cognitive traps that cost first-time buyers thousands—and how to avoid them.
+                7 cognitive traps that can cost first-time buyers thousands—and how to avoid them.
               </p>
               <Button asChild className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold">
                 <a href="/#free-guide">Download Free Guide</a>
@@ -320,21 +339,21 @@ export default function WhoIHelpPage() {
 
             {/* Path 2 - Free Call */}
             <div className="bg-white rounded-xl p-8 text-center flex flex-col">
-              <div className="inline-block px-3 py-1 bg-[#2A9D8F]/10 text-[#2A9D8F] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
+              <div className="inline-block px-3 py-1 bg-[#0F766E]/10 text-[#0F766E] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
                 Free Call
               </div>
-              <h3 className="font-heading text-xl font-bold text-black mb-3">Book a 30-Minute Intro Call</h3>
+              <h3 className="font-heading text-xl font-bold text-black mb-3">Book a Free 30-Minute Call</h3>
               <p className="text-black/70 text-sm leading-relaxed mb-6 flex-grow">
                 No pressure. Just a quick conversation to see if decision coaching is right for you.
               </p>
-              <Button asChild className="w-full bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold">
-                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Free Call</a>
+              <Button asChild className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold">
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
               </Button>
             </div>
 
             {/* Path 3 - Free Newsletter */}
             <div className="bg-white rounded-xl p-8 text-center flex flex-col">
-              <div className="inline-block px-3 py-1 bg-[#2A9D8F]/10 text-[#2A9D8F] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
+              <div className="inline-block px-3 py-1 bg-[#0F766E]/10 text-[#0F766E] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
                 Free Newsletter
               </div>
               <h3 className="font-heading text-xl font-bold text-black mb-3">Get Weekly Decision Tips</h3>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: 'Mo Phanor - Mortgage Decision Coach',
     template: '%s | Mo Phanor'
   },
-  description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics. Expert mortgage coaching with clarity and confidence.',
+  description: 'Helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics. Expert mortgage coaching with clarity and confidence.',
   keywords: ['mortgage', 'mortgage coach', 'first-time homebuyer', 'mortgage decisions', 'behavioral economics', 'mortgage advice', 'home buying', 'Mo Phanor'],
   authors: [{ name: 'Mo Phanor' }],
   creator: 'Mo Phanor',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'Mo Phanor - Mortgage Decision Coach',
     title: 'Mo Phanor - Mortgage Decision Coach',
-    description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
+    description: 'Helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics.',
     images: [
       {
         url: '/og-image.png',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Mo Phanor - Mortgage Decision Coach',
-    description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
+    description: 'Helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics.',
     images: ['/og-image.png'],
   },
   robots: {

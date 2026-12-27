@@ -194,7 +194,7 @@ export default function NewsletterPage() {
                           name="firstName"
                           aria-describedby={fieldErrors.firstName ? "newsletterFirstName-error" : undefined}
                           aria-invalid={!!fieldErrors.firstName}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.firstName ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
                           placeholder="FIRST NAME *"
@@ -215,7 +215,7 @@ export default function NewsletterPage() {
                           name="lastName"
                           aria-describedby={fieldErrors.lastName ? "newsletterLastName-error" : undefined}
                           aria-invalid={!!fieldErrors.lastName}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.lastName ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
                           placeholder="LAST NAME *"
@@ -241,7 +241,7 @@ export default function NewsletterPage() {
                             onBlur={handleEmailBlur}
                             aria-describedby={fieldErrors.email ? "newsletterEmail-error" : undefined}
                             aria-invalid={!!fieldErrors.email}
-                            className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                            className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                               fieldErrors.email 
                                 ? 'border-red-500 bg-red-50' 
                                 : emailValid 
@@ -270,7 +270,7 @@ export default function NewsletterPage() {
                           name="phone"
                           aria-describedby={fieldErrors.phone ? "newsletterPhone-error" : undefined}
                           aria-invalid={!!fieldErrors.phone}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.phone ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
                           placeholder="PHONE NUMBER (OPTIONAL)"
@@ -291,7 +291,7 @@ export default function NewsletterPage() {
                           name="state"
                           aria-describedby={fieldErrors.state ? "newsletterState-error" : undefined}
                           aria-invalid={!!fieldErrors.state}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.state ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
                           placeholder="STATE *"
@@ -324,7 +324,7 @@ export default function NewsletterPage() {
                               value="Newsletter"
                               checked={selectedInterests.includes('Newsletter')}
                               onChange={(e) => handleInterestChange('Newsletter', e.target.checked)}
-                              className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+                              className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="newsletter-opt" className="text-sm text-muted-foreground cursor-pointer">
                               Newsletter
@@ -338,7 +338,7 @@ export default function NewsletterPage() {
                               value="Webinar"
                               checked={selectedInterests.includes('Webinar')}
                               onChange={(e) => handleInterestChange('Webinar', e.target.checked)}
-                              className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+                              className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="webinar-opt" className="text-sm text-muted-foreground cursor-pointer">
                               Webinar
@@ -352,7 +352,7 @@ export default function NewsletterPage() {
                               value="Upcoming Events"
                               checked={selectedInterests.includes('Upcoming Events')}
                               onChange={(e) => handleInterestChange('Upcoming Events', e.target.checked)}
-                              className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+                              className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="events-opt" className="text-sm text-muted-foreground cursor-pointer">
                               Upcoming Events
@@ -401,7 +401,7 @@ export default function NewsletterPage() {
                 ) : (
                   <div className="text-center py-12" role="alert">
                     <div className="mb-6">
-                      <CheckCircle2 className="w-20 h-20 text-[#2A9D8F] mx-auto" />
+                      <CheckCircle2 className="w-20 h-20 text-[#0F766E] mx-auto" />
                     </div>
                     <h2 className="font-heading text-4xl font-bold text-foreground mb-4">
                       Welcome! You've been added to the list.
@@ -412,7 +412,7 @@ export default function NewsletterPage() {
                     <p className="text-sm text-muted-foreground mb-8">
                       Questions? Call or text Mo at 404-692-2444.
                     </p>
-                    <Button asChild className="bg-[#2A9D8F] hover:bg-[#238b7e] text-white">
+                    <Button asChild className="bg-[#0F766E] hover:bg-[#115E59] text-white">
                       <a href="/">Return to Home</a>
                     </Button>
                   </div>
@@ -446,7 +446,7 @@ export default function NewsletterPage() {
                 </h2>
                 <div className="space-y-4 text-black/80 leading-relaxed">
                   <p>
-                    I&apos;m the Mortgage Decision Coach and MBA-Accredited Mortgage Professional (AMP) who uses behavioral economics to help first-time buyers make confident, bias-free mortgage decisions.
+                    I&apos;m the Mortgage Decision Coach and MBA-Accredited Mortgage Professional (AMP) who uses behavioral economics to help first-time buyers make clear, confident mortgage decisions.
                   </p>
                   <p>
                     After 12+ years in the mortgage industry, I&apos;ve seen the same thing derail buyers: not bad credit or high rates, but decision paralysis. Too many options, too much jargon, and too little guidance on how the brain actually processes big financial choices.

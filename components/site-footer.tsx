@@ -76,7 +76,7 @@ export function SiteFooter() {
                   className="mt-4 h-10 w-auto object-contain"
                 />
               )}
-              <p className="mt-4 text-xs text-muted-foreground/80 italic">
+              <p className="mt-4 text-xs text-muted-foreground italic">
                 Mortgage Decision Coach™ is a brand of Mo Phanor.
               </p>
               <Image
@@ -147,7 +147,7 @@ export function SiteFooter() {
                   className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-opacity"
                 >
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                  Book a call
+                  Book a Free Call
                 </a>
 
                 {/* Social Media Icons */}
@@ -244,13 +244,13 @@ export function SiteFooter() {
             <p className="text-xs text-muted-foreground text-center mb-2">
               © {year} Mo Phanor • All rights reserved
             </p>
-            <p className="text-xs text-muted-foreground/60 text-center">
+            <p className="text-xs text-muted-foreground text-center">
               Built by{' '}
               <a
                 href="https://remisimmons.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-muted-foreground transition-colors"
+                className="hover:text-primary transition-colors"
               >
                 RemiSimmons.com
               </a>

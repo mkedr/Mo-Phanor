@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
-import { BOOKING_URL } from '@/lib/site'
+import { BOOK_CALL, BOOKING_URL, HOW_MO_IS_PAID } from '@/lib/site'
 import { Calendar, Download, BookOpen } from 'lucide-react'
 import {
   Accordion,
@@ -50,7 +50,7 @@ export default function FAQPage() {
           question: "How do I avoid cognitive biases when choosing a mortgage?",
           answer: (
             <div className="space-y-4">
-              <p>You can't avoid them completely (they're hardwired) -- but you can recognize and counteract them. The 7 most expensive biases:</p>
+              <p>You can't avoid them completely (they're hardwired) -- but you can recognize and counteract them. Seven to watch for:</p>
               <ul className="list-disc list-inside space-y-1 ml-2">
                 <li><strong>Anchoring:</strong> First rate you see becomes your reference point</li>
                 <li><strong>Present bias:</strong> Focus on monthly payment, ignore total cost</li>
@@ -86,7 +86,7 @@ export default function FAQPage() {
           question: "How much house can I actually afford?",
           answer: (
             <div className="space-y-4">
-              <p>Other lenders will tell you what you CAN borrow. I help you figure out what you SHOULD borrow.</p>
+              <p>A pre-approval tells you what you CAN borrow. I help you figure out what you SHOULD borrow.</p>
               <p><strong>The difference:</strong></p>
               <ul className="list-disc list-inside space-y-1 ml-2">
                 <li><strong>Can afford:</strong> Max DTI 43-50%, approval up to $500K</li>
@@ -98,7 +98,7 @@ export default function FAQPage() {
                 <li><strong>Savings buffer:</strong> Do you have 6-12 months reserves after closing?</li>
                 <li><strong>Lifestyle test:</strong> Does this payment leave room for travel, savings, life?</li>
               </ul>
-              <p>Most people overextend by 10-15% -- not because they're reckless, but because they anchor on the pre-approval max.</p>
+              <p>It's easy to overextend -- not because you're reckless, but because you anchor on the pre-approval max.</p>
             </div>
           )
         },
@@ -108,7 +108,7 @@ export default function FAQPage() {
           answer: (
             <div className="space-y-4">
               <p>Depends on your priorities -- but you need to see BOTH before deciding.</p>
-              <p><strong>Optimize for monthly payment:</strong> 30-year term, minimal/no points, lower down payment. Trade-off: Pay $50K-100K more in interest over life of loan.</p>
+              <p><strong>Optimize for monthly payment:</strong> 30-year term, minimal/no points, lower down payment. Trade-off: Pay more in interest over the life of the loan.</p>
               <p><strong>Optimize for total cost:</strong> 15-20 year term, pay points, larger down payment. Trade-off: Higher monthly payment, less cash flexibility.</p>
               <p>Most people don't choose -- they default to whatever the lender shows them first (anchoring bias).</p>
               <p><strong>Better approach:</strong> I show you 2-3 scenarios along the spectrum, you choose based on what matters most to YOU.</p>
@@ -125,7 +125,7 @@ export default function FAQPage() {
               <p><strong>Less down (keep reserves):</strong> Maintains 6-12 months emergency fund, gives financial breathing room. But you pay PMI ($150-300/month) and higher total interest.</p>
               <p><strong>The bias:</strong> Loss aversion makes PMI feel like "throwing money away" -- even if depleting savings is riskier.</p>
               <p><strong>The framework:</strong> Run the numbers on PMI cost over expected ownership (drops off at 78-80% LTV), reserves left after closing, and your comfort with liquidity vs. monthly cost.</p>
-              <p><strong>Reality:</strong> Most first-time buyers are better off with 10% down + healthy reserves than 20% down + $5K left in the bank.</p>
+              <p><strong>Reality:</strong> For many first-time buyers, a smaller down payment with healthy reserves is safer than 20% down with little left in the bank.</p>
             </div>
           )
         }
@@ -136,7 +136,7 @@ export default function FAQPage() {
       faqs: [
         {
           id: "decision-checkup",
-          question: "What's a Decision Checkup?",
+          question: "How does decision coaching work?",
           answer: (
             <div className="space-y-4">
               <p>A structured, 4-step process to help you choose a mortgage confidently:</p>
@@ -150,11 +150,29 @@ export default function FAQPage() {
           )
         },
         {
+          id: "after-decision",
+          question: "What happens after I choose a mortgage?",
+          answer: (
+            <div className="space-y-4">
+              <p>I stay with you through closing:</p>
+              <ul className="list-disc list-inside space-y-1 ml-2">
+                <li><strong>Pre-approval:</strong> You apply on Loan Factory's website and share your documents</li>
+                <li><strong>House hunting:</strong> We rerun your scenarios with the real numbers for a home you like</li>
+                <li><strong>Under contract:</strong> You decide when to lock your rate, the home is appraised and the lender reviews your file</li>
+                <li><strong>Closing:</strong> We compare your final numbers with the option you chose before you sign</li>
+              </ul>
+            </div>
+          )
+        },
+        ...(HOW_MO_IS_PAID
+          ? [{ id: "how-paid", question: "How do you get paid?", answer: <p>{HOW_MO_IS_PAID}</p> }]
+          : []),
+        {
           id: "know-what-i-want",
           question: "Do I have to know what I want before we talk?",
           answer: (
             <div className="space-y-4">
-              <p>Absolutely not. Most first-time buyers are overwhelmed and don't know where to start. That's exactly what the first conversation (30-minute intro) is for: What's making you anxious? What are you optimizing for? No pressure, no obligation -- just clarity on next steps.</p>
+              <p>Absolutely not. Most first-time buyers are overwhelmed and don't know where to start. That's exactly what the free 30-minute call is for: What's making you anxious? What are you optimizing for? No pressure, no obligation -- just clarity on next steps.</p>
             </div>
           )
         },
@@ -203,7 +221,7 @@ export default function FAQPage() {
                 <li>Are you confident this is the best fit for your goals?</li>
               </ul>
               <p><strong>If yes to all four:</strong> You're probably fine.</p>
-              <p><strong>If no to any:</strong> A Decision Checkup might show you better options -- or confirm your bank's loan is the right choice, which is also valuable.</p>
+              <p><strong>If no to any:</strong> A free 30-minute call might show you better options -- or confirm your bank's loan is the right choice, which is also valuable.</p>
               <p>No obligation to switch -- but worth seeing what you might be missing.</p>
             </div>
           )
@@ -218,7 +236,7 @@ export default function FAQPage() {
       <SiteNav />
 
       {/* FAQ Hero */}
-      <section className="py-12 md:py-20 bg-gradient-to-br from-[#1e3a5f] to-[#2A9D8F] pt-24 md:pt-32">
+      <section className="py-12 md:py-20 bg-gradient-to-br from-[#1e3a5f] to-[#0F766E] pt-24 md:pt-32">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 text-balance">
@@ -241,7 +259,7 @@ export default function FAQPage() {
             {faqSections.map((section, sectionIndex) => (
               <div key={sectionIndex}>
                 {/* Section Header */}
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-black mb-8 pb-4 border-b-2 border-[#2A9D8F]">
+                <h2 className="font-heading text-2xl md:text-3xl font-bold text-black mb-8 pb-4 border-b-2 border-[#0F766E]">
                   {section.title}
                 </h2>
                 
@@ -252,7 +270,7 @@ export default function FAQPage() {
                       value={faq.id}
                       className="border border-border rounded-lg px-6 bg-[#F5F5F0] data-[state=open]:bg-white data-[state=open]:shadow-md transition-all duration-300"
                     >
-                      <AccordionTrigger className="py-5 text-left hover:no-underline [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-[#2A9D8F]">
+                      <AccordionTrigger className="py-5 text-left hover:no-underline [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-[#0F766E]">
                         <span className="font-heading text-lg md:text-xl font-bold text-black pr-4">
                           {faq.question}
                         </span>
@@ -268,39 +286,39 @@ export default function FAQPage() {
 
             {/* Still Have Questions - 3 Column CTA */}
             <div className="pt-8">
-              <h2 className="font-heading text-2xl md:text-3xl font-bold text-black mb-8 pb-4 border-b-2 border-[#2A9D8F]">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-black mb-8 pb-4 border-b-2 border-[#0F766E]">
                 Still Have Questions?
               </h2>
               
               <div className="grid md:grid-cols-3 gap-6">
                 {/* Book a Call */}
-                <div className="bg-[#F5F5F0] rounded-xl p-6 text-center border border-border hover:border-[#2A9D8F] hover:shadow-lg transition-all duration-300 flex flex-col">
-                  <div className="w-12 h-12 bg-[#2A9D8F] rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-[#F5F5F0] rounded-xl p-6 text-center border border-border hover:border-[#0F766E] hover:shadow-lg transition-all duration-300 flex flex-col">
+                  <div className="w-12 h-12 bg-[#0F766E] rounded-full flex items-center justify-center mx-auto mb-4">
                     <Calendar className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-heading text-lg font-bold text-black mb-3">
-                    Book a Free 30-Minute Intro
+                    Book a Free 30-Minute Call
                   </h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-6 flex-1">
                     We'll discuss your situation and see if decision coaching is right for you.
                   </p>
                   <Button asChild className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white mt-auto">
                     <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                      Book Your Call
+                      {BOOK_CALL}
                     </a>
                   </Button>
                 </div>
 
                 {/* Download Guide */}
-                <div className="bg-[#F5F5F0] rounded-xl p-6 text-center border border-border hover:border-[#2A9D8F] hover:shadow-lg transition-all duration-300 flex flex-col">
-                  <div className="w-12 h-12 bg-[#2A9D8F] rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-[#F5F5F0] rounded-xl p-6 text-center border border-border hover:border-[#0F766E] hover:shadow-lg transition-all duration-300 flex flex-col">
+                  <div className="w-12 h-12 bg-[#0F766E] rounded-full flex items-center justify-center mx-auto mb-4">
                     <Download className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-heading text-lg font-bold text-black mb-3">
                     Download the Buyer's Bias Guide
                   </h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-6 flex-1">
-                    Learn the 7 cognitive traps that cost first-timers money -- before talking to any lender.
+                    Learn the 7 cognitive traps that can cost first-timers money -- before talking to any lender.
                   </p>
                   <Button asChild className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white mt-auto">
                     <a href="/#free-guide">
@@ -310,8 +328,8 @@ export default function FAQPage() {
                 </div>
 
                 {/* Browse Articles */}
-                <div className="bg-[#F5F5F0] rounded-xl p-6 text-center border border-border hover:border-[#2A9D8F] hover:shadow-lg transition-all duration-300 flex flex-col">
-                  <div className="w-12 h-12 bg-[#2A9D8F] rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-[#F5F5F0] rounded-xl p-6 text-center border border-border hover:border-[#0F766E] hover:shadow-lg transition-all duration-300 flex flex-col">
+                  <div className="w-12 h-12 bg-[#0F766E] rounded-full flex items-center justify-center mx-auto mb-4">
                     <BookOpen className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-heading text-lg font-bold text-black mb-3">

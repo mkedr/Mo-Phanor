@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { BOOK_PATH, BOOK_READY, MORTGAGE_URL } from '@/lib/site'
+import { BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, MORTGAGE_URL } from '@/lib/site'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -48,13 +48,17 @@ export function SiteNav() {
               <Phone className="h-4 w-4" />
               404-692-2444
             </a>
-            <Button asChild size="sm" className="hidden sm:flex bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold text-xs px-3 sm:px-4">
-              <a
-                href={MORTGAGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apply for Mortgage
+            <a
+              href={MORTGAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:block text-sm font-semibold text-foreground hover:text-primary transition-colors"
+            >
+              Apply
+            </a>
+            <Button asChild size="sm" className="bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-xs px-3 sm:px-4">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Book a Call
               </a>
             </Button>
             
@@ -96,7 +100,12 @@ export function SiteNav() {
                 <Phone className="h-4 w-4" />
                 404-692-2444
               </a>
-              <Button asChild className="w-full bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold">
+              <Button asChild className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold">
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                  {BOOK_CALL}
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="w-full font-semibold bg-transparent">
                 <a
                   href={MORTGAGE_URL}
                   target="_blank"

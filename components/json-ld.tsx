@@ -6,7 +6,7 @@ export function PersonSchema() {
     '@type': 'Person',
     name: 'Mo Phanor',
     jobTitle: 'Mortgage Decision Coach',
-    description: 'MBA-Accredited Mortgage Professional helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
+    description: 'MBA-Accredited Mortgage Professional helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics.',
     url: SITE_URL,
     sameAs: Object.values(SOCIAL),
     knowsAbout: [
@@ -66,7 +66,7 @@ export function WebsiteSchema() {
     '@type': 'WebSite',
     name: 'Mo Phanor - Mortgage Decision Coach',
     url: SITE_URL,
-    description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
+    description: 'Helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics.',
     publisher: {
       '@type': 'Person',
       name: 'Mo Phanor'

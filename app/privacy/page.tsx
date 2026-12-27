@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
-const link = 'text-[#2A9D8F] font-medium hover:underline'
+const link = 'text-[#0F766E] font-medium hover:underline'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

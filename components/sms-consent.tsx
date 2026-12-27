@@ -7,7 +7,7 @@ export function SmsConsent({ id, className = '' }: { id: string; className?: str
         id={id}
         name="smsConsent"
         value="yes"
-        className="mt-0.5 w-5 h-5 shrink-0 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+        className="mt-0.5 w-5 h-5 shrink-0 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
       />
       <label htmlFor={id} className="text-xs text-gray-600 leading-relaxed cursor-pointer">
         <span className="font-semibold text-black">Text me too (optional).</span> I agree to receive text messages from Mo

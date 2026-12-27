@@ -5,7 +5,6 @@ import { saveSubmission } from '@/lib/form-storage'
 interface GuideDownload {
   id: string
   firstName: string
-  lastName: string
   email: string
   phone: string
   state: string
@@ -16,7 +15,6 @@ interface GuideDownload {
 
 export async function submitGuideDownload(formData: FormData) {
   const firstName = formData.get('firstName') as string
-  const lastName = formData.get('lastName') as string
   const email = formData.get('email') as string
   const phone = formData.get('phone') as string
   const state = formData.get('state') as string
@@ -25,7 +23,7 @@ export async function submitGuideDownload(formData: FormData) {
   const interests = formData.getAll('interests') as string[]
 
   // Validate required fields
-  if (!firstName?.trim() || !lastName?.trim() || !email?.trim()) {
+  if (!firstName?.trim() || !email?.trim()) {
     return { success: false, message: 'Please fill in all required fields.' }
   }
 
@@ -38,7 +36,6 @@ export async function submitGuideDownload(formData: FormData) {
   const download: GuideDownload = {
     id: `dl_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
     firstName: firstName.trim(),
-    lastName: lastName.trim(),
     email: email.trim(),
     phone: phone?.trim() || '',
     state: state?.trim() || '',
@@ -51,7 +48,7 @@ export async function submitGuideDownload(formData: FormData) {
   const emailBody = `
 New Guide Download Request
 
-Name: ${firstName} ${lastName}
+Name: ${firstName}
 Email: ${email}
 Phone: ${phone || 'Not provided'}
 State: ${state || 'Not provided'}
@@ -78,7 +75,7 @@ Downloaded at: ${new Date().toLocaleString()}
           from: 'Mo Phanor <onboarding@resend.dev>',
           to: 'talktomo@mophanor.com',
           reply_to: email,
-          subject: `New Guide Download: ${firstName} ${lastName}`,
+          subject: `New Guide Download: ${firstName}`,
           text: emailBody,
         }),
       })

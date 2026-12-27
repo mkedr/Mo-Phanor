@@ -2,6 +2,8 @@
 export const SITE_URL = 'https://mophanor.com'
 
 export const BOOKING_URL = 'https://scheduler.zoom.us/mophanor/30-mins-with-mo'
+// One name for the call everywhere: "free 30-minute call".
+export const BOOK_CALL = 'Book a Free Call'
 export const MORTGAGE_URL = 'https://www.loanfactory.com/mophanor'
 export const HELOC_URL =
   'https://heloc.loanfactory.com/account/heloc/register?referrer=198e6c01-d4bf-48db-9114-ca1bdabe1898'
@@ -38,3 +40,11 @@ export const BOOK: {
 
 export const BOOK_READY = Boolean(BOOK.title && BOOK.cover && BOOK.buyUrl)
 export const BOOK_PATH = '/buy-the-book'
+
+// Real client reviews only, used with permission. The homepage section stays hidden while this is empty.
+// Example entry: { quote: '...', name: 'First name, last initial', detail: 'First-time buyer, Atlanta' }
+export const REVIEWS: { quote: string; name: string; detail?: string }[] = []
+
+// How Mo is paid, in Mo's own words, approved by Loan Factory.
+// The FAQ question "How do you get paid?" stays hidden until this is set.
+export const HOW_MO_IS_PAID: string | null = null
