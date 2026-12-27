@@ -423,39 +423,24 @@ export default function NewsletterPage() {
         </div>
       </section>
 
-      {/* Meet Your Decision Coach Section */}
-      <section className="py-16 md:py-24 bg-[#F5F5F0]">
+      {/* Why Mo writes this. The full bio is on the homepage. */}
+      <section className="py-12 md:py-16 bg-[#F5F5F0]">
         <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
-              {/* Photo */}
-              <div className="flex-shrink-0">
-                <Image
-                  src="/images/mo-phanor-headshot.webp"
-                  alt="Mo Phanor - Mortgage Decision Coach"
-                  width={280}
-                  height={350}
-                  className="rounded-lg shadow-lg"
-                />
-              </div>
-
-              {/* Bio Text */}
-              <div className="flex-1">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6">
-                  Meet Your Decision Coach
-                </h2>
-                <div className="space-y-4 text-black/80 leading-relaxed">
-                  <p>
-                    I&apos;m the Mortgage Decision Coach and MBA-Accredited Mortgage Professional (AMP) who uses behavioral economics to help first-time buyers make clear, confident mortgage decisions.
-                  </p>
-                  <p>
-                    I have 12+ years in the mortgage industry. Choosing a mortgage can lead to decision paralysis: too many options, too much jargon, and too little guidance on how the brain actually processes big financial choices.
-                  </p>
-                  <p>
-                    That&apos;s why I don&apos;t just walk you through loan products. I bring a structured decision framework that identifies the cognitive biases quietly influencing your choices and replace overwhelm with clarity. The result is a mortgage decision you can stand behind, not just one you survived.
-                  </p>
-                </div>
-              </div>
+          <div className="max-w-3xl mx-auto flex flex-col sm:flex-row gap-6 sm:gap-8 items-start sm:items-center">
+            <Image
+              src="/images/mo-phanor-headshot.webp"
+              alt="Mo Phanor, Mortgage Decision Coach"
+              width={112}
+              height={112}
+              className="w-28 h-28 rounded-full object-cover object-top shrink-0"
+            />
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-black mb-3">Why I Write This Newsletter</h2>
+              <p className="text-black/80 text-lg leading-relaxed mb-3">
+                I&apos;m Mo Phanor, the Mortgage Decision Coach. Most mortgage advice is about rates. My newsletter is about
+                how you decide: the biases, the trade-offs and the questions worth asking before you sign.
+              </p>
+              <a href="/#meet-mo" className="text-[#0F766E] font-semibold underline underline-offset-2">More about me</a>
             </div>
           </div>
         </div>

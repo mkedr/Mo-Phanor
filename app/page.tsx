@@ -410,7 +410,7 @@ export default function MortgageCoachingPage() {
       </section>
 
       {/* Meet Mo */}
-      <section className="py-20 md:py-28 bg-[#F5F5F0]">
+      <section id="meet-mo" className="scroll-mt-16 py-20 md:py-28 bg-[#F5F5F0]">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-center">
             <Image
@@ -424,7 +424,7 @@ export default function MortgageCoachingPage() {
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6">Meet Mo Phanor</h2>
               <div className="space-y-4 text-black/80 text-lg leading-relaxed">
                 <p>
-                  I&apos;m an MBA-Accredited Mortgage Professional (AMP) with 12+ years in the mortgage industry, licensed
+                  I&apos;m an MBA-Accredited Mortgage Professional (AMP) with 13+ years in the mortgage industry, licensed
                   in Georgia.
                 </p>
                 <p>
