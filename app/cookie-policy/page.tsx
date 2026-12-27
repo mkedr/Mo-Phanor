@@ -20,7 +20,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-// Update this page if analytics, advertising or embedded tools are ever added to the site.
+// Update this page if advertising, embedded tools or analytics that use cookies are ever added to the site.
 export default function CookiePolicyPage() {
   return (
     <div className="min-h-screen bg-background">
@@ -40,6 +40,13 @@ export default function CookiePolicyPage() {
             <p>
               This website does not set advertising or analytics cookies when you visit. The only cookie it sets is a
               sign-in cookie for the person who manages the site, which visitors never receive.
+            </p>
+            <p>
+              We count visits and clicks with Vercel Web Analytics, which works without cookies. Our{' '}
+              <a href="/privacy" className={link}>
+                Privacy Policy
+              </a>{' '}
+              explains what it records.
             </p>
           </Section>
 
