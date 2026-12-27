@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Heart, Calculator, Wallet, RefreshCw, Download, Loader2, CheckCircle2 } from "lucide-react"
 import Image from "next/image"
+import { track } from "@vercel/analytics"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
@@ -290,6 +291,7 @@ export default function MortgageCoachingPage() {
                       
                       if (result.success) {
                         setGuideFormSuccess(true)
+                        track('Guide download')
                         // Trigger download
                         const link = document.createElement('a')
                         link.href = 'https://blobs.vusercontent.net/blob/CognitiveBiasGuide_Final-2-NnMS9yxYYBtWBdtEPIMDwWJkpmLB5F.pdf'
