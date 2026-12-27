@@ -258,13 +258,13 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { title: "Move-Up Buyers", desc: "Already own a home and navigating the buy-sell timing challenge." },
-                { title: "Real Estate Investors", desc: "DSCR, Non-QM, and other investor loan options." },
-                { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them." },
+                { title: "Move-Up Buyers", desc: "Already own a home and navigating the buy-sell timing challenge.", href: "/move-up-buyers" },
+                { title: "Real Estate Investors", desc: "DSCR, Non-QM, and other investor loan options.", href: "/investors" },
+                { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them.", href: "/realtors" },
               ].map((item, index) => (
                 <div 
                   key={index}
-                  className={`bg-white rounded-xl p-6 border border-border hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out cursor-pointer ${
+                  className={`bg-white rounded-xl p-6 border border-border hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out ${
                     otherAudiencesAnimation.isVisible 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-10'
@@ -273,12 +273,18 @@ export default function WhoIHelpPage() {
                 >
                   <h3 className="font-heading font-bold text-lg text-black mb-3">{item.title}</h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-4">{item.desc}</p>
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[#2A9D8F] font-semibold text-sm hover:underline">
-                    Let&apos;s Chat &rarr;
+                  <a href={item.href} className="text-[#0F766E] font-semibold text-sm hover:underline">
+                    Learn more<span className="sr-only"> about help for {item.title}</span> &rarr;
                   </a>
                 </div>
               ))}
             </div>
+            <p className="mt-10 text-center text-black/80">
+              Thinking about borrowing against a home you already own?{' '}
+              <a href="/heloc" className="text-[#0F766E] font-semibold hover:underline">
+                Read about HELOCs
+              </a>
+            </p>
           </div>
         </div>
       </section>

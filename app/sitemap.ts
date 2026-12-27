@@ -1,8 +1,22 @@
 import { MetadataRoute } from 'next'
+import { articlePath, getArticles } from '@/lib/articles'
 import { BOOK_PATH, BOOK_READY, SITE_URL } from '@/lib/site'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic'
+
+const landingPages = [
+  '/georgia-down-payment-assistance',
+  '/georgia-closing-costs',
+  '/move-up-buyers',
+  '/investors',
+  '/heloc',
+  '/realtors',
+]
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
+  // An article storage problem shouldn't take the whole sitemap down.
+  const articles = await getArticles().catch(() => [])
   
   return [
     {
@@ -53,6 +67,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    ...landingPages.map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    ...articles.map((article) => ({
+      url: `${baseUrl}${articlePath(article.slug)}`,
+      lastModified: new Date(article.updatedAt || article.publishedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     ...(BOOK_READY
       ? [{ url: `${baseUrl}${BOOK_PATH}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 }]
       : []),
