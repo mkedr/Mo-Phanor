@@ -428,8 +428,8 @@ export default function MortgageCoachingPage() {
                   in Georgia.
                 </p>
                 <p>
-                  Buying a home can mean too many options, too much jargon and too little help thinking it through. I
-                  give you a clear way to compare your choices, so you can stand behind the one you make.
+                  I&apos;ve worked on the servicing side of mortgages, where I saw what happens after closing. Now I help
+                  first-time buyers think it through before they sign, with a clear way to compare their choices.
                 </p>
                 {BOOK_READY && (
                   <p>
