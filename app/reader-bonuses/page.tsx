@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const bonuses = [
   {
     title: 'The Personal Bias Profile',
-    text: 'Answer 10 questions to see which biases pull on you most, with a Bias Buster for each one. Takes about five minutes.',
+    text: 'Answer 10 questions to see which biases affect you most, with a simple rule (a “Bias Buster”) for each one. Takes about five minutes.',
     href: '/bias-profile',
     action: 'Take the profile',
   },

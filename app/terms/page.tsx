@@ -30,7 +30,7 @@ export default function TermsPage() {
                 SMS/Text Messaging Terms
               </h2>
               <p className="text-black/80 leading-relaxed mb-4">
-                Text messages are optional. If you provide your phone number and tick the text message box on one of our forms, you agree to receive SMS messages from Mo Phanor / Mortgage Decision Coach related to our services, including but not limited to:
+                Text messages are optional. If you provide your phone number and check the text message box on one of our forms, you agree to receive SMS messages from Mo Phanor / Mortgage Decision Coach related to our services, including but not limited to:
               </p>
               <ul className="list-disc pl-6 text-black/80 space-y-2 mb-4">
                 <li>Appointment reminders and confirmations</li>
@@ -46,7 +46,7 @@ export default function TermsPage() {
                 Message Frequency
               </h2>
               <p className="text-black/80 leading-relaxed mb-4">
-                Message frequency varies based on your interactions and subscriptions. You may receive up to 4 messages per month for newsletter subscribers, plus additional transactional messages related to scheduled consultations.
+                Message frequency varies based on your interactions and subscriptions. You may receive up to 4 messages a month, plus messages about any appointments you book.
               </p>
             </section>
 
@@ -103,7 +103,7 @@ export default function TermsPage() {
                 <li>Name and contact information</li>
                 <li>Phone number for SMS communications</li>
                 <li>Email address for newsletter delivery</li>
-                <li>State of residence for licensing compliance</li>
+                <li>Whether you are buying in Georgia</li>
                 <li>Communication preferences</li>
               </ul>
             </section>
@@ -113,7 +113,7 @@ export default function TermsPage() {
                 Supported Carriers
               </h2>
               <p className="text-black/80 leading-relaxed mb-4">
-                Our SMS service is compatible with most major US carriers including AT&T, Verizon, T-Mobile, Sprint, and others. However, not all carriers support all types of messages, and some carriers may block or delay messages.
+                Our SMS service is compatible with most major US carriers including AT&T, Verizon, T-Mobile and others. However, not all carriers support all types of messages, and some carriers may block or delay messages.
               </p>
             </section>
 

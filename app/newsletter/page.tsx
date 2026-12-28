@@ -98,7 +98,7 @@ export default function NewsletterPage() {
     // The phone number is only needed when the visitor asks for text messages
     const phone = formData.get('phone')?.toString().trim() || ''
     if (!phone && formData.get('smsConsent')) {
-      newErrors.phone = 'Add your phone number to get text messages, or untick the box below'
+      newErrors.phone = 'Add your phone number to get text messages, or uncheck the box below'
       hasError = true
     }
     
@@ -163,7 +163,7 @@ export default function NewsletterPage() {
                 {!isSubmitted ? (
                   <div>
                     <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6 text-balance">
-                      Mortgage insights that actually matter — straight to your inbox.
+                      Practical emails to help you make better mortgage decisions.
                     </h1>
 
                     {formError && (
@@ -307,7 +307,7 @@ export default function NewsletterPage() {
                               className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="webinar-opt" className="text-sm text-muted-foreground cursor-pointer">
-                              Webinar
+                              Webinars
                             </label>
                           </div>
                           <div className="flex items-center gap-3">
@@ -321,7 +321,7 @@ export default function NewsletterPage() {
                               className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="events-opt" className="text-sm text-muted-foreground cursor-pointer">
-                              Upcoming Events
+                              Events
                             </label>
                           </div>
                         </div>

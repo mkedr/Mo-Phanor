@@ -10,7 +10,7 @@ import { BOOK_CALL, BOOKING_URL } from '@/lib/site'
 
 const AFTER_DECISION = [
   { title: 'Pre-approval', desc: 'You apply on Loan Factory\u2019s website and share documents such as pay stubs and bank statements. If you qualify, you get a pre-approval letter to show sellers.' },
-  { title: 'House hunting', desc: 'When you find a home you like, we rerun your scenarios with its real price, taxes and insurance before you make an offer.' },
+  { title: 'House hunting', desc: 'When you find a home you like, we update your options with its real price, taxes and insurance before you make an offer.' },
   { title: 'Under contract', desc: 'You choose your loan and decide when to lock your rate. The home is appraised, and the lender reviews your file and may ask for more documents.' },
   { title: 'Closing', desc: 'You get your final numbers at least three business days before closing. We compare them with the option you chose, then you sign and get your keys.' },
 ]
@@ -73,10 +73,10 @@ export default function WhoIHelpPage() {
             
             <div className="flex flex-wrap justify-center gap-6">
               {[
-                { title: "Paralyzed by options", desc: "Points vs. no points, 15-year vs. 30-year, 5% vs. 20% down" },
+                { title: "Stuck between options", desc: "Points vs. no points, 15-year vs. 30-year, 5% vs. 20% down" },
                 { title: "Confused by trade-offs", desc: "You see the monthly payment but not the total cost or flexibility" },
-                { title: "Worried about costly mistakes", desc: "Anchoring on the wrong number, overextending your budget" },
-                { title: "Distrustful of sales pressure", desc: "You want coaching, not steering" },
+                { title: "Worried about costly mistakes", desc: "Focusing on the wrong number, or stretching your budget too far" },
+                { title: "Distrustful of sales pressure", desc: "You want guidance, not a sales pitch" },
                 { title: "Craving clarity", desc: "You want to understand your choice well enough to explain it to someone else" },
               ].map((item, index) => (
                 <div 
@@ -113,7 +113,7 @@ export default function WhoIHelpPage() {
                 The 4 Decisions That Actually Matter
               </h2>
               <p className="text-lg text-black/70 max-w-2xl mx-auto">
-                Most buyers focus on rate. These four factors actually determine whether your mortgage works for your life.
+                Most buyers focus on the rate. These four things also decide whether your mortgage fits your life.
               </p>
             </div>
             
@@ -125,7 +125,7 @@ export default function WhoIHelpPage() {
                 <div className="text-4xl mb-4">&#128176;</div>
                 <h3 className="font-heading text-xl font-bold text-black mb-3">Payment Comfort</h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  Your monthly payment across multiple scenarios with different down payments, terms, and rate options.
+                  What you'd pay each month with different down payments, loan lengths and rates.
                 </p>
                 <p className="text-black/60 text-sm italic">
                   Key trade-off: Lower payment now often means higher total cost over time.
@@ -139,21 +139,21 @@ export default function WhoIHelpPage() {
                 <div className="text-4xl mb-4">&#128202;</div>
                 <h3 className="font-heading text-xl font-bold text-black mb-3">Total Cost Over Time</h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  What you actually pay at 1, 5, and 10 years across each scenario.
+                  What you'd have paid after 1, 5 and 10 years with each option.
                 </p>
                 <p className="text-black/60 text-sm italic">
                   Key trade-off: The lowest monthly payment is rarely the lowest total cost.
                 </p>
               </div>
 
-              {/* Cash Flexibility - Color B (cream) */}
+              {/* Savings Left Over - Color B (cream) */}
               <div className={`group bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 decisionsAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`} style={{ transitionDelay: '200ms' }}>
                 <div className="text-4xl mb-4">&#128181;</div>
-                <h3 className="font-heading text-xl font-bold text-black mb-3">Cash Flexibility</h3>
+                <h3 className="font-heading text-xl font-bold text-black mb-3">Savings Left Over</h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  How much cash you preserve after closing and how each option affects your emergency buffer.
+                  How much money you'd have left after closing for emergencies.
                 </p>
                 <p className="text-black/60 text-sm italic">
                   Key trade-off: Putting more down reduces your payment but can leave you short on savings.
@@ -167,10 +167,10 @@ export default function WhoIHelpPage() {
                 <div className="text-4xl mb-4">&#128260;</div>
                 <h3 className="font-heading text-xl font-bold text-black mb-3">Future Options</h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  How easily each scenario allows you to refinance, sell, or pay off early.
+                  How easily you could refinance, sell or pay off the loan early.
                 </p>
                 <p className="text-black/60 text-sm italic">
-                  Key trade-off: Locking into the lowest rate sometimes limits your ability to adapt.
+                  Key trade-off: Paying more upfront for a lower rate may not pay off if you move or refinance soon.
                 </p>
               </div>
             </div>
@@ -188,10 +188,10 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { step: "1", title: "Define Your Goals", desc: "A free 30-minute call to understand your timeline, budget comfort, and what success looks like for you." },
-                { step: "2", title: "Build Your Scenarios", desc: "I build 2–3 mortgage options with itemized numbers and clear assumptions, so you can compare them side by side." },
-                { step: "3", title: "Bias-Check Your Decision", desc: "We apply bias checks and guardrails to protect you from the most common (and expensive) mental traps." },
-                { step: "4", title: "Choose With Confidence", desc: "You get a clear recommendation with full rationale. The decision is always yours—I just make sure it's an informed one." },
+                { step: "1", title: "Define Your Goals", desc: "A free 30-minute call about your timeline, your budget and what you want from your home and loan." },
+                { step: "2", title: "Compare Your Options", desc: "I put together 2–3 mortgage options with the costs listed line by line, so you can compare them side by side." },
+                { step: "3", title: "Bias-Check Your Decision", desc: "We check your choice for common thinking traps and set limits, such as a maximum payment, before you commit." },
+                { step: "4", title: "Choose With Confidence", desc: "You get a clear recommendation and the reasons behind it. The decision is always yours—I just make sure it's an informed one." },
               ].map((item, index) => (
                 <div 
                   key={index}
@@ -236,8 +236,8 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { title: "Move-Up Buyers", desc: "Already own a home and navigating the buy-sell timing challenge.", cta: "Plan Your Next Move" },
-                { title: "Real Estate Investors", desc: "DSCR, Non-QM, and other investor loan options.", cta: "Discuss an Investment Loan" },
+                { title: "Move-Up Buyers", desc: "You own a home and need to time selling it with buying the next one.", cta: "Plan Your Next Move" },
+                { title: "Real Estate Investors", desc: "Loans for rental and investment property, including loans based on the property's rental income (DSCR).", cta: "Discuss an Investment Loan" },
                 { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them.", cta: "Partner With Mo" },
               ].map((item, index) => (
                 <div 
@@ -289,7 +289,7 @@ export default function WhoIHelpPage() {
               </div>
               <h3 className="font-heading text-xl font-bold text-black mb-3">Download the Buyer's Bias Guide</h3>
               <p className="text-black/70 text-sm leading-relaxed mb-6 flex-grow">
-                7 cognitive traps that can cost first-time buyers thousands—and how to avoid them.
+                7 thinking traps that can cost first-time buyers thousands, and how to spot them.
               </p>
               <Button asChild className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold">
                 <a href="/#free-guide">Download Free Guide</a>

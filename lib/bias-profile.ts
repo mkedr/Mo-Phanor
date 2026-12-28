@@ -1,5 +1,5 @@
 // The Personal Bias Profile and Bias Buster Checklist from The Biased Buyer (Chapters 2 to 11 and Appendix A).
-// The ten questions are worded as in the book. An A answer signals high susceptibility, B moderate, C low.
+// The ten questions follow the book, with a few terms explained for visitors who haven’t read it. An A answer signals high susceptibility, B moderate, C low.
 
 export interface Bias {
   name: string
@@ -36,7 +36,7 @@ export const BIASES: Bias[] = [
     name: 'Anchoring bias',
     chapter: 3,
     question:
-      'A home is listed at $389,000. The comparable sales nearby suggest it is worth about $345,000. How do you feel about an offer of $370,000?',
+      'A home is listed at $389,000. The comparable sales nearby (recent sales of similar homes, or “comps”) suggest it is worth about $345,000. How do you feel about an offer of $370,000?',
     answers: [
       'It feels like a good deal, since it is nineteen thousand below asking.',
       'It feels too high, since it is well above what the comparables support.',
@@ -83,8 +83,8 @@ export const BIASES: Bias[] = [
       'When friends buy, you feel behind. Other people’s choices can set your timeline, your neighborhood and your price, even though nothing about your own finances changed. A crowded open house can feel like proof of value, and a lender everyone uses can feel like the only choice.',
     buster: 'The Anonymous Budget Test',
     action:
-      'Ask what you would spend if no one would ever know the price. The gap between that number and your target is your social-proof premium. Spend it only if you choose to, on purpose. Treat any recommended lender as one quote among several.',
-    watch: 'You notice the pressure and try to decide on your own numbers. Write your number down so the pressure has nothing to push.',
+      'Ask what you would spend if no one would ever know the price. The gap between that number and your target is what you’d be paying to keep up with other people. Spend it only if you mean to. Treat any recommended lender as one quote among several.',
+    watch: 'You notice the pressure and try to decide on your own numbers. Write your number down now, so it’s harder for others to change it.',
   },
   {
     name: 'Loss aversion',
@@ -98,7 +98,7 @@ export const BIASES: Bias[] = [
     ],
     buyer: 'The Must-Win Buyer',
     summary:
-      'Losing a house hurts more than winning one feels good, and after a lost offer or two, you want to stop losing. That’s when buyers go past the ceiling they set while calm, waive the inspection or rush the timeline. The same fear can show up as anxiety about when to lock your rate.',
+      'Losing a house hurts more than winning one feels good, and after a lost offer or two, you want to stop losing. That’s when buyers go past the ceiling, or maximum price, they set while calm, give up the inspection or rush the timeline. The same fear can show up as anxiety about when to lock your rate.',
     buster: 'The 48-Hour Rule',
     action:
       'Before you waive any contingency or go above your ceiling, take a 48-hour pause. Set the rule at the start of your search and tell your agent it’s non-negotiable. Decide your rate-lock plan in advance too.',
@@ -152,7 +152,7 @@ export const BIASES: Bias[] = [
     ],
     buyer: 'The Just-Get-It-Done Buyer',
     summary:
-      'By the end of a long search you’re tired, and some of the biggest money decisions arrive right when you have the least energy left. That’s when it’s easy to sign a Closing Disclosure without noticing what changed from the Loan Estimate. It isn’t carelessness. It’s a resource that runs out.',
+      'By the end of a long search you’re tired, and some of the biggest money decisions arrive right when you have the least energy left. That’s when it’s easy to sign a Closing Disclosure without noticing what changed from the Loan Estimate. It isn’t carelessness. Everyone’s energy for decisions runs low.',
     buster: 'The Five-Number Rule',
     action:
       'Before you sign any loan document, write down five numbers: interest rate, APR, total origination charges, total monthly payment, and total interest over the life of the loan. Compare every loan on the same five, and check your Closing Disclosure against your Loan Estimate.',
@@ -174,7 +174,7 @@ export const BIASES: Bias[] = [
     buster: 'The One-Account Rule',
     action:
       'Before you finance any addition, figure out its full cost with interest and ask: would I pay this amount in cash today? If not, leave it out of the mortgage.',
-    watch: 'You want the full cost before you add something, which protects you. Keep that habit in the upgrade room.',
+    watch: 'You want the full cost before you add something, which protects you. Keep that habit when you’re choosing upgrades for a new home.',
   },
   {
     name: 'Optimism bias',
@@ -211,13 +211,13 @@ export function scoreProfile(answers: (number | undefined)[]) {
   }
 }
 
-// Appendix A, in the book's order and wording.
+// Appendix A, in the book's order, with some wording made plainer for visitors who haven't read it.
 export const CHECKLIST: { stage: string; items: { name: string; chapter: number; action: string }[] }[] = [
   {
     stage: 'Before you search',
     items: [
       { name: 'The Pre-Search Ceiling Seal', chapter: 1, action: 'Before you tour anything or call a lender, write down your absolute maximum price, your ideal price, and the monthly payment you can truly sustain. Sign it, and store it where you must physically retrieve it.' },
-      { name: 'The Anonymous Budget Test', chapter: 5, action: 'Ask what you would spend if no one in your life would ever know the number. The gap between that figure and your current target is the social-proof premium you are considering paying.' },
+      { name: 'The Anonymous Budget Test', chapter: 5, action: 'Ask what you would spend if no one in your life would ever know the number. The gap between that figure and your current target is what you’d be paying to keep up with other people.' },
     ],
   },
   {
@@ -233,7 +233,7 @@ export const CHECKLIST: { stage: string; items: { name: string; chapter: number;
     items: [
       { name: 'The 48-Hour Rule', chapter: 6, action: 'Impose a mandatory forty-eight hour pause before waiving any contingency or exceeding your pre-set ceiling. Set this rule at the start of your search, and tell your agent it is non-negotiable.' },
       { name: 'The Day-Zero Test', chapter: 7, action: 'When a deal turns bad, ask: if I found this property today, knowing what I now know, would I be excited to start pursuing it? If the answer is no, your only reason to continue is sunk cost, which is not a reason.' },
-      { name: 'The Lifetime Cost Label', chapter: 8, action: 'Multiply every monthly figure by three hundred sixty before you react to it, and discuss every option in lifetime terms. Tell your loan officer to show you all options in total lifetime cost.' },
+      { name: 'The Lifetime Cost Label', chapter: 8, action: 'Multiply every monthly figure by the number of months in the loan (360 for a 30-year loan) before you react to it, and discuss every option in lifetime terms. Tell your loan officer to show you all options in total lifetime cost.' },
     ],
   },
   {
@@ -244,13 +244,13 @@ export const CHECKLIST: { stage: string; items: { name: string; chapter: number;
     ],
   },
   {
-    stage: 'For after the keys',
+    stage: 'Plan for life after closing',
     items: [
-      { name: 'The Pessimist’s Pro Forma', chapter: 11, action: 'Before you finalize an offer, build a twelve-month budget that assumes a fifteen percent income drop, a $15,000 repair, and, for an ARM, a one-and-a-half point rate increase. If it still works, proceed with confidence.' },
+      { name: 'The Pessimist’s Pro Forma', chapter: 11, action: 'A pro forma is a budget based on what might happen. Before you finalize an offer, build a twelve-month budget that assumes a fifteen percent income drop, a $15,000 repair, and, for an ARM, a one-and-a-half point rate increase. If it still works, proceed with confidence.' },
     ],
   },
   {
-    stage: 'The one that gathers the rest',
+    stage: 'The rule that brings it all together',
     items: [
       { name: 'The Sealed Envelope', chapter: 12, action: 'On day one, seal your maximum price, your non-negotiable deal-breakers, and the number of lenders you will compare in an envelope. Open it only when making an offer or choosing a loan, and compare what your calm self wrote to what you are about to do.' },
     ],

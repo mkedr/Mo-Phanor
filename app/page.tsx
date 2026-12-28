@@ -88,13 +88,13 @@ export default function MortgageCoachingPage() {
         <div className="relative z-10 container mx-auto px-4 -mt-24 pb-10 md:mt-0 md:py-16">
           <div className="max-w-2xl bg-white/93 backdrop-blur-sm p-6 md:p-10 rounded-xl shadow-lg">
             <div className="inline-block px-4 py-1.5 bg-[#0F766E] rounded-full text-xs font-semibold uppercase tracking-wide text-white mb-5">
-              Free for First-Time Buyers
+              For First-Time Buyers in Georgia
             </div>
             <h1 className="font-heading text-3xl lg:text-4xl font-bold mb-4 text-balance leading-tight text-black uppercase">
               YOUR FIRST MORTGAGE DESERVES A DECISION COACH.
             </h1>
             <p className="text-black text-lg mb-3 leading-relaxed">
-              Most lenders help you get a loan. As your decision coach and Georgia loan officer, I also help you decide: 2–3 options side by side, your biases in check, and a choice you can explain.
+              Most lenders help you get a loan. As your decision coach and Georgia loan officer, I also help you choose one. We'll compare 2–3 options side by side and look for the thinking traps that can cost you money, so you understand your choice before you sign.
             </p>
             <p className="text-black/70 text-sm mb-5 italic">
               No jargon. No pressure. Just clarity.
@@ -129,7 +129,7 @@ export default function MortgageCoachingPage() {
                   The 7 Cognitive Biases That Can Cost You Thousands
                 </h2>
                 <p className="text-lg text-white/90 mb-8 leading-relaxed">
-                  These mental traps are normal—and expensive. This guide shows you how to recognize and avoid them before choosing a mortgage.
+                  Cognitive biases are mental shortcuts everyone uses. In a home purchase, they can get expensive. This guide shows you how to recognize and avoid them before choosing a mortgage.
                 </p>
                 
                 {/* Checklist */}
@@ -138,7 +138,7 @@ export default function MortgageCoachingPage() {
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-white/90"><span className="font-semibold text-white">Anchoring:</span> Why the first rate you see distorts all future comparisons</p>
+                    <p className="text-white/90"><span className="font-semibold text-white">Anchoring:</span> Why you judge every rate against the first one you see</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -150,7 +150,7 @@ export default function MortgageCoachingPage() {
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-white/90"><span className="font-semibold text-white">Choice Overload:</span> When too many options lead to paralysis or bad decisions</p>
+                    <p className="text-white/90"><span className="font-semibold text-white">Choice Overload:</span> Why too many options make it hard to choose well, or at all</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -162,7 +162,7 @@ export default function MortgageCoachingPage() {
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-white/90"><span className="font-semibold text-white">Status Quo Bias:</span> The hidden cost of defaulting to your bank</p>
+                    <p className="text-white/90"><span className="font-semibold text-white">Status Quo Bias:</span> What it can cost to use your own bank without comparing</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -174,7 +174,7 @@ export default function MortgageCoachingPage() {
                     <svg className="w-6 h-6 text-[#2A9D8F] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-white/90"><span className="font-semibold text-white">Recency Bias:</span> How yesterday's rate move shouldn't drive today's decision</p>
+                    <p className="text-white/90"><span className="font-semibold text-white">Recency Bias:</span> Why the latest rate news can push you into a rushed decision</p>
                   </div>
                 </div>
               </div>
@@ -245,7 +245,7 @@ export default function MortgageCoachingPage() {
                       // The phone number is only needed when the visitor asks for text messages
                       const phone = formData.get('phone')?.toString().trim() || ''
                       if (!phone && formData.get('smsConsent')) {
-                        newErrors.phone = 'Add your phone number to get text messages, or untick the box below'
+                        newErrors.phone = 'Add your phone number to get text messages, or uncheck the box below'
                         hasError = true
                       }
                       
@@ -438,8 +438,8 @@ export default function MortgageCoachingPage() {
                   and Haitian Creole.
                 </p>
                 <p>
-                  I&apos;ve worked on the servicing side of mortgages, where I saw what happens after closing. Now I help
-                  first-time buyers think it through before they sign, with a clear way to compare their choices.
+                  I&apos;ve worked in mortgage servicing, the part of the business that handles loans after closing. Now I
+                  help first-time buyers compare their choices and understand them before they sign.
                 </p>
                 {BOOK_READY && (
                   <p>
@@ -461,11 +461,11 @@ export default function MortgageCoachingPage() {
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center gap-8 md:gap-14">
             <div className="flex-1">
               <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4 text-balance">
-                Which biases pull on you most?
+                Which thinking traps are you most likely to fall into?
               </h2>
               <p className="text-lg text-white/90 leading-relaxed">
-                Answer 10 questions about how you&apos;d handle real homebuying moments. You&apos;ll see your biggest blind
-                spots and a simple rule for each one. It takes about five minutes, and you don&apos;t need to sign up.
+                Answer 10 questions about how you&apos;d handle real homebuying moments. You&apos;ll see which
+                of 10 common biases affect you most, with a simple rule for handling each one. It takes about five minutes, and you don&apos;t need to sign up.
               </p>
             </div>
             <Button size="lg" asChild className="shrink-0 bg-white hover:bg-[#E6F2F0] text-[#0B2545] font-semibold px-8 py-6 text-base">
@@ -484,7 +484,7 @@ export default function MortgageCoachingPage() {
                 What matters most to you?
               </h2>
               <p className="text-lg text-black leading-relaxed max-w-2xl mx-auto">
-                The "best" mortgage isn't a product type—it's the one that aligns with your goals. Start here.
+                The best mortgage is the one that fits your goals. Which of these sounds most like you?
               </p>
             </div>
 
@@ -500,10 +500,10 @@ export default function MortgageCoachingPage() {
                   Lowest Monthly Payment
                 </h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  For buyers who want budget breathing room. Typically involves a 30-year fixed, lower down payment options, and avoiding points to preserve cash flow.
+                  For buyers who want budget breathing room. Usually means a 30-year loan. If you have the cash, a larger down payment or paying points can lower the payment further.
                 </p>
                 <p className="text-black/60 text-sm italic">
-                  Trade-offs: higher total interest paid, slower equity build, possible PMI longer.
+                  Trade-offs: more interest over time, and you build ownership in the home more slowly.
                 </p>
               </div>
 
@@ -518,7 +518,7 @@ export default function MortgageCoachingPage() {
                   Lowest Total Cost
                 </h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  For buyers who can handle a higher payment to minimize lifetime interest. Typically involves 15–20-year terms, 20%+ down, and possibly paying points.
+                  For buyers who can afford a higher payment now to pay less interest overall. Usually means a 15- to 20-year loan, 20% or more down, and possibly paying points.
                 </p>
                 <p className="text-black/60 text-sm italic">
                   Trade-offs: higher monthly payment, more cash needed upfront.
@@ -536,14 +536,14 @@ export default function MortgageCoachingPage() {
                   Maximum Flexibility
                 </h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  For buyers who may move, refinance, or pay off early. Typically involves a 30-year term with prepayment ability or an ARM if confident in a 5–7-year timeline.
+                  For buyers who may move, refinance, or pay off early. Usually means a 30-year loan you can pay off early without a fee. An adjustable-rate mortgage (ARM) may also fit if you expect to move within 5–7 years.
                 </p>
                 <p className="text-black/60 text-sm italic">
-                  Trade-offs: may not have the lowest rate, rate risk if ARM.
+                  Trade-offs: your rate may not be the lowest, and an ARM's rate can go up later.
                 </p>
               </div>
 
-              {/* Cash Preservation */}
+              {/* More Savings Left Over */}
               <div className={`group bg-white rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
@@ -551,13 +551,13 @@ export default function MortgageCoachingPage() {
               }`} style={{ transitionDelay: '300ms' }}>
                 <div className="text-4xl mb-4">🛡️</div>
                 <h3 className="font-heading text-xl font-bold text-black mb-3">
-                  Cash Preservation
+                  More Savings Left Over
                 </h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
-                  For buyers who need to keep emergency savings robust. Typically involves 3–5% down, seller concessions or lender credits, and accepting a slightly higher rate to preserve cash.
+                  For buyers who want to keep a strong emergency fund. Usually means putting 3–5% down, asking the seller or lender to help with closing costs, and sometimes accepting a slightly higher rate in return.
                 </p>
                 <p className="text-black/60 text-sm italic">
-                  Trade-offs: PMI costs, higher monthly payment, less initial equity.
+                  Trade-offs: a higher monthly payment, private mortgage insurance (PMI), and less ownership in the home at the start.
                 </p>
               </div>
             </div>

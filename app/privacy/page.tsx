@@ -126,7 +126,7 @@ export default function PrivacyPage() {
 
           <Section title="Text messages">
             <p>
-              We only send text messages if you tick the text message box on a form. Reply STOP to any text to opt out, or HELP for assistance. See our{' '}
+              We only send text messages if you check the text message box on a form. Reply STOP to any text to opt out, or HELP for assistance. See our{' '}
               <a href="/terms" className={link}>
                 SMS Policy and Terms
               </a>{' '}

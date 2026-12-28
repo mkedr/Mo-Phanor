@@ -99,7 +99,7 @@ Submitted at: ${new Date().toLocaleString()}
   if (emailSent || savedToStorage) {
     return { 
       success: true, 
-      message: 'Thank you for signing up! You\'ll receive our updates soon.' 
+      message: 'Thank you for signing up! You\'re on the list.' 
     }
   }
 

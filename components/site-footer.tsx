@@ -14,7 +14,7 @@ const LOAN_FACTORY_LOGO: string | null = null
 
 const externalServices = [
   { label: 'Apply for Mortgage', href: MORTGAGE_URL },
-  { label: 'Apply for HELOC', href: HELOC_URL },
+  { label: 'Apply for a Home Equity Line (HELOC)', href: HELOC_URL },
 ]
 
 const internalServices = [

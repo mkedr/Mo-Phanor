@@ -43,7 +43,7 @@ export default async function ArticlesPage({
               ARTICLES & RESOURCES
             </h1>
             <p className="text-lg md:text-xl text-white leading-relaxed max-w-3xl mx-auto">
-              Decision frameworks to choose confidently, market context without predictions, and mortgage guidance without jargon.
+              Plain-language articles to help you compare your options and choose a mortgage.
             </p>
           </div>
         </div>

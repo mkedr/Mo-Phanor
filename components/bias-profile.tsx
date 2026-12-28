@@ -49,8 +49,8 @@ export function BiasProfile({ canEmail }: { canEmail: boolean }) {
               </h1>
               <div className="space-y-4 text-lg leading-relaxed text-black/80 mb-8">
                 <p>
-                  Buying a home is a big decision, and our brains take shortcuts. These 10 questions show which money
-                  biases you lean on most, so you can set a rule for each one before you shop.
+                  Buying a home is a big decision, and our brains take shortcuts. These 10 questions show which mental
+                  shortcuts, called biases, affect you most, so you can set a rule for each one before you shop.
                 </p>
                 <p>
                   Pick the answer that sounds most like you, not the one you think is right. It takes about five minutes.{' '}
@@ -191,7 +191,7 @@ function Results({
           likely to move you.
         </p>
         {high.length >= 5 && (
-          <p>You are not unusually flawed. You are unusually honest, and you now have a clear map of where to focus.</p>
+          <p>Everyone has biases. Your honest answers show you where to focus.</p>
         )}
         {high.length > 0 && (
           <p>

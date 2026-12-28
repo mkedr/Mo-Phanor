@@ -24,8 +24,8 @@ export default function ChecklistPage() {
             The Bias Buster Checklist
           </h1>
           <p className="text-lg leading-relaxed text-black/80 mb-6 print:text-[11px] print:leading-snug print:mb-1">
-            Every pre-commitment in <em>{BOOK.title}</em>, in the order you will use it. You are not meant to use them all with
-            equal force. Find your two or three highest-risk biases, and put your strongest effort into the rules that
+            Every rule from <em>{BOOK.title}</em>, in the order you&apos;ll use it. You don&apos;t need to focus on all of them
+            equally. Find your two or three highest-risk biases, and put your strongest effort into the rules that
             protect against those.
           </p>
           <PrintButton />
