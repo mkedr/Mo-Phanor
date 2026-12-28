@@ -53,7 +53,7 @@ export function BiasProfile({ canEmail }: { canEmail: boolean }) {
                   biases you lean on most, so you can set a rule for each one before you shop.
                 </p>
                 <p>
-                  Pick the answer that sounds most like you, not the one you think is right. It takes about five minutes.
+                  Pick the answer that sounds most like you, not the one you think is right. It takes about five minutes.{' '}
                   {canEmail
                     ? 'Your answers stay on this page unless you choose to email yourself the results.'
                     : 'Your answers stay on this page. They are not saved or sent to anyone.'}
