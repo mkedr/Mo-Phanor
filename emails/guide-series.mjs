@@ -2,8 +2,7 @@
 // scripts/setup-guide-emails.mjs again. `wait` is the time since the previous email.
 
 export const BOOKING_URL = 'https://scheduler.zoom.us/mophanor/30-mins-with-mo'
-export const GUIDE_URL =
-  'https://blobs.vusercontent.net/blob/CognitiveBiasGuide_Final-2-NnMS9yxYYBtWBdtEPIMDwWJkpmLB5F.pdf'
+export const GUIDE_URL = 'https://mophanor.com/guides/buyers-bias-guide.pdf'
 
 export const guideSeries = [
   {

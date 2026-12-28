@@ -236,9 +236,9 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { title: "Move-Up Buyers", desc: "Already own a home and navigating the buy-sell timing challenge." },
-                { title: "Real Estate Investors", desc: "DSCR, Non-QM, and other investor loan options." },
-                { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them." },
+                { title: "Move-Up Buyers", desc: "Already own a home and navigating the buy-sell timing challenge.", cta: "Plan Your Next Move" },
+                { title: "Real Estate Investors", desc: "DSCR, Non-QM, and other investor loan options.", cta: "Discuss an Investment Loan" },
+                { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them.", cta: "Partner With Mo" },
               ].map((item, index) => (
                 <div 
                   key={index}
@@ -252,7 +252,7 @@ export default function WhoIHelpPage() {
                   <h3 className="font-heading font-bold text-lg text-black mb-3">{item.title}</h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-4">{item.desc}</p>
                   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[#0F766E] font-semibold text-sm hover:underline">
-                    Let&apos;s Chat &rarr;
+                    {item.cta} &rarr;
                   </a>
                 </div>
               ))}
