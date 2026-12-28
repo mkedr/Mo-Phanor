@@ -1,5 +1,7 @@
 'use server'
 
+import { headers } from 'next/headers'
+import { countResultsEmail } from '@/lib/email-limit'
 import { renderProfileEmail } from '@/lib/profile-email'
 import { saveSubmission } from '@/lib/form-storage'
 import { BIASES, scoreProfile } from '@/lib/bias-profile'
@@ -42,6 +44,21 @@ export async function emailProfile(answers: number[], formData: FormData): Promi
     return { status: 'error', message: 'Please answer all 10 questions first.' }
   }
 
+  // If the limits can't be checked, Mo still gets the request but no email goes to the address.
+  let canSend = false
+  try {
+    // Vercel sets x-real-ip itself, so a visitor can't fake it.
+    canSend = await countResultsEmail(email, (await headers()).get('x-real-ip') ?? 'unknown')
+    if (!canSend) {
+      return {
+        status: 'error',
+        message: 'We can’t email any more results today. Please print your results instead, or try again tomorrow.',
+      }
+    }
+  } catch (error) {
+    console.error('Could not check the email limits:', error)
+  }
+
   const { high, moderate } = scoreProfile(answers)
   const names = (biases: typeof high) => biases.map(({ name }) => name).join(', ') || 'None'
 
@@ -66,7 +83,7 @@ export async function emailProfile(answers: number[], formData: FormData): Promi
   const { RESEND_API_KEY, EMAIL_FROM } = process.env
   const [sent, told] = RESEND_API_KEY
     ? await Promise.all([
-        EMAIL_FROM
+        EMAIL_FROM && canSend
           ? sendEmail({
               from: EMAIL_FROM,
               to: email,
