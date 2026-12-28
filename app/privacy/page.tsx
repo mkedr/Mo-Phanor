@@ -61,6 +61,10 @@ export default function PrivacyPage() {
               </p>
             )}
             <p>
+              Your answers to the Personal Bias Profile stay in your browser. They are not saved or sent to us. We only
+              count that a profile was completed.
+            </p>
+            <p>
               Please do not send Social Security numbers, bank details or other sensitive financial information through
               this website.
             </p>

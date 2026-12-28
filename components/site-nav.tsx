@@ -20,7 +20,7 @@ export function SiteNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
+    <header className="print:hidden fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           <a href="/" className="shrink-0">
@@ -48,14 +48,16 @@ export function SiteNav() {
               <Phone className="h-4 w-4" />
               404-692-2444
             </a>
-            <a
-              href={MORTGAGE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden lg:block text-sm font-semibold text-foreground hover:text-primary transition-colors"
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="hidden lg:inline-flex border-[#0F766E] bg-transparent text-[#0F766E] hover:bg-[#E6F2F0] hover:text-[#115E59] font-semibold text-xs px-4"
             >
-              Apply
-            </a>
+              <a href={MORTGAGE_URL} target="_blank" rel="noopener noreferrer">
+                Apply
+              </a>
+            </Button>
             <Button asChild size="sm" className="bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-xs px-3 sm:px-4">
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Book a Call

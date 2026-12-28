@@ -45,6 +45,11 @@ export const BOOK: {
 export const BOOK_READY = Boolean(BOOK.title && BOOK.cover && BOOK.buyUrl)
 export const BOOK_PATH = '/buy-the-book'
 
+// The free extras promised in the back of the book. The reading guide's card appears on the page once this is set,
+// e.g. '/guides/suggested-reading.pdf'.
+export const BONUSES_PATH = '/reader-bonuses'
+export const READING_GUIDE: string | null = null
+
 // How Mo is paid. Loan Factory should approve this wording, and any change to it, before it goes live.
 // Set it to null to hide the FAQ question "How do you get paid?".
 export const HOW_MO_IS_PAID: string | null =

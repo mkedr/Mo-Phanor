@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { articlePath, getArticles } from '@/lib/articles'
-import { BOOK_PATH, BOOK_READY, SITE_URL } from '@/lib/site'
+import { BONUSES_PATH, BOOK_PATH, BOOK_READY, SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -65,7 +65,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
     ...(BOOK_READY
-      ? [{ url: `${baseUrl}${BOOK_PATH}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 }]
+      ? [BOOK_PATH, BONUSES_PATH, '/bias-profile', '/bias-buster-checklist'].map((path) => ({
+          url: `${baseUrl}${path}`,
+          lastModified: new Date(),
+          changeFrequency: 'monthly' as const,
+          priority: 0.8,
+        }))
       : []),
   ]
 }

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CalendarDays, Mail, Phone } from 'lucide-react'
-import { BOOK_PATH, BOOK_READY, BOOKING_URL, HELOC_URL, LOAN_FACTORY, MORTGAGE_URL, SOCIAL } from '@/lib/site'
+import { BONUSES_PATH, BOOK_PATH, BOOK_READY, BOOKING_URL, HELOC_URL, LOAN_FACTORY, MORTGAGE_URL, SOCIAL } from '@/lib/site'
 
 const linkClass = 'hover:text-primary transition-colors'
 
@@ -26,7 +26,7 @@ const resources = [
   { label: 'Newsletter', href: '/newsletter' },
   { label: 'Free Guide', href: '/#free-guide' },
   { label: 'FAQ', href: '/faq' },
-  ...(BOOK_READY ? [{ label: 'Buy the Book', href: BOOK_PATH }] : []),
+  ...(BOOK_READY ? [{ label: 'Buy the Book', href: BOOK_PATH }, { label: 'Reader Bonuses', href: BONUSES_PATH }] : []),
 ]
 
 const legalLinks = [
@@ -42,7 +42,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-white border-t border-[#D1D5DB] py-12">
+    <footer className="print:hidden bg-white border-t border-[#D1D5DB] py-12">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-8 lg:gap-10 mb-8">

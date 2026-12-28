@@ -10,7 +10,7 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { SmsConsent } from "@/components/sms-consent"
-import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, GUIDE_FILE, GUIDE_FILE_NAME } from "@/lib/site"
+import { BONUSES_PATH, BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, GUIDE_FILE, GUIDE_FILE_NAME } from "@/lib/site"
 import { submitGuideDownload } from "@/app/actions/guide-download"
 
 interface FieldErrors {
@@ -437,7 +437,8 @@ export default function MortgageCoachingPage() {
                   <p>
                     I wrote{' '}
                     <a href={BOOK_PATH} className="text-[#0F766E] font-semibold underline underline-offset-2">{BOOK.title}</a>{' '}
-                    to help buyers spot the biases that shape the homebuying process.
+                    to help buyers spot the biases that shape the homebuying process. Already have it?{' '}
+                    <a href={BONUSES_PATH} className="text-[#0F766E] font-semibold underline underline-offset-2">Claim your free reader bonuses</a>.
                   </p>
                 )}
               </div>
