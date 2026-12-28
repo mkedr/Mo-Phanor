@@ -54,7 +54,7 @@ Phone: ${phone || 'Not provided'}
 State: ${state || 'Not provided'}
 Agreed to text messages: ${smsConsent ? 'Yes' : 'No'}
 Interests: ${interests.join(', ') || 'None selected'}
-Guide: The 7 Cognitive Biases That Cost You Thousands
+Guide: The 7 Cognitive Biases That Can Cost You Thousands
 
 Downloaded at: ${new Date().toLocaleString()}
   `.trim()

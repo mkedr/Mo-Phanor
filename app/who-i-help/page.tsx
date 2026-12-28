@@ -315,9 +315,9 @@ export default function WhoIHelpPage() {
               <div className="inline-block px-3 py-1 bg-[#0F766E]/10 text-[#0F766E] text-xs font-semibold uppercase tracking-wide rounded-full mb-4 mx-auto">
                 Free Newsletter
               </div>
-              <h3 className="font-heading text-xl font-bold text-black mb-3">Get Weekly Decision Tips</h3>
+              <h3 className="font-heading text-xl font-bold text-black mb-3">Get Decision Tips by Email</h3>
               <p className="text-black/70 text-sm leading-relaxed mb-6 flex-grow">
-                Bias-resistant mortgage insights delivered every week. Unsubscribe anytime.
+                Practical mortgage insights and the biases to watch for. Unsubscribe anytime.
               </p>
               <Button asChild className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold">
                 <a href="/newsletter">Join the Newsletter</a>

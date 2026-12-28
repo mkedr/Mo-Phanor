@@ -8,6 +8,10 @@ export const MORTGAGE_URL = 'https://www.loanfactory.com/mophanor'
 export const HELOC_URL =
   'https://heloc.loanfactory.com/account/heloc/register?referrer=198e6c01-d4bf-48db-9114-ca1bdabe1898'
 
+// The free guide. Its words live in guide-source/buyers-bias-guide.html.
+export const GUIDE_FILE = '/guides/buyers-bias-guide.pdf'
+export const GUIDE_FILE_NAME = 'Buyers-Bias-Guide-Mo-Phanor.pdf'
+
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/mophanor',
   facebook: 'https://www.facebook.com/profile.php?id=61578502449388',

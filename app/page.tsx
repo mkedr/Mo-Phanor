@@ -9,7 +9,7 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { SmsConsent } from "@/components/sms-consent"
-import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL } from "@/lib/site"
+import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, GUIDE_FILE, GUIDE_FILE_NAME } from "@/lib/site"
 import { submitGuideDownload } from "@/app/actions/guide-download"
 
 interface FieldErrors {
@@ -196,8 +196,8 @@ export default function MortgageCoachingPage() {
                       className="bg-[#0F766E] hover:bg-[#115E59] text-white mb-4 cursor-pointer"
                     >
                       <a 
-                        href="https://blobs.vusercontent.net/blob/CognitiveBiasGuide_Final-2-NnMS9yxYYBtWBdtEPIMDwWJkpmLB5F.pdf" 
-                        download="The-7-Cognitive-Biases-Guide.pdf"
+                        href={GUIDE_FILE} 
+                        download={GUIDE_FILE_NAME}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -258,8 +258,8 @@ export default function MortgageCoachingPage() {
                         setGuideFormSuccess(true)
                         // Trigger download
                         const link = document.createElement('a')
-                        link.href = 'https://blobs.vusercontent.net/blob/CognitiveBiasGuide_Final-2-NnMS9yxYYBtWBdtEPIMDwWJkpmLB5F.pdf'
-                        link.download = 'The-7-Cognitive-Biases-Guide.pdf'
+                        link.href = GUIDE_FILE
+                        link.download = GUIDE_FILE_NAME
                         link.target = '_blank'
                         link.rel = 'noopener noreferrer'
                         link.click()
