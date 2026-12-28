@@ -5,24 +5,25 @@ import { saveSubmission } from '@/lib/form-storage'
 interface Subscription {
   id: string
   firstName: string
-  lastName: string
   email: string
   phone: string
   state: string
+  smsConsent: boolean
   interests: string[]
   submittedAt: string
 }
 
 export async function submitNewsletter(formData: FormData) {
   const firstName = formData.get('firstName') as string
-  const lastName = formData.get('lastName') as string
   const email = formData.get('email') as string
   const phone = formData.get('phone') as string
   const state = formData.get('state') as string
+  // Consent only counts when there is a phone number to text.
+  const smsConsent = formData.get('smsConsent') === 'yes' && Boolean(phone?.trim())
   const interests = formData.getAll('interests') as string[]
 
   // Validate required fields
-  if (!firstName || !lastName || !email) {
+  if (!firstName?.trim() || !email?.trim()) {
     return { success: false, message: 'Please fill in all required fields.' }
   }
 
@@ -35,10 +36,10 @@ export async function submitNewsletter(formData: FormData) {
   const subscription: Subscription = {
     id: `sub_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
     firstName,
-    lastName,
     email,
     phone: phone || '',
     state: state || '',
+    smsConsent,
     interests,
     submittedAt: new Date().toISOString(),
   }
@@ -47,10 +48,11 @@ export async function submitNewsletter(formData: FormData) {
   const emailBody = `
 New Newsletter Subscription
 
-Name: ${firstName} ${lastName}
+Name: ${firstName}
 Email: ${email}
 Phone: ${phone || 'Not provided'}
 State: ${state || 'Not provided'}
+Agreed to text messages: ${smsConsent ? 'Yes' : 'No'}
 Interests: ${interests.join(', ') || 'None selected'}
 
 Submitted at: ${new Date().toLocaleString()}
@@ -72,7 +74,7 @@ Submitted at: ${new Date().toLocaleString()}
           from: 'Mo Phanor <onboarding@resend.dev>', // Use Resend's default domain until custom domain is verified
           to: 'talktomo@mophanor.com',
           reply_to: email,
-          subject: `New Newsletter Subscription: ${firstName} ${lastName}`,
+          subject: `New Newsletter Subscription: ${firstName}`,
           text: emailBody,
         }),
       })
@@ -97,7 +99,7 @@ Submitted at: ${new Date().toLocaleString()}
   if (emailSent || savedToStorage) {
     return { 
       success: true, 
-      message: 'Thank you for signing up! You\'ll receive our updates soon.' 
+      message: 'Thank you for signing up! You\'re on the list.' 
     }
   }
 

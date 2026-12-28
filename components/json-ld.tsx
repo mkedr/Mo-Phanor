@@ -6,7 +6,7 @@ export function PersonSchema() {
     '@type': 'Person',
     name: 'Mo Phanor',
     jobTitle: 'Mortgage Decision Coach',
-    description: 'MBA-Accredited Mortgage Professional helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
+    description: 'Accredited Mortgage Professional (AMP) helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics.',
     url: SITE_URL,
     sameAs: Object.values(SOCIAL),
     knowsAbout: [
@@ -19,7 +19,7 @@ export function PersonSchema() {
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'Professional Certification',
-      name: 'MBA-Accredited Mortgage Professional (AMP)'
+      name: 'Accredited Mortgage Professional (AMP), Mortgage Bankers Association'
     }
   }
 
@@ -41,8 +41,8 @@ export function LocalBusinessSchema() {
     telephone: '+1-404-692-2444',
     priceRange: '$$',
     areaServed: {
-      '@type': 'Country',
-      name: 'United States'
+      '@type': 'State',
+      name: 'Georgia'
     },
     serviceType: [
       'Mortgage Consultation',
@@ -66,7 +66,7 @@ export function WebsiteSchema() {
     '@type': 'WebSite',
     name: 'Mo Phanor - Mortgage Decision Coach',
     url: SITE_URL,
-    description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions using behavioral economics.',
+    description: 'Helping first-time homebuyers make clear, confident mortgage decisions using behavioral economics.',
     publisher: {
       '@type': 'Person',
       name: 'Mo Phanor'

@@ -8,10 +8,11 @@ import { ArrowLeft, Download, Mail, Phone, MapPin, Calendar, Tag } from 'lucide-
 interface Subscription {
   id: string
   firstName: string
-  lastName: string
+  lastName?: string // only on sign-ups from before the form was shortened
   email: string
   phone: string
   state: string
+  smsConsent?: boolean
   interests: string[]
   submittedAt: string
 }
@@ -70,11 +71,12 @@ export default function SubscriptionsAdminPage() {
   }
 
   function exportToCSV() {
-    const headers = ['Name', 'Email', 'Phone', 'State', 'Interests', 'Date']
+    const headers = ['Name', 'Email', 'Phone', 'Texts OK', 'State', 'Interests', 'Date']
     const rows = subscriptions.map(sub => [
-      `${sub.firstName} ${sub.lastName}`,
+      [sub.firstName, sub.lastName].filter(Boolean).join(' '),
       sub.email,
       sub.phone || '',
+      sub.smsConsent ? 'Yes' : 'No',
       sub.state || '',
       sub.interests.join('; '),
       new Date(sub.submittedAt).toLocaleDateString()
@@ -89,7 +91,7 @@ export default function SubscriptionsAdminPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `newsletter-subscriptions-${new Date().toISOString().split('T')[0]}.csv`
+    a.download = `sign-ups-${new Date().toISOString().split('T')[0]}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -141,10 +143,10 @@ export default function SubscriptionsAdminPage() {
               </Link>
               <div>
                 <h1 className="font-heading text-3xl font-bold text-foreground">
-                  Newsletter Subscriptions
+                  Newsletter and Guide Sign-ups
                 </h1>
                 <p className="text-muted-foreground mt-1">
-                  {subscriptions.length} subscriber{subscriptions.length !== 1 ? 's' : ''}
+                  {subscriptions.length} sign-up{subscriptions.length !== 1 ? 's' : ''}
                 </p>
               </div>
             </div>
@@ -160,13 +162,13 @@ export default function SubscriptionsAdminPage() {
           {/* Content */}
           {loading ? (
             <div className="text-center py-12 text-muted-foreground">
-              Loading subscriptions...
+              Loading sign-ups...
             </div>
           ) : error ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground mb-4">{error}</p>
               <p className="text-sm text-muted-foreground">
-                Subscriptions will appear here once someone signs up.
+                Newsletter sign-ups and guide requests will appear here.
               </p>
             </div>
           ) : (
@@ -179,7 +181,7 @@ export default function SubscriptionsAdminPage() {
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="space-y-2">
                       <h3 className="font-heading font-bold text-lg text-foreground">
-                        {sub.firstName} {sub.lastName}
+                        {[sub.firstName, sub.lastName].filter(Boolean).join(' ')}
                       </h3>
                       <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                         <span className="flex items-center gap-1.5">
@@ -194,6 +196,7 @@ export default function SubscriptionsAdminPage() {
                             <a href={`tel:${sub.phone}`} className="hover:text-foreground">
                               {sub.phone}
                             </a>
+                            {sub.smsConsent ? '(texts OK)' : '(no texts)'}
                           </span>
                         )}
                         {sub.state && (

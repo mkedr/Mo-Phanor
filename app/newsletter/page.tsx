@@ -7,14 +7,14 @@ import { submitNewsletter } from '@/app/actions/newsletter'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { SmsConsent } from '@/components/sms-consent'
+import { BOOK_CALL, BOOKING_URL } from '@/lib/site'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 
 interface FieldErrors {
   firstName?: string
-  lastName?: string
   email?: string
   phone?: string
-  state?: string
   interests?: string
 }
 
@@ -73,6 +73,8 @@ export default function NewsletterPage() {
     e.preventDefault()
     setFieldErrors({})
     setFormError('')
+    // From here on, email errors clear as the visitor types, so the form does not move when they tap the next field
+    setEmailTouched(true)
     
     const formData = new FormData(e.currentTarget)
     const newErrors: FieldErrors = {}
@@ -85,13 +87,6 @@ export default function NewsletterPage() {
       hasError = true
     }
     
-    // Validate Last Name
-    const lastName = formData.get('lastName')?.toString().trim() || ''
-    if (!lastName) {
-      newErrors.lastName = 'Last Name is required'
-      hasError = true
-    }
-    
     // Validate email
     const email = formData.get('email')?.toString() || ''
     const emailError = validateEmail(email)
@@ -100,17 +95,10 @@ export default function NewsletterPage() {
       hasError = true
     }
     
-    // Validate Phone Number
+    // The phone number is only needed when the visitor asks for text messages
     const phone = formData.get('phone')?.toString().trim() || ''
-    if (!phone) {
-      newErrors.phone = 'Phone Number is required'
-      hasError = true
-    }
-    
-    // Validate State
-    const state = formData.get('state')?.toString().trim() || ''
-    if (!state) {
-      newErrors.state = 'State is required'
+    if (!phone && formData.get('smsConsent')) {
+      newErrors.phone = 'Add your phone number to get text messages, or uncheck the box below'
       hasError = true
     }
     
@@ -134,6 +122,8 @@ export default function NewsletterPage() {
     
     if (result.success) {
       setIsSubmitted(true)
+      // The thank-you message is shorter than the form, so bring its heading back into view
+      window.scrollTo({ top: 0 })
     } else {
       setFormError(result.message)
     }
@@ -173,7 +163,7 @@ export default function NewsletterPage() {
                 {!isSubmitted ? (
                   <div>
                     <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6 text-balance">
-                      Mortgage insights that actually matter — straight to your inbox.
+                      Practical emails to help you make better mortgage decisions.
                     </h1>
 
                     {formError && (
@@ -191,9 +181,10 @@ export default function NewsletterPage() {
                           type="text"
                           id="newsletterFirstName"
                           name="firstName"
+                          onChange={() => setFieldErrors(prev => ({ ...prev, firstName: undefined }))}
                           aria-describedby={fieldErrors.firstName ? "newsletterFirstName-error" : undefined}
                           aria-invalid={!!fieldErrors.firstName}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.firstName ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
                           placeholder="FIRST NAME *"
@@ -201,27 +192,6 @@ export default function NewsletterPage() {
                         {fieldErrors.firstName && (
                           <p id="newsletterFirstName-error" className="text-red-600 text-sm mt-1" role="alert">
                             {fieldErrors.firstName}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Last Name Field */}
-                      <div>
-                        <label htmlFor="newsletterLastName" className="sr-only">Last Name</label>
-                        <input
-                          type="text"
-                          id="newsletterLastName"
-                          name="lastName"
-                          aria-describedby={fieldErrors.lastName ? "newsletterLastName-error" : undefined}
-                          aria-invalid={!!fieldErrors.lastName}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
-                            fieldErrors.lastName ? 'border-red-500 bg-red-50' : 'border-border'
-                          }`}
-                          placeholder="LAST NAME *"
-                        />
-                        {fieldErrors.lastName && (
-                          <p id="newsletterLastName-error" className="text-red-600 text-sm mt-1" role="alert">
-                            {fieldErrors.lastName}
                           </p>
                         )}
                       </div>
@@ -240,7 +210,7 @@ export default function NewsletterPage() {
                             onBlur={handleEmailBlur}
                             aria-describedby={fieldErrors.email ? "newsletterEmail-error" : undefined}
                             aria-invalid={!!fieldErrors.email}
-                            className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                            className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                               fieldErrors.email 
                                 ? 'border-red-500 bg-red-50' 
                                 : emailValid 
@@ -267,12 +237,13 @@ export default function NewsletterPage() {
                           type="tel"
                           id="newsletterPhone"
                           name="phone"
+                          onChange={() => setFieldErrors(prev => ({ ...prev, phone: undefined }))}
                           aria-describedby={fieldErrors.phone ? "newsletterPhone-error" : undefined}
                           aria-invalid={!!fieldErrors.phone}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
+                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
                             fieldErrors.phone ? 'border-red-500 bg-red-50' : 'border-border'
                           }`}
-                          placeholder="PHONE NUMBER *"
+                          placeholder="PHONE NUMBER (OPTIONAL)"
                         />
                         {fieldErrors.phone && (
                           <p id="newsletterPhone-error" className="text-red-600 text-sm mt-1" role="alert">
@@ -283,23 +254,19 @@ export default function NewsletterPage() {
 
                       {/* State Field */}
                       <div>
-                        <label htmlFor="newsletterState" className="sr-only">State</label>
-                        <input
-                          type="text"
+                        <label htmlFor="newsletterState" className="block text-sm font-medium text-black mb-2">
+                          Are you buying in Georgia? <span className="text-black/70 font-normal">(optional)</span>
+                        </label>
+                        <select
                           id="newsletterState"
                           name="state"
-                          aria-describedby={fieldErrors.state ? "newsletterState-error" : undefined}
-                          aria-invalid={!!fieldErrors.state}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#2A9D8F] focus:border-transparent outline-none transition-colors ${
-                            fieldErrors.state ? 'border-red-500 bg-red-50' : 'border-border'
-                          }`}
-                          placeholder="STATE *"
-                        />
-                        {fieldErrors.state && (
-                          <p id="newsletterState-error" className="text-red-600 text-sm mt-1" role="alert">
-                            {fieldErrors.state}
-                          </p>
-                        )}
+                          defaultValue=""
+                          className="w-full border-2 border-border px-4 py-3 text-sm rounded-md bg-white text-black focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none"
+                        >
+                          <option value="">Choose one</option>
+                          <option value="Georgia">Yes</option>
+                          <option value="Outside Georgia">No, another state</option>
+                        </select>
                       </div>
 
                       {/* Checkbox Group */}
@@ -323,7 +290,7 @@ export default function NewsletterPage() {
                               value="Newsletter"
                               checked={selectedInterests.includes('Newsletter')}
                               onChange={(e) => handleInterestChange('Newsletter', e.target.checked)}
-                              className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+                              className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="newsletter-opt" className="text-sm text-muted-foreground cursor-pointer">
                               Newsletter
@@ -337,10 +304,10 @@ export default function NewsletterPage() {
                               value="Webinar"
                               checked={selectedInterests.includes('Webinar')}
                               onChange={(e) => handleInterestChange('Webinar', e.target.checked)}
-                              className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+                              className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="webinar-opt" className="text-sm text-muted-foreground cursor-pointer">
-                              Webinar
+                              Webinars
                             </label>
                           </div>
                           <div className="flex items-center gap-3">
@@ -351,10 +318,10 @@ export default function NewsletterPage() {
                               value="Upcoming Events"
                               checked={selectedInterests.includes('Upcoming Events')}
                               onChange={(e) => handleInterestChange('Upcoming Events', e.target.checked)}
-                              className="w-5 h-5 rounded border-gray-300 text-[#2A9D8F] focus:ring-[#2A9D8F]"
+                              className="w-5 h-5 rounded border-gray-300 text-[#0F766E] focus:ring-[#0F766E]"
                             />
                             <label htmlFor="events-opt" className="text-sm text-muted-foreground cursor-pointer">
-                              Upcoming Events
+                              Events
                             </label>
                           </div>
                         </div>
@@ -364,6 +331,8 @@ export default function NewsletterPage() {
                           </p>
                         )}
                       </div>
+
+                      <SmsConsent id="newsletterSmsConsent" className="pt-2" />
 
                       <div className="pt-4">
                         <Button 
@@ -383,9 +352,13 @@ export default function NewsletterPage() {
                       </div>
 
                       <p className="text-xs text-muted-foreground leading-relaxed pt-2">
-                        By submitting this form, you acknowledge that you have read, understood, and agree to be bound by the{' '}
+                        By submitting this form, you agree to the{' '}
                         <a href="/terms" className="text-foreground font-semibold hover:underline">
                           SMS Policy and Terms
+                        </a>{' '}
+                        and{' '}
+                        <a href="/privacy" className="text-foreground font-semibold hover:underline">
+                          Privacy Policy
                         </a>
                         .
                       </p>
@@ -394,7 +367,7 @@ export default function NewsletterPage() {
                 ) : (
                   <div className="text-center py-12" role="alert">
                     <div className="mb-6">
-                      <CheckCircle2 className="w-20 h-20 text-[#2A9D8F] mx-auto" />
+                      <CheckCircle2 className="w-20 h-20 text-[#0F766E] mx-auto" />
                     </div>
                     <h2 className="font-heading text-4xl font-bold text-foreground mb-4">
                       Welcome! You've been added to the list.
@@ -403,11 +376,22 @@ export default function NewsletterPage() {
                       You'll receive: {selectedInterests.join(', ')}
                     </p>
                     <p className="text-sm text-muted-foreground mb-8">
-                      Didn't get a confirmation? Check your spam folder.
+                      Questions? Call or text Mo at 404-692-2444.
                     </p>
-                    <Button asChild className="bg-[#2A9D8F] hover:bg-[#238b7e] text-white">
-                      <a href="/">Return to Home</a>
-                    </Button>
+                    <div className="border-t border-border pt-8 max-w-md mx-auto">
+                      <p className="font-heading text-xl font-bold text-foreground mb-2">Thinking about buying soon?</p>
+                      <p className="text-muted-foreground mb-5">
+                        Talk it through on a free 30-minute call. You don&apos;t need to have applied for anything.
+                      </p>
+                      <div className="flex flex-wrap justify-center gap-3">
+                        <Button asChild className="bg-[#0F766E] hover:bg-[#115E59] text-white">
+                          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
+                        </Button>
+                        <Button asChild variant="outline" className="bg-white">
+                          <a href="/">Return to Home</a>
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -416,39 +400,24 @@ export default function NewsletterPage() {
         </div>
       </section>
 
-      {/* Meet Your Decision Coach Section */}
-      <section className="py-16 md:py-24 bg-[#F5F5F0]">
+      {/* Why Mo writes this. The full bio is on the homepage. */}
+      <section className="py-12 md:py-16 bg-[#F5F5F0]">
         <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
-              {/* Photo */}
-              <div className="flex-shrink-0">
-                <Image
-                  src="/images/8j9a3549-001.jpg"
-                  alt="Mo Phanor - Mortgage Decision Coach"
-                  width={280}
-                  height={350}
-                  className="rounded-lg shadow-lg"
-                />
-              </div>
-
-              {/* Bio Text */}
-              <div className="flex-1">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6">
-                  Meet Your Decision Coach
-                </h2>
-                <div className="space-y-4 text-black/80 leading-relaxed">
-                  <p>
-                    I&apos;m the Mortgage Decision Coach and MBA-Accredited Mortgage Professional (AMP) who uses behavioral economics to help first-time buyers make confident, bias-free mortgage decisions.
-                  </p>
-                  <p>
-                    After 12+ years in the mortgage industry, I&apos;ve seen the same thing derail buyers: not bad credit or high rates, but decision paralysis. Too many options, too much jargon, and too little guidance on how the brain actually processes big financial choices.
-                  </p>
-                  <p>
-                    That&apos;s why I don&apos;t just walk you through loan products. I bring a structured decision framework that identifies the cognitive biases quietly influencing your choices and replace overwhelm with clarity. The result is a mortgage decision you can stand behind, not just one you survived.
-                  </p>
-                </div>
-              </div>
+          <div className="max-w-3xl mx-auto flex flex-col sm:flex-row gap-6 sm:gap-8 items-start sm:items-center">
+            <Image
+              src="/images/mo-phanor-headshot.webp"
+              alt="Mo Phanor, Mortgage Decision Coach"
+              width={112}
+              height={112}
+              className="w-28 h-28 rounded-full object-cover object-top shrink-0"
+            />
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-black mb-3">Why I Write This Newsletter</h2>
+              <p className="text-black/80 text-lg leading-relaxed mb-3">
+                I&apos;m Mo Phanor, the Mortgage Decision Coach. Most mortgage advice is about rates. My newsletter is about
+                how you decide: the biases, the trade-offs and the questions worth asking before you sign.
+              </p>
+              <a href="/#meet-mo" className="text-[#0F766E] font-semibold underline underline-offset-2">More about me</a>
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Mo Phanor - Mortgage Decision Coach',
     short_name: 'Mo Phanor',
-    description: 'Helping first-time homebuyers make confident, bias-free mortgage decisions.',
+    description: 'Helping first-time homebuyers make clear, confident mortgage decisions.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

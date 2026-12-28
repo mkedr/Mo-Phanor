@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
+import { CHAPTER_FILE, GUIDE_EMAILS_ON } from '@/lib/follow-up'
 import { LOAN_FACTORY } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
-const link = 'text-[#2A9D8F] font-medium hover:underline'
+const link = 'text-[#0F766E] font-medium hover:underline'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -47,11 +48,23 @@ export default function PrivacyPage() {
           <Section title="Information you give us">
             <p>When you request the free guide or join the newsletter, the form asks for:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Your first and last name</li>
+              <li>Your first name</li>
               <li>Your email address</li>
-              <li>Your phone number and state</li>
+              <li>Whether you are buying in Georgia, and your phone number, if you choose to give them</li>
+              <li>Whether you agree to receive text messages</li>
               <li>The topics you want to hear about</li>
             </ul>
+            {CHAPTER_FILE && (
+              <p>
+                When you request the free book chapter, the form asks for your first name, your email address and
+                whether you want the newsletter.
+              </p>
+            )}
+            <p>
+              Your answers to the Personal Bias Profile stay in your browser unless you ask us to email you the results.
+              If you do, we use your first name and email address to send them, and we keep your name, email address and
+              results so Mo can follow up. Otherwise we only count that a profile was completed.
+            </p>
             <p>
               Please do not send Social Security numbers, bank details or other sensitive financial information through
               this website.
@@ -63,11 +76,27 @@ export default function PrivacyPage() {
               Like most websites, our hosting provider may log basic technical details when you visit, such as your IP
               address, browser type and the pages requested. These logs help keep the site running and secure.
             </p>
+            <p>
+              We also use Vercel Web Analytics to see which pages and buttons people find useful. It records the page
+              you visit, the site that sent you here, your approximate location, your device and browser type, and
+              whether you downloaded something or clicked a link to book a call, apply or order the book. It does not
+              use cookies, and we do not send it your name, email address or phone number. It recognizes repeat page
+              views with a code made from your browser&apos;s request, which is discarded after 24 hours. See our{' '}
+              <a href="/cookie-policy" className={link}>
+                Cookie Policy
+              </a>
+              .
+            </p>
           </Section>
 
           <Section title="How we use your information">
             <ul className="list-disc pl-6 space-y-2">
               <li>To send the guide, newsletter or event details you asked for</li>
+              {GUIDE_EMAILS_ON && (
+                <li>
+                  To send guide readers a short series of follow-up emails. Every email has an unsubscribe link
+                </li>
+              )}
               <li>To reply to your questions and follow up about your request</li>
               <li>To send text messages if you have opted in to them</li>
               <li>To run, protect and improve the website</li>
@@ -81,7 +110,7 @@ export default function PrivacyPage() {
               marketing. We share it only with:
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Companies that host the website, store form submissions and deliver email for us</li>
+              <li>Companies that host the website, store form submissions, measure visits and deliver email for us</li>
               <li>Loan Factory, if you ask for help with a loan</li>
               <li>Regulators, courts or others when the law requires it</li>
             </ul>
@@ -97,7 +126,7 @@ export default function PrivacyPage() {
 
           <Section title="Text messages">
             <p>
-              Reply STOP to any text to opt out, or HELP for assistance. See our{' '}
+              We only send text messages if you check the text message box on a form. Reply STOP to any text to opt out, or HELP for assistance. See our{' '}
               <a href="/terms" className={link}>
                 SMS Policy and Terms
               </a>{' '}
