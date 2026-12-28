@@ -1,5 +1,5 @@
 // Single source for links used across the site. Change them here, not in the pages.
-export const SITE_URL = 'https://mophanor.com'
+export const SITE_URL = 'https://www.mophanor.com'
 
 export const BOOKING_URL = 'https://scheduler.zoom.us/mophanor/30-mins-with-mo'
 // One name for the call everywhere: "free 30-minute call".
