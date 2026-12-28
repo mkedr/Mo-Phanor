@@ -5,7 +5,6 @@ import { saveSubmission } from '@/lib/form-storage'
 interface Subscription {
   id: string
   firstName: string
-  lastName: string
   email: string
   phone: string
   state: string
@@ -16,7 +15,6 @@ interface Subscription {
 
 export async function submitNewsletter(formData: FormData) {
   const firstName = formData.get('firstName') as string
-  const lastName = formData.get('lastName') as string
   const email = formData.get('email') as string
   const phone = formData.get('phone') as string
   const state = formData.get('state') as string
@@ -25,7 +23,7 @@ export async function submitNewsletter(formData: FormData) {
   const interests = formData.getAll('interests') as string[]
 
   // Validate required fields
-  if (!firstName || !lastName || !email) {
+  if (!firstName?.trim() || !email?.trim()) {
     return { success: false, message: 'Please fill in all required fields.' }
   }
 
@@ -38,7 +36,6 @@ export async function submitNewsletter(formData: FormData) {
   const subscription: Subscription = {
     id: `sub_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
     firstName,
-    lastName,
     email,
     phone: phone || '',
     state: state || '',
@@ -51,7 +48,7 @@ export async function submitNewsletter(formData: FormData) {
   const emailBody = `
 New Newsletter Subscription
 
-Name: ${firstName} ${lastName}
+Name: ${firstName}
 Email: ${email}
 Phone: ${phone || 'Not provided'}
 State: ${state || 'Not provided'}
@@ -77,7 +74,7 @@ Submitted at: ${new Date().toLocaleString()}
           from: 'Mo Phanor <onboarding@resend.dev>', // Use Resend's default domain until custom domain is verified
           to: 'talktomo@mophanor.com',
           reply_to: email,
-          subject: `New Newsletter Subscription: ${firstName} ${lastName}`,
+          subject: `New Newsletter Subscription: ${firstName}`,
           text: emailBody,
         }),
       })

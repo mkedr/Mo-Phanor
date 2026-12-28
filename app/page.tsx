@@ -424,8 +424,8 @@ export default function MortgageCoachingPage() {
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6">Meet Mo Phanor</h2>
               <div className="space-y-4 text-black/80 text-lg leading-relaxed">
                 <p>
-                  I&apos;m an MBA-Accredited Mortgage Professional (AMP) with 13+ years in the mortgage industry, licensed
-                  in Georgia.
+                  I&apos;m an Accredited Mortgage Professional (AMP), a Mortgage Bankers Association designation, with
+                  13+ years in the mortgage industry. I&apos;m licensed in Georgia.
                 </p>
                 <p>
                   I&apos;ve worked on the servicing side of mortgages, where I saw what happens after closing. Now I help
@@ -541,93 +541,8 @@ export default function MortgageCoachingPage() {
         </div>
       </section>
 
-      {/* Comparison Section */}
-      <section className="py-20 md:py-28 bg-[#0B2545]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-14">
-              <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 text-balance">
-                Decision Coaching vs. The Traditional Approach
-              </h2>
-              <p className="text-white/60 text-lg max-w-2xl mx-auto">
-                The difference isn't the rate. It's whether you actually understood what you were signing.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-0 rounded-2xl overflow-hidden shadow-2xl">
-              {/* Traditional Broker Column */}
-              <div className="bg-white/10 border border-white/10 p-8 md:p-10">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                    <svg className="w-4 h-4 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white/70 uppercase tracking-wide">
-                    The Traditional Approach
-                  </h3>
-                </div>
-                <ul className="space-y-5">
-                  {[
-                    "Leads with one \"best rate\" option",
-                    "Starts with a product, not your goals",
-                    "Focuses on closing the deal fast",
-                    "Limited scenario comparison",
-                    "You hope you chose right",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-4">
-                      <div className="mt-1 w-5 h-5 rounded-full border border-white/25 flex items-center justify-center shrink-0">
-                        <svg className="w-3 h-3 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                      </div>
-                      <span className="text-white/60 leading-relaxed">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Decision Coaching Column */}
-              <div className="bg-[#0F766E] p-8 md:p-10 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/images/hero-mo-phone.webp')] bg-cover bg-center opacity-5" />
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                      <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <h3 className="font-heading text-lg font-bold text-white uppercase tracking-wide">
-                      Decision Coaching — Mo Phanor
-                    </h3>
-                  </div>
-                  <ul className="space-y-5">
-                    {[
-                      "Presents 2–3 structured scenarios with real trade-offs",
-                      "Uses behavioral economics to spot and reduce bias",
-                      "Focuses on YOUR financial goals and comfort",
-                      "Framework-driven, not product-driven",
-                      "You can explain why you chose it",
-                    ].map((item) => (
-                      <li key={item} className="flex items-start gap-4">
-                        <div className="mt-1 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                          <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                        <span className="text-white font-medium leading-relaxed">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* What Are You Optimizing For Section */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-20 md:py-28 bg-[#F5F5F0]">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
@@ -641,7 +556,7 @@ export default function MortgageCoachingPage() {
 
             <div className="grid md:grid-cols-2 gap-8" ref={mortgageProgramsAnimation.ref}>
               {/* Lowest Monthly Payment */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-white rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -659,7 +574,7 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Lowest Total Cost */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-white rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -677,7 +592,7 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Maximum Flexibility */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-white rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'
@@ -695,7 +610,7 @@ export default function MortgageCoachingPage() {
               </div>
 
               {/* Cash Preservation */}
-              <div className={`group bg-[#F5F5F0] rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
+              <div className={`group bg-white rounded-xl overflow-hidden transition-all duration-300 ease-out h-full p-8 border border-[#E8E4DC] hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 mortgageProgramsAnimation.isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-10'

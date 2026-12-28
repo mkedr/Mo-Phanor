@@ -8,7 +8,7 @@ import { ArrowLeft, Download, Mail, Phone, MapPin, Calendar, Tag } from 'lucide-
 interface Subscription {
   id: string
   firstName: string
-  lastName: string
+  lastName?: string // only on sign-ups from before the form was shortened
   email: string
   phone: string
   state: string
@@ -73,7 +73,7 @@ export default function SubscriptionsAdminPage() {
   function exportToCSV() {
     const headers = ['Name', 'Email', 'Phone', 'Texts OK', 'State', 'Interests', 'Date']
     const rows = subscriptions.map(sub => [
-      `${sub.firstName} ${sub.lastName}`,
+      [sub.firstName, sub.lastName].filter(Boolean).join(' '),
       sub.email,
       sub.phone || '',
       sub.smsConsent ? 'Yes' : 'No',
@@ -181,7 +181,7 @@ export default function SubscriptionsAdminPage() {
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="space-y-2">
                       <h3 className="font-heading font-bold text-lg text-foreground">
-                        {sub.firstName} {sub.lastName}
+                        {[sub.firstName, sub.lastName].filter(Boolean).join(' ')}
                       </h3>
                       <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                         <span className="flex items-center gap-1.5">

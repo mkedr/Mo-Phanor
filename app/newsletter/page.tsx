@@ -12,10 +12,8 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 
 interface FieldErrors {
   firstName?: string
-  lastName?: string
   email?: string
   phone?: string
-  state?: string
   interests?: string
 }
 
@@ -86,13 +84,6 @@ export default function NewsletterPage() {
       hasError = true
     }
     
-    // Validate Last Name
-    const lastName = formData.get('lastName')?.toString().trim() || ''
-    if (!lastName) {
-      newErrors.lastName = 'Last Name is required'
-      hasError = true
-    }
-    
     // Validate email
     const email = formData.get('email')?.toString() || ''
     const emailError = validateEmail(email)
@@ -105,13 +96,6 @@ export default function NewsletterPage() {
     const phone = formData.get('phone')?.toString().trim() || ''
     if (!phone && formData.get('smsConsent')) {
       newErrors.phone = 'Add your phone number to get text messages, or untick the box below'
-      hasError = true
-    }
-    
-    // Validate State
-    const state = formData.get('state')?.toString().trim() || ''
-    if (!state) {
-      newErrors.state = 'State is required'
       hasError = true
     }
     
@@ -206,27 +190,6 @@ export default function NewsletterPage() {
                         )}
                       </div>
 
-                      {/* Last Name Field */}
-                      <div>
-                        <label htmlFor="newsletterLastName" className="sr-only">Last Name</label>
-                        <input
-                          type="text"
-                          id="newsletterLastName"
-                          name="lastName"
-                          aria-describedby={fieldErrors.lastName ? "newsletterLastName-error" : undefined}
-                          aria-invalid={!!fieldErrors.lastName}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
-                            fieldErrors.lastName ? 'border-red-500 bg-red-50' : 'border-border'
-                          }`}
-                          placeholder="LAST NAME *"
-                        />
-                        {fieldErrors.lastName && (
-                          <p id="newsletterLastName-error" className="text-red-600 text-sm mt-1" role="alert">
-                            {fieldErrors.lastName}
-                          </p>
-                        )}
-                      </div>
-
                       {/* Email Field */}
                       <div>
                         <label htmlFor="newsletterEmail" className="sr-only">Email Address</label>
@@ -284,23 +247,19 @@ export default function NewsletterPage() {
 
                       {/* State Field */}
                       <div>
-                        <label htmlFor="newsletterState" className="sr-only">State</label>
-                        <input
-                          type="text"
+                        <label htmlFor="newsletterState" className="block text-sm font-medium text-black mb-2">
+                          Are you buying in Georgia? <span className="text-black/70 font-normal">(optional)</span>
+                        </label>
+                        <select
                           id="newsletterState"
                           name="state"
-                          aria-describedby={fieldErrors.state ? "newsletterState-error" : undefined}
-                          aria-invalid={!!fieldErrors.state}
-                          className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
-                            fieldErrors.state ? 'border-red-500 bg-red-50' : 'border-border'
-                          }`}
-                          placeholder="STATE *"
-                        />
-                        {fieldErrors.state && (
-                          <p id="newsletterState-error" className="text-red-600 text-sm mt-1" role="alert">
-                            {fieldErrors.state}
-                          </p>
-                        )}
+                          defaultValue=""
+                          className="w-full border-2 border-border px-4 py-3 text-sm rounded-md bg-white text-black focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none"
+                        >
+                          <option value="">Choose one</option>
+                          <option value="Georgia">Yes</option>
+                          <option value="Outside Georgia">No, another state</option>
+                        </select>
                       </div>
 
                       {/* Checkbox Group */}

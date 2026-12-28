@@ -47,9 +47,9 @@ export default function PrivacyPage() {
           <Section title="Information you give us">
             <p>When you request the free guide or join the newsletter, the form asks for:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Your first and last name</li>
+              <li>Your first name</li>
               <li>Your email address</li>
-              <li>Your state, and your phone number if you choose to give it</li>
+              <li>Whether you are buying in Georgia, and your phone number, if you choose to give them</li>
               <li>Whether you agree to receive text messages</li>
               <li>The topics you want to hear about</li>
             </ul>
