@@ -1046,7 +1046,7 @@ export default function AdminArticlesPage() {
                             <Edit3 className="h-4 w-4" />
                           </button>
                           <Link
-                            href={`/articles?view=${article.slug}`}
+                            href={`/articles/${article.slug}`}
                             target="_blank"
                             className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                             title="Preview article"
