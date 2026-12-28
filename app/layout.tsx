@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Inter, Lato } from 'next/font/google'
 import { PersonSchema, LocalBusinessSchema, WebsiteSchema } from '@/components/json-ld'
+import { VisitorTracking } from '@/components/visitor-tracking'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -97,6 +98,7 @@ export default function RootLayout({
       </head>
       <body className={`font-sans antialiased`}>
         {children}
+        <VisitorTracking />
       </body>
     </html>
   )

@@ -1,6 +1,7 @@
 'use server'
 
 import { saveSubmission } from '@/lib/form-storage'
+import { startGuideEmails } from '@/lib/guide-emails'
 
 interface GuideDownload {
   id: string
@@ -97,6 +98,7 @@ Downloaded at: ${new Date().toLocaleString()}
   }
 
   if (emailSent || savedToStorage) {
+    await startGuideEmails({ firstName: firstName.trim(), email: email.trim() })
     return { 
       success: true, 
       message: 'Your guide is ready for download!' 
