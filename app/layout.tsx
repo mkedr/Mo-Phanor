@@ -68,8 +68,7 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   verification: {
-    // Add verification codes when available
-    // google: 'your-google-verification-code',
+    google: 'FR-uPSQn0wj9PImoq7HdiUjxcfgtQQ8oxxOoplefuVQ',
     // yandex: 'your-yandex-verification-code',
   },
 }
