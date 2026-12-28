@@ -8,8 +8,7 @@ import { ArrowLeft, Download, Mail, Phone, MapPin, Calendar, Tag } from 'lucide-
 interface Subscription {
   id: string
   firstName: string
-  // The guide form may ask for a first name only.
-  lastName?: string
+  lastName?: string // only on sign-ups from before the form was shortened
   email: string
   phone: string
   state: string
