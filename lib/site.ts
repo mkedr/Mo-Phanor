@@ -41,6 +41,7 @@ export const BOOK: {
 export const BOOK_READY = Boolean(BOOK.title && BOOK.cover && BOOK.buyUrl)
 export const BOOK_PATH = '/buy-the-book'
 
-// How Mo is paid, in Mo's own words, approved by Loan Factory.
-// The FAQ question "How do you get paid?" stays hidden until this is set.
-export const HOW_MO_IS_PAID: string | null = null
+// How Mo is paid. Loan Factory should approve this wording, and any change to it, before it goes live.
+// Set it to null to hide the FAQ question "How do you get paid?".
+export const HOW_MO_IS_PAID: string | null =
+  "The call and the coaching are free. If you get a loan through me, I'm paid a commission when it closes. Your Loan Estimate lists the loan's costs, and you never owe me anything for deciding not to move forward."

@@ -243,9 +243,7 @@ export default function WhoIHelpPage() {
             <div className="space-y-4">
               {[
                 "Those who only want the absolute lowest rate with no context",
-                "Those who have already decided and just need execution",
                 "Those who want to be told what to do without understanding the trade-offs",
-                "Those who need approval in 48 hours (decision quality takes a little more time)",
               ].map((item, index) => (
                 <div 
                   key={index}
