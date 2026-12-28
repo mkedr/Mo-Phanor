@@ -61,8 +61,9 @@ export default function PrivacyPage() {
               </p>
             )}
             <p>
-              Your answers to the Personal Bias Profile stay in your browser. They are not saved or sent to us. We only
-              count that a profile was completed.
+              Your answers to the Personal Bias Profile stay in your browser unless you ask us to email you the results.
+              If you do, we use your first name and email address to send them, and we keep your name, email address and
+              results so Mo can follow up. Otherwise we only count that a profile was completed.
             </p>
             <p>
               Please do not send Social Security numbers, bank details or other sensitive financial information through

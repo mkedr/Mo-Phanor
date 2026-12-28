@@ -202,3 +202,57 @@ export const ENVELOPE = {
   action:
     'While you’re calm, write down your maximum price, your deal-breakers and how many lenders you’ll compare. Seal it, and open it only when you make an offer or choose a loan.',
 }
+
+/** Answers are 0 for A, 1 for B and 2 for C, in question order. */
+export function scoreProfile(answers: (number | undefined)[]) {
+  return {
+    high: BIASES.filter((_, i) => answers[i] === 0),
+    moderate: BIASES.filter((_, i) => answers[i] === 1),
+  }
+}
+
+// Appendix A, in the book's order and wording.
+export const CHECKLIST: { stage: string; items: { name: string; chapter: number; action: string }[] }[] = [
+  {
+    stage: 'Before you search',
+    items: [
+      { name: 'The Pre-Search Ceiling Seal', chapter: 1, action: 'Before you tour anything or call a lender, write down your absolute maximum price, your ideal price, and the monthly payment you can truly sustain. Sign it, and store it where you must physically retrieve it.' },
+      { name: 'The Anonymous Budget Test', chapter: 5, action: 'Ask what you would spend if no one in your life would ever know the number. The gap between that figure and your current target is the social-proof premium you are considering paying.' },
+    ],
+  },
+  {
+    stage: 'During the search',
+    items: [
+      { name: 'The Devil’s Advocate Tour', chapter: 2, action: 'Before making any offer, return for a second showing whose only job is to find reasons not to buy. Bring five questions that could make you walk away, and research the honest answer to each.' },
+      { name: 'The Blank Slate Valuation', chapter: 3, action: 'Write your own estimate of a home’s value, built only from comparable sales, before you look at the list price. Whatever you write first becomes your anchor instead of theirs.' },
+      { name: 'The Inspector’s Walk', chapter: 4, action: 'Tour the second time as a skeptical building inspector, not a future owner. Carry a checklist, focus on the roof, systems, foundation, and drainage, and make the building earn your love before you give it.' },
+    ],
+  },
+  {
+    stage: 'At the offer and negotiation stage',
+    items: [
+      { name: 'The 48-Hour Rule', chapter: 6, action: 'Impose a mandatory forty-eight hour pause before waiving any contingency or exceeding your pre-set ceiling. Set this rule at the start of your search, and tell your agent it is non-negotiable.' },
+      { name: 'The Day-Zero Test', chapter: 7, action: 'When a deal turns bad, ask: if I found this property today, knowing what I now know, would I be excited to start pursuing it? If the answer is no, your only reason to continue is sunk cost, which is not a reason.' },
+      { name: 'The Lifetime Cost Label', chapter: 8, action: 'Multiply every monthly figure by three hundred sixty before you react to it, and discuss every option in lifetime terms. Tell your loan officer to show you all options in total lifetime cost.' },
+    ],
+  },
+  {
+    stage: 'At the mortgage and closing stage',
+    items: [
+      { name: 'The Five-Number Rule', chapter: 9, action: 'Before signing any loan document, write down five numbers: interest rate, APR, total origination charges, total monthly payment, and total interest over the life of the loan. Compare every loan on the same five.' },
+      { name: 'The One-Account Rule', chapter: 10, action: 'Before financing any addition, convert its cost to the full lifetime figure and ask: would I pay this amount, in cash, today? If the answer is no, do not let it slip into the mortgage.' },
+    ],
+  },
+  {
+    stage: 'For after the keys',
+    items: [
+      { name: 'The Pessimist’s Pro Forma', chapter: 11, action: 'Before you finalize an offer, build a twelve-month budget that assumes a fifteen percent income drop, a $15,000 repair, and, for an ARM, a one-and-a-half point rate increase. If it still works, proceed with confidence.' },
+    ],
+  },
+  {
+    stage: 'The one that gathers the rest',
+    items: [
+      { name: 'The Sealed Envelope', chapter: 12, action: 'On day one, seal your maximum price, your non-negotiable deal-breakers, and the number of lenders you will compare in an envelope. Open it only when making an offer or choosing a loan, and compare what your calm self wrote to what you are about to do.' },
+    ],
+  },
+]

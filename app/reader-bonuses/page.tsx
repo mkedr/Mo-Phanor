@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { Button } from '@/components/ui/button'
-import { BOOK, BONUSES_PATH, READING_GUIDE } from '@/lib/site'
+import { BOOK, BONUSES_PATH } from '@/lib/site'
 
 const description = 'Free extras for readers of The Biased Buyer by Mo Phanor.'
 
@@ -27,16 +27,12 @@ const bonuses = [
     href: '/bias-buster-checklist',
     action: 'Open the checklist',
   },
-  ...(READING_GUIDE
-    ? [
-        {
-          title: 'The Suggested Reading guide',
-          text: 'The books and research behind the ideas, for when you want to go deeper.',
-          href: READING_GUIDE,
-          action: 'Open the reading guide',
-        },
-      ]
-    : []),
+  {
+    title: 'The Suggested Reading guide',
+    text: 'The books, research and free tools behind the ideas, with a short note on each, for when you want to go deeper.',
+    href: '/suggested-reading',
+    action: 'Open the reading guide',
+  },
 ]
 
 export default function ReaderBonusesPage() {
@@ -65,7 +61,7 @@ export default function ReaderBonusesPage() {
 
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
+            <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
               {bonuses.map(({ title, text, href, action }) => (
                 <div key={title} className="flex flex-col rounded-xl bg-white border border-border p-7">
                   <h2 className="font-heading text-2xl font-bold text-foreground mb-3">{title}</h2>

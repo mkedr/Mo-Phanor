@@ -65,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
     ...(BOOK_READY
-      ? [BOOK_PATH, BONUSES_PATH, '/bias-profile', '/bias-buster-checklist'].map((path) => ({
+      ? [BOOK_PATH, BONUSES_PATH, '/bias-profile', '/bias-buster-checklist', '/suggested-reading'].map((path) => ({
           url: `${baseUrl}${path}`,
           lastModified: new Date(),
           changeFrequency: 'monthly' as const,
