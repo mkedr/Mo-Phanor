@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import { Check, X, AlertCircle } from 'lucide-react'
+import { Check, AlertCircle } from 'lucide-react'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
@@ -20,7 +20,6 @@ export default function WhoIHelpPage() {
   const isThisYouAnimation = useScrollAnimation()
   const decisionsAnimation = useScrollAnimation()
   const processAnimation = useScrollAnimation()
-  const notForAnimation = useScrollAnimation()
   const otherAudiencesAnimation = useScrollAnimation()
   const ctaAnimation = useScrollAnimation()
 
@@ -227,46 +226,8 @@ export default function WhoIHelpPage() {
         </div>
       </section>
 
-      {/* Who This Isn't For Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto" ref={notForAnimation.ref}>
-            <div className="text-center mb-12">
-              <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 text-balance">
-                Who This Isn't For
-              </h2>
-              <p className="text-lg text-black/70">
-                I'd rather be upfront about fit than waste your time.
-              </p>
-            </div>
-            
-            <div className="space-y-4">
-              {[
-                "Those who only want the absolute lowest rate with no context",
-                "Those who want to be told what to do without understanding the trade-offs",
-              ].map((item, index) => (
-                <div 
-                  key={index}
-                  className={`flex items-start gap-4 p-4 bg-[#F5F5F0] rounded-lg transition-all duration-1000 ease-out ${
-                    notForAnimation.isVisible 
-                      ? 'opacity-100 translate-x-0' 
-                      : 'opacity-0 -translate-x-10'
-                  }`}
-                  style={{ transitionDelay: `${index * 100}ms` }}
-                >
-                  <div className="p-1.5 bg-red-100 rounded-full flex-shrink-0">
-                    <X className="h-4 w-4 text-red-500" />
-                  </div>
-                  <p className="text-black/80">{item}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Not a First-Time Buyer? Section */}
-      <section className="py-20 md:py-28 bg-background">
+      <section className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto" ref={otherAudiencesAnimation.ref}>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-12 text-center text-balance">
@@ -290,7 +251,7 @@ export default function WhoIHelpPage() {
                 >
                   <h3 className="font-heading font-bold text-lg text-black mb-3">{item.title}</h3>
                   <p className="text-black/70 text-sm leading-relaxed mb-4">{item.desc}</p>
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[#2A9D8F] font-semibold text-sm hover:underline">
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[#0F766E] font-semibold text-sm hover:underline">
                     Let&apos;s Chat &rarr;
                   </a>
                 </div>
