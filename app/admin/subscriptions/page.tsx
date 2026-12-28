@@ -91,7 +91,7 @@ export default function SubscriptionsAdminPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `newsletter-subscriptions-${new Date().toISOString().split('T')[0]}.csv`
+    a.download = `sign-ups-${new Date().toISOString().split('T')[0]}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -143,10 +143,10 @@ export default function SubscriptionsAdminPage() {
               </Link>
               <div>
                 <h1 className="font-heading text-3xl font-bold text-foreground">
-                  Newsletter Subscriptions
+                  Newsletter and Guide Sign-ups
                 </h1>
                 <p className="text-muted-foreground mt-1">
-                  {subscriptions.length} subscriber{subscriptions.length !== 1 ? 's' : ''}
+                  {subscriptions.length} sign-up{subscriptions.length !== 1 ? 's' : ''}
                 </p>
               </div>
             </div>
@@ -162,13 +162,13 @@ export default function SubscriptionsAdminPage() {
           {/* Content */}
           {loading ? (
             <div className="text-center py-12 text-muted-foreground">
-              Loading subscriptions...
+              Loading sign-ups...
             </div>
           ) : error ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground mb-4">{error}</p>
               <p className="text-sm text-muted-foreground">
-                Subscriptions will appear here once someone signs up.
+                Newsletter sign-ups and guide requests will appear here.
               </p>
             </div>
           ) : (
