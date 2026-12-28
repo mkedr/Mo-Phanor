@@ -8,7 +8,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { Button } from '@/components/ui/button'
 import { EmailResults } from '@/components/email-results'
 import { BIASES, ENVELOPE, scoreProfile, type Bias } from '@/lib/bias-profile'
-import { BOOK, BOOK_CALL, BOOKING_URL } from '@/lib/site'
+import { BOOK, BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL } from '@/lib/site'
 
 const TOTAL = BIASES.length
 const primary = 'bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold px-8 py-6 text-base'
@@ -233,6 +233,16 @@ function Results({
           <p className="text-sm text-black/70 mb-4">Chapter {ENVELOPE.chapter}</p>
           <p className="text-black leading-relaxed">{ENVELOPE.action}</p>
         </div>
+      )}
+
+      {BOOK_READY && (
+        <p className="text-lg leading-relaxed text-black/80 mb-10 print:hidden">
+          Don’t have the book yet? Each bias has its own chapter in{' '}
+          <a href={BOOK_PATH} className="text-[#0F766E] font-semibold underline underline-offset-2">
+            {BOOK.title}
+          </a>
+          .
+        </p>
       )}
 
       {canEmail && <EmailResults answers={answers as number[]} />}
