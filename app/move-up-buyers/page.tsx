@@ -63,7 +63,7 @@ export default function MoveUpBuyersPage() {
               text: 'If your current rate is low, include the cost of giving it up. That belongs in the price of moving.',
             },
             {
-              title: 'Cash flexibility',
+              title: 'Savings left over',
               text: 'You don’t have to put all your sale proceeds into the next house. Decide what you want to keep first.',
             },
             {
@@ -74,7 +74,7 @@ export default function MoveUpBuyersPage() {
         />
       </Section>
 
-      <Section title="The bias to watch for" shaded
+      <Section title="The thinking trap to watch for" shaded
         intro="Most of us anchor on what we paid for our home, or what a neighbor got for theirs. Neither tells you what a buyer will pay today. We plan with a cautious sale price, so a lower offer doesn't break the whole move."
       />
 

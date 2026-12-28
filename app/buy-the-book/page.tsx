@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
-import { BOOK, BOOK_PATH, BOOK_READY } from '@/lib/site'
+import { ChapterForm } from '@/components/chapter-form'
+import { CHAPTER_FILE } from '@/lib/follow-up'
+import { BONUSES_PATH, BOOK, BOOK_PATH, BOOK_READY } from '@/lib/site'
 
 const description = BOOK.headline ?? 'Order the book by Mo Phanor, Mortgage Decision Coach.'
 
@@ -76,10 +78,29 @@ export default function BuyTheBookPage() {
               ) : (
                 <p className="text-lg text-foreground">Coming soon</p>
               )}
+              <p className="mt-8 text-foreground">
+                Already have the book?{' '}
+                <a href={BONUSES_PATH} className="font-semibold text-[#0F766E] underline underline-offset-2">
+                  Claim your free reader bonuses
+                </a>
+              </p>
             </div>
           </div>
         </div>
       </main>
+      {CHAPTER_FILE && (
+        <section id="free-chapter" className="bg-white py-20">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-md">
+              <h2 className="mb-4 font-heading text-3xl font-bold text-balance text-foreground">Read a chapter for free</h2>
+              <p className="mb-8 text-lg leading-relaxed text-foreground">
+                Not sure yet? Start with one chapter of <em>{BOOK.title}</em>.
+              </p>
+              <ChapterForm />
+            </div>
+          </div>
+        </section>
+      )}
       <SiteFooter />
     </div>
   )

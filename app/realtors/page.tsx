@@ -22,7 +22,7 @@ export default function RealtorsPage() {
         <Points
           items={[
             { title: 'A budget they chose', text: 'We start with the payment that fits their life, then look at price. The approval limit doesn’t set the search.' },
-            { title: 'Two or three real scenarios', text: 'They see the payment, the total cost, the cash left after closing and the flexibility of each option, side by side.' },
+            { title: '2–3 options, side by side', text: 'They see the monthly payment, the total cost, the savings left after closing and how easily they could change course later.' },
             { title: 'No pressure', text: 'I explain the trade-offs and give a recommendation. The decision stays with them.' },
           ]}
         />
@@ -33,7 +33,7 @@ export default function RealtorsPage() {
           items={[
             {
               title: 'First-time buyer workshop',
-              text: 'A plain-English session on budgets, loan choices and the mental traps that cost buyers money. We can plan it for your clients or your office.',
+              text: 'A plain-English session on budgets, loan choices and the thinking traps that can cost buyers money. We can plan it for your clients or your office.',
             },
             {
               title: 'A guide for your buyers',
@@ -67,21 +67,16 @@ export default function RealtorsPage() {
         />
       </Section>
 
-      <Section title="Who I’m a good fit for">
-        <Points
-          items={[
-            { title: 'Good fit', text: 'Nervous first-time buyers, clients comparing several loan options, move-up buyers working out whether to sell first, and investors.' },
-            { title: 'Not the best fit', text: 'Buyers who need an approval in 48 hours, or who want the lowest advertised rate and nothing else.' },
-          ]}
-        />
-        <div className="mt-10">
-          <Notice>
-            <p>
-              Your clients are always free to choose their own lender. Federal law bars paying for referrals, so nothing
-              here depends on sending me business. I’m licensed in Georgia only.
-            </p>
-          </Notice>
-        </div>
+      <Section
+        title="Who I can help"
+        intro="First-time buyers, clients comparing several loan options, move-up buyers working out whether to sell first, and investors."
+      >
+        <Notice>
+          <p>
+            Your clients are always free to choose their own lender. Federal law bars paying for referrals, so nothing
+            here depends on sending me business. I’m licensed in Georgia only.
+          </p>
+        </Notice>
       </Section>
     </LandingPage>
   )

@@ -74,7 +74,7 @@ export default function InvestorsPage() {
         />
       </Section>
 
-      <Section title="The bias to watch for" shaded
+      <Section title="The thinking trap to watch for" shaded
         intro="Once we like a property, we look for reasons to buy it. That is confirmation bias. Write down the numbers that would make you walk away before you see the house, and hold yourself to them."
       />
 

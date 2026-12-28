@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { BOOK_PATH, BOOK_READY, MORTGAGE_URL } from '@/lib/site'
+import { BOOK_CALL, BOOK_PATH, BOOK_READY, BOOKING_URL, MORTGAGE_URL } from '@/lib/site'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -20,7 +20,7 @@ export function SiteNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
+    <header className="print:hidden fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           <a href="/" className="shrink-0">
@@ -48,13 +48,19 @@ export function SiteNav() {
               <Phone className="h-4 w-4" />
               404-692-2444
             </a>
-            <Button asChild size="sm" className="hidden sm:flex bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold text-xs px-3 sm:px-4">
-              <a
-                href={MORTGAGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apply for Mortgage
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="hidden lg:inline-flex border-[#0F766E] bg-transparent text-[#0F766E] hover:bg-[#E6F2F0] hover:text-[#115E59] font-semibold text-xs px-4"
+            >
+              <a href={MORTGAGE_URL} target="_blank" rel="noopener noreferrer">
+                Apply
+              </a>
+            </Button>
+            <Button asChild size="sm" className="bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-xs px-3 sm:px-4">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Book a Call
               </a>
             </Button>
             
@@ -96,7 +102,12 @@ export function SiteNav() {
                 <Phone className="h-4 w-4" />
                 404-692-2444
               </a>
-              <Button asChild className="w-full bg-[#2A9D8F] hover:bg-[#238276] text-white font-semibold">
+              <Button asChild className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold">
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                  {BOOK_CALL}
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="w-full font-semibold bg-transparent">
                 <a
                   href={MORTGAGE_URL}
                   target="_blank"

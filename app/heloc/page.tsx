@@ -84,7 +84,7 @@ export default function HelocPage() {
         />
       </Section>
 
-      <Section title="The bias to watch for" shaded
+      <Section title="The thinking trap to watch for" shaded
         intro={
           <>
             A low first payment feels like the cost of the loan. That is present bias. Judge the HELOC by the payment you

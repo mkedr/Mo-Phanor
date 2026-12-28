@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNav } from '@/components/site-nav'
 import { Button } from '@/components/ui/button'
-import { BOOKING_URL } from '@/lib/site'
+import { BOOK_CALL, BOOKING_URL } from '@/lib/site'
 
 // Shared building blocks for the audience and Georgia pages.
 
@@ -35,7 +35,7 @@ function BookButton() {
   return (
     <Button size="lg" asChild className="h-12 bg-primary hover:bg-[#115E59] text-white font-semibold px-8">
       <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-        Book a Free Call
+        {BOOK_CALL}
       </a>
     </Button>
   )
