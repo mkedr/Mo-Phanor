@@ -55,7 +55,7 @@ export default function WhoIHelpPage() {
             I Help Anxious First-Time Buyers Make Confident Mortgage Decisions
           </h1>
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed mb-8">
-            If you're overwhelmed by options, confused by trade-offs, and worried about making a costly mistake—you're exactly who I help.
+            If you're overwhelmed by options, confused by trade-offs, and worried about making a costly mistake—you're exactly who I help. I'm licensed in Georgia and work with buyers across the state.
           </p>
           <Button size="lg" asChild className="bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold px-10 py-6">
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>

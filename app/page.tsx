@@ -96,7 +96,7 @@ export default function MortgageCoachingPage() {
               YOUR FIRST MORTGAGE DESERVES A DECISION COACH.
             </h1>
             <p className="text-black text-lg mb-3 leading-relaxed">
-              I use behavioral economics and scenario planning to help first-time buyers compare 2–3 options, understand trade-offs, and avoid payment shock or drained savings.
+              I use behavioral economics and scenario planning to help Georgia first-time buyers compare 2–3 options, understand trade-offs, and avoid payment shock or drained savings.
             </p>
             <p className="text-black/70 text-sm mb-5 italic">
               No jargon. No pressure. Just clarity.
@@ -206,7 +206,16 @@ export default function MortgageCoachingPage() {
                         Download Now
                       </a>
                     </Button>
-                    <p className="text-sm text-gray-500">Trouble downloading? Call or text Mo at 404-692-2444.</p>
+                    <p className="text-sm text-gray-600">Trouble downloading? Call or text Mo at 404-692-2444.</p>
+                    <div className="mt-8 border-t border-gray-200 pt-6">
+                      <p className="font-heading text-lg font-bold text-black mb-2">Want to talk it through?</p>
+                      <p className="text-gray-600 mb-4">
+                        Bring your questions to a free 30-minute call. You don&apos;t need to have read the guide or applied for anything.
+                      </p>
+                      <Button asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold">
+                        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
+                      </Button>
+                    </div>
                   </div>
                 ) : (
                   <form 
@@ -541,6 +550,26 @@ export default function MortgageCoachingPage() {
             </Card>
           </div>
 
+        </div>
+      </section>
+
+      {/* Bias Profile */}
+      <section className="py-16 md:py-20 bg-[#0B2545] text-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center gap-8 md:gap-14">
+            <div className="flex-1">
+              <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4 text-balance">
+                Which biases pull on you most?
+              </h2>
+              <p className="text-lg text-white/90 leading-relaxed">
+                Answer 10 questions about how you&apos;d handle real homebuying moments. You&apos;ll see your biggest blind
+                spots and a simple rule for each one. It takes about five minutes, and you don&apos;t need to sign up.
+              </p>
+            </div>
+            <Button size="lg" asChild className="shrink-0 bg-white hover:bg-[#E6F2F0] text-[#0B2545] font-semibold px-8 py-6 text-base">
+              <a href="/bias-profile">Take the free Bias Profile</a>
+            </Button>
+          </div>
         </div>
       </section>
 

@@ -8,6 +8,7 @@ import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { SmsConsent } from '@/components/sms-consent'
+import { BOOK_CALL, BOOKING_URL } from '@/lib/site'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 
 interface FieldErrors {
@@ -121,6 +122,8 @@ export default function NewsletterPage() {
     
     if (result.success) {
       setIsSubmitted(true)
+      // The thank-you message is shorter than the form, so bring its heading back into view
+      window.scrollTo({ top: 0 })
     } else {
       setFormError(result.message)
     }
@@ -375,9 +378,20 @@ export default function NewsletterPage() {
                     <p className="text-sm text-muted-foreground mb-8">
                       Questions? Call or text Mo at 404-692-2444.
                     </p>
-                    <Button asChild className="bg-[#0F766E] hover:bg-[#115E59] text-white">
-                      <a href="/">Return to Home</a>
-                    </Button>
+                    <div className="border-t border-border pt-8 max-w-md mx-auto">
+                      <p className="font-heading text-xl font-bold text-foreground mb-2">Thinking about buying soon?</p>
+                      <p className="text-muted-foreground mb-5">
+                        Talk it through on a free 30-minute call. You don&apos;t need to have applied for anything.
+                      </p>
+                      <div className="flex flex-wrap justify-center gap-3">
+                        <Button asChild className="bg-[#0F766E] hover:bg-[#115E59] text-white">
+                          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
+                        </Button>
+                        <Button asChild variant="outline" className="bg-white">
+                          <a href="/">Return to Home</a>
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
