@@ -72,6 +72,8 @@ export default function NewsletterPage() {
     e.preventDefault()
     setFieldErrors({})
     setFormError('')
+    // From here on, email errors clear as the visitor types, so the form does not move when they tap the next field
+    setEmailTouched(true)
     
     const formData = new FormData(e.currentTarget)
     const newErrors: FieldErrors = {}
@@ -176,6 +178,7 @@ export default function NewsletterPage() {
                           type="text"
                           id="newsletterFirstName"
                           name="firstName"
+                          onChange={() => setFieldErrors(prev => ({ ...prev, firstName: undefined }))}
                           aria-describedby={fieldErrors.firstName ? "newsletterFirstName-error" : undefined}
                           aria-invalid={!!fieldErrors.firstName}
                           className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
@@ -231,6 +234,7 @@ export default function NewsletterPage() {
                           type="tel"
                           id="newsletterPhone"
                           name="phone"
+                          onChange={() => setFieldErrors(prev => ({ ...prev, phone: undefined }))}
                           aria-describedby={fieldErrors.phone ? "newsletterPhone-error" : undefined}
                           aria-invalid={!!fieldErrors.phone}
                           className={`w-full border-2 px-4 py-3 text-sm rounded-md focus:ring-2 focus:ring-[#0F766E] focus:border-transparent outline-none transition-colors ${
