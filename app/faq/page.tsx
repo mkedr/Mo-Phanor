@@ -15,6 +15,32 @@ import {
 export default function FAQPage() {
   const faqSections = [
     {
+      title: "Getting Started",
+      faqs: [
+        {
+          id: "down-payment",
+          question: "How much do I need for a down payment?",
+          answer: (
+            <p>Often less than 20%. The minimum depends on the loan type and on whether you qualify, and some loans allow a low or no down payment. A smaller down payment can mean mortgage insurance and a higher monthly payment, so we compare a few amounts side by side, including what you'd have left in savings.</p>
+          )
+        },
+        {
+          id: "credit",
+          question: "What credit score do I need, and will the call affect my credit?",
+          answer: (
+            <p>The free call doesn't involve a credit check. If you decide to apply, a lender will check your credit. The score you need depends on the loan type and the lender, and it's one part of the picture along with your income, debts and savings. If you're not there yet, we can talk about what to work on first.</p>
+          )
+        },
+        {
+          id: "timing",
+          question: "How long does buying a home take?",
+          answer: (
+            <p>It varies. House hunting can take weeks or months. Once your offer is accepted, closing often takes about 30 to 60 days, depending on the loan, the appraisal and how quickly documents come in. Starting the conversation early gives you time to prepare.</p>
+          )
+        }
+      ]
+    },
+    {
       title: "About Decision-Making",
       faqs: [
         {

@@ -156,16 +156,16 @@ export default function WhoIHelpPage() {
                   How much cash you preserve after closing and how each option affects your emergency buffer.
                 </p>
                 <p className="text-black/60 text-sm italic">
-                  Key trade-off: Putting more down reduces your payment but can leave you cash-vulnerable.
+                  Key trade-off: Putting more down reduces your payment but can leave you short on savings.
                 </p>
               </div>
 
-              {/* Future Optionality - Color A (blue-gray) */}
+              {/* Future Options - Color A (blue-gray) */}
               <div className={`group bg-[#EDF1F5] border border-[#D8DDE5] rounded-xl p-8 transition-all duration-300 ease-out h-full hover:border-[#0F766E] hover:shadow-lg hover:-translate-y-1 ${
                 decisionsAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`} style={{ transitionDelay: '300ms' }}>
                 <div className="text-4xl mb-4">&#128260;</div>
-                <h3 className="font-heading text-xl font-bold text-black mb-3">Future Optionality</h3>
+                <h3 className="font-heading text-xl font-bold text-black mb-3">Future Options</h3>
                 <p className="text-black text-sm leading-relaxed mb-4">
                   How easily each scenario allows you to refinance, sell, or pay off early.
                 </p>
@@ -190,7 +190,7 @@ export default function WhoIHelpPage() {
               {[
                 { step: "1", title: "Define Your Goals", desc: "A free 30-minute call to understand your timeline, budget comfort, and what success looks like for you." },
                 { step: "2", title: "Build Your Scenarios", desc: "I build 2–3 mortgage options with itemized numbers and clear assumptions, so you can compare them side by side." },
-                { step: "3", title: "Debias Your Decision", desc: "We apply bias checks and guardrails to protect you from the most common (and expensive) mental traps." },
+                { step: "3", title: "Bias-Check Your Decision", desc: "We apply bias checks and guardrails to protect you from the most common (and expensive) mental traps." },
                 { step: "4", title: "Choose With Confidence", desc: "You get a clear recommendation with full rationale. The decision is always yours—I just make sure it's an informed one." },
               ].map((item, index) => (
                 <div 

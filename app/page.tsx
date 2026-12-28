@@ -2,8 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Heart, Calculator, Wallet, RefreshCw, Download, Loader2, CheckCircle2 } from "lucide-react"
+import { Download, Loader2, CheckCircle2 } from "lucide-react"
 import Image from "next/image"
 import { track } from "@vercel/analytics"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
@@ -21,7 +20,6 @@ interface FieldErrors {
 
 export default function MortgageCoachingPage() {
   const forBuyersAnimation = useScrollAnimation()
-  const marketInsightsAnimation = useScrollAnimation()
   const bioAnimation = useScrollAnimation()
   const mortgageProgramsAnimation = useScrollAnimation()
   
@@ -96,7 +94,7 @@ export default function MortgageCoachingPage() {
               YOUR FIRST MORTGAGE DESERVES A DECISION COACH.
             </h1>
             <p className="text-black text-lg mb-3 leading-relaxed">
-              I use behavioral economics and scenario planning to help Georgia first-time buyers compare 2–3 options, understand trade-offs, and avoid payment shock or drained savings.
+              Most lenders help you get a loan. As your decision coach and Georgia loan officer, I also help you decide: 2–3 options side by side, your biases in check, and a choice you can explain.
             </p>
             <p className="text-black/70 text-sm mb-5 italic">
               No jargon. No pressure. Just clarity.
@@ -435,8 +433,9 @@ export default function MortgageCoachingPage() {
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6">Meet Mo Phanor</h2>
               <div className="space-y-4 text-black/80 text-lg leading-relaxed">
                 <p>
-                  I&apos;m an Accredited Mortgage Professional (AMP), a Mortgage Bankers Association designation, with
-                  13+ years in the mortgage industry. I&apos;m licensed in Georgia.
+                  I&apos;m a loan officer and Accredited Mortgage Professional (AMP), a Mortgage Bankers Association
+                  designation, with 13+ years in the mortgage industry. I&apos;m licensed in Georgia, and I speak English
+                  and Haitian Creole.
                 </p>
                 <p>
                   I&apos;ve worked on the servicing side of mortgages, where I saw what happens after closing. Now I help
@@ -453,103 +452,6 @@ export default function MortgageCoachingPage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Decision Factors Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-6 text-balance">
-              The mortgage market is noisy. Your decision doesn't have to be.
-            </h2>
-            <p className="text-lg text-black leading-relaxed max-w-3xl mx-auto">
-              Rates, points, terms, programs—there's a lot to consider. But for first-time buyers, only four decisions actually matter:
-            </p>
-          </div>
-
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8" ref={marketInsightsAnimation.ref}>
-            <Card className={`border-2 border-border hover:border-primary transition-all duration-1000 ease-out ${
-              marketInsightsAnimation.isVisible 
-                ? 'translate-x-0 rotate-0 opacity-100' 
-                : '-translate-x-32 -rotate-6 opacity-0'
-            }`} style={{ transitionDelay: '200ms' }}>
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <Heart className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-lg text-black mb-2">Payment Comfort</h3>
-                    <p className="text-sm text-black leading-relaxed">
-                      Can you sleep at night with this monthly cost?
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`border-2 border-border hover:border-primary transition-all duration-1000 ease-out ${
-              marketInsightsAnimation.isVisible 
-                ? 'translate-x-0 rotate-0 opacity-100' 
-                : '-translate-x-32 -rotate-6 opacity-0'
-            }`} style={{ transitionDelay: '400ms' }}>
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <Calculator className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-lg text-black mb-2">Total Cost Over Time</h3>
-                    <p className="text-sm text-black leading-relaxed">
-                      What do you actually pay over 1, 5, or 10 years?
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`border-2 border-border hover:border-primary transition-all duration-1000 ease-out ${
-              marketInsightsAnimation.isVisible 
-                ? 'translate-x-0 rotate-0 opacity-100' 
-                : '-translate-x-32 -rotate-6 opacity-0'
-            }`} style={{ transitionDelay: '600ms' }}>
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <Wallet className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-lg text-black mb-2">Cash Flexibility</h3>
-                    <p className="text-sm text-black leading-relaxed">
-                      Are you preserving enough emergency savings?
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`border-2 border-border hover:border-primary transition-all duration-1000 ease-out ${
-              marketInsightsAnimation.isVisible 
-                ? 'translate-x-0 rotate-0 opacity-100' 
-                : '-translate-x-32 -rotate-6 opacity-0'
-            }`} style={{ transitionDelay: '800ms' }}>
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <RefreshCw className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-lg text-black mb-2">Future Optionality</h3>
-                    <p className="text-sm text-black leading-relaxed">
-                      Can you refinance if rates drop, or move if life changes?
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
         </div>
       </section>
 
@@ -573,13 +475,13 @@ export default function MortgageCoachingPage() {
         </div>
       </section>
 
-      {/* What Are You Optimizing For Section */}
+      {/* What Matters Most Section */}
       <section className="py-20 md:py-28 bg-[#F5F5F0]">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-6 text-balance">
-                What are you optimizing for?
+                What matters most to you?
               </h2>
               <p className="text-lg text-black leading-relaxed max-w-2xl mx-auto">
                 The "best" mortgage isn't a product type—it's the one that aligns with your goals. Start here.
@@ -660,10 +562,24 @@ export default function MortgageCoachingPage() {
               </div>
             </div>
 
-            <div className="text-center mt-12">
-              <p className="text-black/70 mb-6">
-                Not sure which matters most? That's exactly what a free 30-minute call is for.
-              </p>
+            <div className="mt-14 max-w-3xl mx-auto text-center">
+              <h3 className="font-heading text-2xl md:text-3xl font-bold text-black mb-4">What happens on the free call</h3>
+              <p className="text-black/70 leading-relaxed mb-6">Not sure which matters most? That&apos;s exactly what these 30 minutes are for.</p>
+              <ul className="text-left space-y-4 text-black/80 leading-relaxed mb-8 max-w-2xl mx-auto">
+                {[
+                  ['We talk about you.', 'Your timeline, your budget and what worries you.'],
+                  ['Bring rough numbers.', 'A general idea of your income, savings and monthly debts is enough.'],
+                  ['No credit check.', 'You don’t need to have applied for anything.'],
+                  ['You leave with a next step.', 'Even if that step is to wait.'],
+                ].map(([title, text]) => (
+                  <li key={title} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-[#0F766E] shrink-0" aria-hidden="true" />
+                    <span>
+                      <strong className="text-black">{title}</strong> {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
               <Button size="lg" asChild className="bg-[#1e3a5f] hover:bg-[#152a45] text-white font-semibold px-10 py-6">
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{BOOK_CALL}</a>
               </Button>
