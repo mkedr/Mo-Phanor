@@ -236,13 +236,13 @@ export default function WhoIHelpPage() {
             
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { title: "Move-Up Buyers", desc: "You own a home and need to time selling it with buying the next one.", cta: "Plan Your Next Move" },
-                { title: "Real Estate Investors", desc: "Loans for rental and investment property, including loans based on the property's rental income (DSCR).", cta: "Discuss an Investment Loan" },
-                { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them.", cta: "Partner With Mo" },
+                { title: "Move-Up Buyers", desc: "You own a home and need to time selling it with buying the next one.", cta: "Plan Your Next Move", href: "/move-up-buyers" },
+                { title: "Real Estate Investors", desc: "Loans for rental and investment property, including loans based on the property's rental income (DSCR).", cta: "Discuss an Investment Loan", href: "/investors" },
+                { title: "Realtor Partners", desc: "Prefer a mortgage partner who educates your clients, not pressures them.", cta: "Partner With Mo", href: "/realtors" },
               ].map((item, index) => (
                 <div 
                   key={index}
-                  className={`bg-white rounded-xl p-6 border border-border hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out cursor-pointer ${
+                  className={`bg-white rounded-xl p-6 border border-border hover:border-[#2A9D8F] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out ${
                     otherAudiencesAnimation.isVisible 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-10'
@@ -254,9 +254,18 @@ export default function WhoIHelpPage() {
                   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-[#0F766E] font-semibold text-sm hover:underline">
                     {item.cta} &rarr;
                   </a>
+                  <a href={item.href} className="mt-3 block text-[#0F766E] font-semibold text-sm underline underline-offset-2">
+                    Learn more<span className="sr-only"> about help for {item.title}</span>
+                  </a>
                 </div>
               ))}
             </div>
+            <p className="mt-10 text-center text-black/80">
+              Thinking about borrowing against a home you already own?{' '}
+              <a href="/heloc" className="text-[#0F766E] font-semibold hover:underline">
+                Read about HELOCs
+              </a>
+            </p>
           </div>
         </div>
       </section>

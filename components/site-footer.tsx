@@ -19,10 +19,16 @@ const externalServices = [
 
 const internalServices = [
   { label: 'Who I Help', href: '/who-i-help' },
-  { label: 'Articles', href: '/articles' },
+  { label: 'Move-Up Buyers', href: '/move-up-buyers' },
+  { label: 'Investors', href: '/investors' },
+  { label: 'HELOC Guide', href: '/heloc' },
+  { label: 'Realtor Partners', href: '/realtors' },
 ]
 
 const resources = [
+  { label: 'Articles', href: '/articles' },
+  { label: 'Georgia Down Payment Help', href: '/georgia-down-payment-assistance' },
+  { label: 'Georgia Closing Costs', href: '/georgia-closing-costs' },
   { label: 'Newsletter', href: '/newsletter' },
   { label: 'Free Guide', href: '/#free-guide' },
   { label: 'FAQ', href: '/faq' },
